@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<title>Notte Caliente — Petta &amp; Mari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     NOTTE CALIENTE — gioco di coppia per Petta & Mari.
+     Tre livelli di calore (Scintilla → Fuoco → Incendio),
+     turni alternati, carte, dadi dell'amore e timer.
+     ========================================================= */
+  :root{
+    --bg: #0d0610; --text: #fbeff4; --muted: #c59bb0;
+    --heat: #ff4d8d; --heat2: #ff8a3d; --heat-soft: rgba(255,77,141,0.16);
+    --glass: rgba(255,255,255,0.05); --border: rgba(255,255,255,0.12);
+  }
+  body.lv1{ --heat: #ff7eb6; --heat2: #ffb36b; --heat-soft: rgba(255,126,182,0.15); }
+  body.lv2{ --heat: #ff3d6e; --heat2: #ff8a3d; --heat-soft: rgba(255,61,110,0.16); }
+  body.lv3{ --heat: #ff1f3d; --heat2: #b3122f; --heat-soft: rgba(255,31,61,0.18); }
+  body.lv4{ --heat: #d4145a; --heat2: #7a0bc0; --heat-soft: rgba(212,20,90,0.2); }
+  .unfiltered{ display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; cursor: pointer; font-weight: 700;
+    background: var(--glass); border: 1px dashed var(--heat); border-radius: 14px; padding: 10px 16px; }
+  .unfiltered input{ accent-color: var(--heat); width: 20px; height: 20px; }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ background: var(--bg); }
+  html, body{ min-height: 100%; color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  body{ background: transparent; }
+  button{ font-family: inherit; }
+
+  /* sfondo: bagliore caldo + braci che salgono */
+  .glow{ position: fixed; inset: 0; z-index: -2; background:
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--heat) 45%, transparent) 0%, transparent 60%),
+    radial-gradient(circle at 15% 10%, #2a0d22 0%, var(--bg) 55%); transition: background 1s ease; }
+  .embers{ position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .embers i{ position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--heat2); box-shadow: 0 0 10px var(--heat); opacity: 0; animation: rise linear infinite; }
+  @keyframes rise{ 0%{ transform: translateY(0) translateX(0); opacity: 0; } 10%{ opacity: .9; } 100%{ transform: translateY(-105vh) translateX(40px); opacity: 0; } }
+
+  .top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; }
+  .back{ color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; }
+  .back:hover{ color: #fff; border-color: var(--heat); }
+  .brand{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.15rem; letter-spacing: .5px; }
+  .brand span{ color: var(--heat); }
+  .icon-btn{ background: var(--glass); border: 1px solid var(--border); color: #fff; border-radius: 999px; padding: 8px 12px; cursor: pointer; font-weight: 700; font-size: .85rem; }
+  .icon-btn:hover{ border-color: var(--heat); }
+
+  main{ width: min(820px, 100%); margin: 0 auto; padding: 6px 18px 60px; }
+  .hidden{ display: none !important; }
+
+  /* intro */
+  .intro{ text-align: center; padding-top: 6vh; }
+  .intro h1{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1;
+    background: linear-gradient(90deg, #ff9ec7, var(--heat), var(--heat2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p{ color: var(--muted); margin: 14px auto 0; max-width: 520px; line-height: 1.6; }
+  .rules{ text-align: left; margin: 24px auto 0; max-width: 520px; background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; line-height: 1.6; font-size: .95rem; }
+  .rules li{ margin-left: 18px; margin-bottom: 4px; }
+  .who-starts{ display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+
+  .btn{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: .3px; border-radius: 16px; padding: 14px 22px; cursor: pointer; border: 2px solid transparent; transition: transform .15s ease, filter .15s ease; }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-hot{ background: linear-gradient(135deg, var(--heat), var(--heat2)); color: #1a0510; box-shadow: 0 10px 30px -10px var(--heat); }
+  .btn-ghost{ background: var(--glass); color: #fff; border-color: var(--border); }
+  .btn-ghost:hover{ border-color: var(--heat); }
+
+  /* barra di stato: turno + calore */
+  .status{ display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px 0 16px; flex-wrap: wrap; }
+  .turn{ display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.15rem; }
+  .turn img{ height: 44px; filter: drop-shadow(0 0 10px var(--heat)); }
+  .turn small{ display: block; font-family: 'Inter', sans-serif; font-weight: 600; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .heat{ min-width: 220px; flex: 1; max-width: 320px; }
+  .heat-label{ display: flex; justify-content: space-between; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .heat-label b{ color: var(--heat); }
+  .heat-bar{ height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .heat-bar span{ display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffb36b, var(--heat)); transition: width .6s ease; }
+
+  /* schede modalità */
+  .tabs{ display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab{ background: var(--glass); border: 1px solid var(--border); color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+  .tab.active{ background: var(--heat); color: #1a0510; border-color: var(--heat); }
+
+  /* carta */
+  .card{ position: relative; min-height: 300px; border-radius: 28px; padding: 34px 28px; text-align: center;
+    background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid color-mix(in srgb, var(--heat) 55%, transparent);
+    box-shadow: 0 30px 80px -30px var(--heat); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .card.deal{ animation: deal .45s ease; }
+  @keyframes deal{ from{ opacity: 0; transform: translateY(20px) rotate(-2deg) scale(.97); } to{ opacity: 1; transform: none; } }
+  .kind{ font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; color: var(--heat); }
+  .card-text{ font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(1.35rem, 3.6vw, 2rem); line-height: 1.35; }
+  .card-hint{ color: var(--muted); font-size: .9rem; }
+  .back-face{ font-size: 4rem; }
+  .timer{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 2.4rem; color: var(--heat); font-variant-numeric: tabular-nums; }
+  .row{ display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+
+  /* dadi */
+  .dice{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .die{ border-radius: 22px; padding: 22px 10px; text-align: center; background: var(--glass); border: 1px solid var(--border); min-height: 150px;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .die .lab{ font-size: .75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .die .val{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.5rem); }
+  .die .emo{ font-size: 2.2rem; }
+  .die.spin{ animation: shake .6s ease; }
+  @keyframes shake{ 0%,100%{ transform: none; } 25%{ transform: rotate(-6deg) scale(1.04); } 50%{ transform: rotate(5deg); } 75%{ transform: rotate(-3deg); } }
+  .dice-sentence{ text-align: center; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(1.2rem, 3.2vw, 1.6rem); margin-top: 18px; min-height: 2em; }
+
+  /* atmosfera */
+  .mood{ background: var(--glass); border: 1px solid var(--border); border-radius: 22px; padding: 20px; }
+  .mood h3{ font-family: 'Poppins', sans-serif; font-weight: 800; margin-bottom: 10px; }
+  .mood label{ display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; }
+  .mood input{ accent-color: var(--heat); width: 18px; height: 18px; }
+  .playlist{ margin-top: 14px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+
+  /* scelta da 18+ */
+  .gate{ position: fixed; inset: 0; z-index: 50; background: rgba(8,3,8,.94); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .gate-card{ max-width: 420px; text-align: center; background: #1a0b16; border: 1px solid var(--heat); border-radius: 24px; padding: 28px 24px; }
+  .gate-card h2{ font-family: 'Poppins', sans-serif; font-weight: 900; margin: 8px 0 10px; }
+  .gate-card p{ color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+
+  .footer-note{ text-align: center; color: var(--muted); font-size: .8rem; margin-top: 22px; }
+  @media (max-width: 560px){ .dice{ grid-template-columns: 1fr; } .die{ min-height: 0; padding: 14px; } }
+</style>
+</head>
+<body class="lv1">
+<div class="glow"></div>
+<div class="embers" id="embers"></div>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div style="font-size:3rem">🔥</div>
+    <h2>Solo per noi due</h2>
+    <p>Gioco di coppia piccante per adulti. Si gioca solo se entrambi ne avete voglia, e ognuno può dire <strong>"passo"</strong> in qualsiasi momento, senza spiegazioni.</p>
+    <div class="row" style="margin-top:0">
+      <a class="btn btn-ghost" href="index.html" style="text-decoration:none">Non ora</a>
+      <button class="btn btn-hot" id="gateOk">Siamo pronti 🔥</button>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <a class="back" href="index.html">← Petta &amp; Mari</a>
+  <span class="brand">NOTTE <span>CALIENTE</span></span>
+  <button class="icon-btn" id="soundBtn" title="Suoni">🔊</button>
+</header>
+
+<main>
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <h1>Notte Caliente</h1>
+    <p>Luci basse, telefono in modalità aereo, qualcosa da bere. Si gioca a turno, e più carte girate più la temperatura sale.</p>
+    <ul class="rules">
+      <li><strong>🔥 Calore</strong>: si parte da <em>Scintilla</em>, ogni 8 carte si sale a <em>Fuoco</em>, poi a <em>Incendio</em> e, se l'avete attivato, a <em>🔞 Senza Filtri</em> (oppure cambiatelo voi).</li>
+      <li><strong>🃏 Carte</strong>: verità, sfide, massaggi a tempo e desideri. Chi è di turno legge e fa.</li>
+      <li><strong>🎲 Dadi dell'amore</strong>: azione + dove + quanto tempo.</li>
+      <li><strong>🙅 Passo</strong>: si può sempre. Chi passa paga un piccolo pegno dolce.</li>
+    </ul>
+    <label class="unfiltered"><input type="checkbox" id="unfilteredChk"> 🔞 Includi il livello <em>Senza Filtri</em> (esplicito)</label>
+    <p style="margin-top:22px;font-weight:700;color:#fff">Chi inizia?</p>
+    <div class="who-starts">
+      <button class="btn btn-ghost" data-start="0"><img src="petta.svg" alt="" style="height:1.4em;vertical-align:-.35em"> Petta</button>
+      <button class="btn btn-ghost" data-start="1"><img src="mari.svg" alt="" style="height:1.4em;vertical-align:-.35em"> Mari</button>
+      <button class="btn btn-hot" data-start="r">🎲 A caso</button>
+    </div>
+  </section>
+
+  <!-- GIOCO -->
+  <section class="hidden" id="game">
+    <div class="status">
+      <div class="turn"><img id="turnImg" src="petta.svg" alt=""><div><small>Tocca a</small><span id="turnName">Petta</span></div></div>
+      <div class="heat">
+        <div class="heat-label"><span>Calore</span><b id="heatName">✨ Scintilla</b></div>
+        <div class="heat-bar"><span id="heatBar"></span></div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="carte">🃏 Carte</button>
+      <button class="tab" data-tab="dadi">🎲 Dadi dell'amore</button>
+      <button class="tab" data-tab="mood">🕯️ Atmosfera</button>
+    </div>
+
+    <!-- carte -->
+    <div data-panel="carte">
+      <div class="card" id="card">
+        <div class="back-face">🂠</div>
+        <div class="card-text">Gira la prima carta</div>
+        <div class="card-hint">Chi è di turno legge ad alta voce</div>
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost hidden" id="passBtn">🙅 Passo</button>
+        <button class="btn btn-ghost hidden" id="timerBtn">⏱️ Avvia timer</button>
+        <button class="btn btn-hot" id="drawBtn">🃏 GIRA LA CARTA</button>
+      </div>
+    </div>
+
+    <!-- dadi -->
+    <div data-panel="dadi" class="hidden">
+      <div class="dice">
+        <div class="die" id="dieA"><span class="lab">Azione</span><span class="emo">💋</span><span class="val">—</span></div>
+        <div class="die" id="dieB"><span class="lab">Dove</span><span class="emo">✨</span><span class="val">—</span></div>
+        <div class="die" id="dieC"><span class="lab">Per quanto</span><span class="emo">⏳</span><span class="val">—</span></div>
+      </div>
+      <div class="dice-sentence" id="diceSentence"></div>
+      <div class="timer hidden" id="diceTimer" style="text-align:center"></div>
+      <div class="row">
+        <button class="btn btn-ghost hidden" id="diceTimerBtn">⏱️ Avvia timer</button>
+        <button class="btn btn-hot" id="rollBtn">🎲 LANCIA I DADI</button>
+      </div>
+    </div>
+
+    <!-- atmosfera -->
+    <div data-panel="mood" class="hidden">
+      <div class="mood">
+        <h3>🕯️ Prima di iniziare</h3>
+        <label><input type="checkbox"> Luci soffuse o solo candele</label>
+        <label><input type="checkbox"> Telefoni in modalità aereo (tranne questo)</label>
+        <label><input type="checkbox"> Qualcosa da bere: vino, bollicine o un cocktail</label>
+        <label><input type="checkbox"> Una coperta morbida o il divano libero</label>
+        <label><input type="checkbox"> Olio da massaggio a portata di mano</label>
+        <label><input type="checkbox"> Una playlist lenta in sottofondo</label>
+        <div class="playlist">🎶 <strong>Idee per la playlist</strong>: cerca "R&amp;B slow jams", "Late night jazz" o "Bossa nova lounge". Volume basso: deve accompagnare, non coprire.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <select class="icon-btn" id="levelSelect" title="Cambia calore">
+        <option value="1">✨ Scintilla</option><option value="2">🔥 Fuoco</option><option value="3">🌋 Incendio</option><option value="4">🔞 Senza Filtri</option>
+      </select>
+      <button class="icon-btn" id="swapBtn">🔄 Cambia turno</button>
+      <button class="icon-btn" id="restartBtn">↺ Ricomincia</button>
+    </div>
+    <p class="footer-note">Si può sempre dire "passo". Il gioco funziona solo se piace a tutti e due. 💞</p>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     CARTE — {tu} = chi è di turno, {lui_lei} = l'altra persona.
+     t = secondi del timer (se la carta ne ha uno).
+     ========================================================= */
+  const CARDS = {
+    1: [
+      { k: "Verità", s: "Qual è stato il primo momento in cui hai pensato \"mi piace davvero\" di {lui_lei}?" },
+      { k: "Verità", s: "Cosa indossa {lui_lei} che ti fa impazzire?" },
+      { k: "Verità", s: "Racconta il ricordo del vostro primo bacio, con tutti i dettagli." },
+      { k: "Verità", s: "Quale parte del corpo di {lui_lei} guardi di più quando non se ne accorge?" },
+      { k: "Verità", s: "Qual è il complimento di {lui_lei} che ti ha fatto più effetto?" },
+      { k: "Verità", s: "In quale momento della giornata hai più voglia di {lui_lei}?" },
+      { k: "Sfida", s: "Guardatevi negli occhi in silenzio, a pochi centimetri, senza ridere.", t: 40 },
+      { k: "Sfida", s: "Dai a {lui_lei} il bacio più lento che riesci.", t: 20 },
+      { k: "Sfida", s: "Sussurra all'orecchio di {lui_lei} tre cose che ami di lui/lei." },
+      { k: "Sfida", s: "Balla un lento con {lui_lei}, anche senza musica.", t: 60 },
+      { k: "Sfida", s: "Bacia {lui_lei} sul collo, piano, tre volte." },
+      { k: "Sfida", s: "Imbocca {lui_lei} con un sorso del tuo drink." },
+      { k: "Massaggio", s: "Massaggia le mani di {lui_lei}, un dito alla volta.", t: 60 },
+      { k: "Massaggio", s: "Massaggio alle spalle e al collo di {lui_lei}.", t: 90 },
+      { k: "Massaggio", s: "Accarezza i capelli e la nuca di {lui_lei} a occhi chiusi.", t: 60 },
+      { k: "Desiderio", s: "{lui_lei} esprime un piccolo desiderio per stasera: tu lo esaudisci (se ti va)." },
+      { k: "Desiderio", s: "Scegli tu dove {lui_lei} deve darti un bacio." },
+      { k: "Verità", s: "Qual è il nostro appuntamento più romantico di sempre? E il più sexy?" }
+    ],
+    2: [
+      { k: "Verità", s: "Qual è la cosa che {lui_lei} fa e che ti accende subito?" },
+      { k: "Verità", s: "C'è un posto dove ti piacerebbe baciare {lui_lei} e non l'hai ancora fatto?" },
+      { k: "Verità", s: "Descrivi il tuo bacio perfetto, mentre guardi {lui_lei}." },
+      { k: "Verità", s: "Qual è il ricordo più caliente che hai di noi due?" },
+      { k: "Verità", s: "Cosa vorresti che {lui_lei} ti facesse più spesso?" },
+      { k: "Sfida", s: "Togli a {lui_lei} un capo a tua scelta, lentamente." },
+      { k: "Sfida", s: "Bacia {lui_lei} seguendo una linea: dal polso alla spalla." },
+      { k: "Sfida", s: "Benda {lui_lei} (o fagli chiudere gli occhi): bacialo/a in tre punti a sorpresa, deve indovinare dove arriverà il prossimo." },
+      { k: "Sfida", s: "Siediti sulle gambe di {lui_lei} e baciatevi senza usare le mani.", t: 45 },
+      { k: "Sfida", s: "Mordicchia piano il lobo dell'orecchio di {lui_lei}." },
+      { k: "Sfida", s: "Fai un piccolo spogliarello per {lui_lei}: un capo, con calma." , t: 60 },
+      { k: "Sfida", s: "Soffia piano sul collo e lungo la schiena di {lui_lei}." },
+      { k: "Massaggio", s: "Massaggio alla schiena di {lui_lei} con l'olio.", t: 120 },
+      { k: "Massaggio", s: "Massaggia i piedi e le gambe di {lui_lei}, salendo piano.", t: 90 },
+      { k: "Massaggio", s: "Disegna con un dito una parola sulla schiena di {lui_lei}: deve indovinarla." },
+      { k: "Desiderio", s: "{lui_lei} decide il prossimo capo che ti togli." },
+      { k: "Desiderio", s: "{lui_lei} sceglie dove vuole essere accarezzato/a per un minuto.", t: 60 },
+      { k: "Verità", s: "Da 1 a 10, quanto hai voglia di {lui_lei} in questo momento? Dimostralo." }
+    ],
+    3: [
+      { k: "Verità", s: "Raccontami una fantasia che non mi hai mai detto." },
+      { k: "Verità", s: "Qual è la cosa più audace che vorresti provare con {lui_lei}?" },
+      { k: "Verità", s: "Cosa ti piace di più che {lui_lei} ti faccia a letto?" },
+      { k: "Verità", s: "Dove ti piacerebbe farlo, fuori dalla camera da letto?" },
+      { k: "Sfida", s: "Togliete un capo a testa, a turno, finché uno dei due non dice basta." },
+      { k: "Sfida", s: "Bacia {lui_lei} dove vuoi tu, ma senza usare le mani.", t: 60 },
+      { k: "Sfida", s: "Usa un cubetto di ghiaccio sulla pelle di {lui_lei}, dove preferisci.", t: 45 },
+      { k: "Sfida", s: "{lui_lei} resta immobile con le mani dietro la schiena: tu fai quello che vuoi.", t: 90 },
+      { k: "Sfida", s: "Fai una lap dance a {lui_lei}.", t: 60 },
+      { k: "Sfida", s: "Guida la mano di {lui_lei} esattamente dove ti piace." },
+      { k: "Sfida", s: "Sussurra a {lui_lei} cosa gli/le farai tra cinque minuti." },
+      { k: "Massaggio", s: "Massaggio completo con l'olio: {lui_lei} si sdraia, tu scegli il percorso.", t: 180 },
+      { k: "Massaggio", s: "Massaggio solo con le labbra.", t: 90 },
+      { k: "Desiderio", s: "{lui_lei} ti dà un ordine. Hai 2 minuti per eseguirlo.", t: 120 },
+      { k: "Desiderio", s: "Scegli tu la posizione per il prossimo minuto.", t: 60 },
+      { k: "Desiderio", s: "Ultima carta per stasera? {lui_lei} decide come finisce la notte. 🔥" }
+    ],
+    4: [
+      { k: "Verità", s: "Descrivi nei dettagli come vuoi essere toccato/a stasera, e dove." },
+      { k: "Verità", s: "Qual è la cosa che ti fa venire voglia più in fretta?" },
+      { k: "Verità", s: "Qual è la tua posizione preferita con {lui_lei}? Mostrala, vestiti o no." },
+      { k: "Verità", s: "C'è qualcosa che vorresti provare a letto e non hai mai chiesto? Chiedilo adesso." },
+      { k: "Verità", s: "Dove ti piace di più essere baciato/a quando siamo nudi?" },
+      { k: "Sfida", s: "Spoglia {lui_lei} completamente, senza fretta, baciando ogni parte che scopri." },
+      { k: "Sfida", s: "Accarezza le parti intime di {lui_lei} sopra l'intimo, poi senza.", t: 60 },
+      { k: "Sfida", s: "Bacia e lecca {lui_lei} dall'ombelico in giù, finché non ti dice di fermarti." },
+      { k: "Sfida", s: "Dedica a {lui_lei} due minuti di sesso orale.", t: 120 },
+      { k: "Sfida", s: "Toccatevi a vicenda le parti intime guardandovi negli occhi, senza baciarvi.", t: 60 },
+      { k: "Sfida", s: "Toccati davanti a {lui_lei} mentre ti guarda senza poterti toccare.", t: 60 },
+      { k: "Sfida", s: "{lui_lei} si benda: stimolalo/a con mani, bocca e ghiaccio dove vuoi tu.", t: 120 },
+      { k: "Sfida", s: "69 per un minuto: chi si ferma per primo paga un pegno.", t: 60 },
+      { k: "Sfida", s: "Fate l'amore in una stanza diversa dalla camera da letto." },
+      { k: "Sfida", s: "Se avete un giocattolo, usalo su {lui_lei}. Altrimenti usa solo le dita.", t: 90 },
+      { k: "Massaggio", s: "Massaggio erotico con l'olio su tutto il corpo di {lui_lei}, parti intime comprese.", t: 180 },
+      { k: "Desiderio", s: "{lui_lei} ti dice esattamente dove e come toccarlo/a: esegui senza fermarti.", t: 120 },
+      { k: "Desiderio", s: "{lui_lei} sceglie la posizione: tenetela per i prossimi due minuti.", t: 120 },
+      { k: "Desiderio", s: "Ultima carta: niente più carte, finite come volete voi. 🔥" }
+    ]
+  };
+  const PASS_PEGNI = ["un bacio lungo", "un capo in meno", "un complimento piccante", "un massaggio di 30 secondi", "un bacio dove decide l'altro"];
+
+  const DICE = {
+    azioni: { 1: [["💋","Bacia"],["🤲","Accarezza"],["😚","Sfiora con le labbra"],["💨","Soffia piano su"],["👆","Sfiora"],["💞","Bacia piano"]],
+              2: [["💋","Bacia"],["😈","Mordicchia"],["💆","Massaggia"],["👅","Lecca piano"],["💨","Soffia piano su"],["👆","Accarezza"]],
+              3: [["💋","Bacia"],["😈","Mordicchia"],["👅","Lecca"],["💆","Massaggia"],["🧊","Passa il ghiaccio su"],["🎲","Coccola come vuoi"]],
+              4: [["👅","Lecca"],["💋","Succhia piano"],["🤲","Stimola con la mano"],["😈","Mordicchia"],["💆","Massaggia con l'olio"],["🎁","Usa un giocattolo su"]] },
+    zone:   { 1: [["✋","le mani"],["🦒","il collo"],["👂","l'orecchio"],["😊","le guance"],["💪","le braccia"],["💋","le labbra"]],
+              2: [["🦒","il collo"],["🔙","la schiena"],["🦵","le gambe"],["👂","il lobo"],["💋","le labbra"],["🫶","la pancia"]],
+              3: [["🦒","il collo"],["🔙","la schiena"],["🦵","l'interno coscia"],["🍑","dove vuoi tu"],["❤️‍🔥","il petto"],["🎲","dove sceglie l'altro"]],
+              4: [["🔥","le parti intime"],["❤️‍🔥","il seno o il petto"],["🍒","i capezzoli"],["🍑","il sedere"],["🦵","l'interno coscia"],["🎲","dove sceglie l'altro"]] },
+    tempo:  [10, 15, 20, 30, 45, 60]
+  };
+
+  const PEOPLE = [{ name: "Petta", img: "petta.svg" }, { name: "Mari", img: "mari.svg" }];
+  const HEAT = { 1: "✨ Scintilla", 2: "🔥 Fuoco", 3: "🌋 Incendio", 4: "🔞 Senza Filtri" };
+  let maxLevel = 3;   // 4 solo se avete attivato "Senza Filtri" all'inizio
+  const CARDS_PER_LEVEL = 8;
+  let turn = 0, level = 1, drawn = 0, decks = {}, currentCard = null, sound = true, timer = null, autoLevel = true;
+  const $ = id => document.getElementById(id);
+
+  /* braci */
+  for (let i = 0; i < 26; i++){
+    const e = document.createElement("i");
+    e.style.left = Math.random() * 100 + "%";
+    e.style.animationDuration = 7 + Math.random() * 9 + "s";
+    e.style.animationDelay = -Math.random() * 14 + "s";
+    const s = 3 + Math.random() * 5; e.style.width = e.style.height = s + "px";
+    $("embers").appendChild(e);
+  }
+
+  function tone(freq, dur, vol){
+    if (!sound) return;
+    try {
+      const ctx = tone.ctx || (tone.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(vol || 0.12, ctx.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
+    } catch(e) {}
+  }
+  const chime = () => { tone(523, 0.6); setTimeout(() => tone(784, 0.8), 140); };
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  /* ---- stato ---- */
+  function setLevel(l, fromUser){
+    level = l;
+    if (fromUser) autoLevel = false;
+    document.body.className = "lv" + l;
+    $("heatName").textContent = HEAT[l];
+    $("levelSelect").value = String(l);
+    renderHeat();
+  }
+  function renderHeat(){
+    // ogni livello occupa metà barra; al terzo livello la barra è piena
+    const pct = ((level - 1) + (level < maxLevel ? (drawn % CARDS_PER_LEVEL) / CARDS_PER_LEVEL : 0)) / (maxLevel - 1) * 100;
+    $("heatBar").style.width = Math.min(100, Math.max(6, pct)) + "%";
+  }
+  function renderTurn(){
+    $("turnName").textContent = PEOPLE[turn].name;
+    $("turnImg").src = PEOPLE[turn].img;
+  }
+  function nextTurn(){ turn = 1 - turn; renderTurn(); }
+  const other = () => PEOPLE[1 - turn].name;
+
+  /* ---- carte ---- */
+  function drawCard(){
+    stopTimer();
+    if (currentCard) nextTurn();   // dopo la prima carta il turno passa all'altro
+    if (autoLevel && drawn > 0 && drawn % CARDS_PER_LEVEL === 0 && level < maxLevel){
+      setLevel(level + 1);
+      tone(330, 0.9, 0.15);
+    }
+    drawn++;
+    if (!decks[level] || !decks[level].length) decks[level] = shuffle([...CARDS[level]]);
+    currentCard = decks[level].pop();
+    const text = currentCard.s.replace(/\{lui_lei\}/g, other()).replace(/\{tu\}/g, PEOPLE[turn].name);
+    const card = $("card");
+    card.innerHTML = `<div class="kind">${({ "Verità": "🗣️", "Sfida": "🎯", "Massaggio": "💆", "Desiderio": "🌹" })[currentCard.k]} ${currentCard.k}</div>
+      <div class="card-text">${text}</div>
+      ${currentCard.t ? `<div class="timer" id="cardTimer">${currentCard.t}s</div>` : ""}`;
+    card.classList.remove("deal"); void card.offsetWidth; card.classList.add("deal");
+    $("passBtn").classList.remove("hidden");
+    $("timerBtn").classList.toggle("hidden", !currentCard.t);
+    $("drawBtn").textContent = "✅ FATTO · PROSSIMA";
+    renderHeat();
+    chime();
+  }
+  $("drawBtn").addEventListener("click", drawCard);
+  $("passBtn").addEventListener("click", () => {
+    stopTimer();
+    $("card").innerHTML = `<div class="kind">🙅 Passo</div><div class="card-text">Nessun problema!<br>Pegno dolce: ${pick(PASS_PEGNI)} per ${other()}.</div>`;
+    $("passBtn").classList.add("hidden"); $("timerBtn").classList.add("hidden");
+  });
+
+  /* ---- timer ---- */
+  function runTimer(secs, el, btn){
+    stopTimer();
+    let left = secs;
+    el.textContent = left + "s";
+    btn.textContent = "⏹️ Ferma timer";
+    timer = { btn, id: setInterval(() => {
+      left--;
+      el.textContent = left > 0 ? left + "s" : "⏰ Tempo!";
+      if (left > 0 && left <= 3) tone(660, 0.15, 0.08);
+      if (left <= 0){ stopTimer(); chime(); }
+    }, 1000) };
+  }
+  function stopTimer(){
+    if (!timer) return;
+    clearInterval(timer.id);
+    timer.btn.textContent = "⏱️ Avvia timer";
+    timer = null;
+  }
+  $("timerBtn").addEventListener("click", () => {
+    if (timer){ stopTimer(); return; }
+    if (currentCard && currentCard.t) runTimer(currentCard.t, $("cardTimer"), $("timerBtn"));
+  });
+
+  /* ---- dadi ---- */
+  let diceSecs = 0;
+  let rolledOnce = false;
+  $("rollBtn").addEventListener("click", () => {
+    stopTimer();
+    if (rolledOnce) nextTurn();   // ogni nuovo lancio passa all'altro
+    rolledOnce = true;
+    const a = pick(DICE.azioni[level]), z = pick(DICE.zone[level]), t = pick(DICE.tempo);
+    diceSecs = t;
+    const set = (id, emo, val) => { const d = $(id); d.classList.remove("spin"); void d.offsetWidth; d.classList.add("spin"); d.querySelector(".emo").textContent = emo; d.querySelector(".val").textContent = val; };
+    set("dieA", a[0], a[1]); set("dieB", z[0], z[1]); set("dieC", "⏳", t + " secondi");
+    $("diceSentence").textContent = `${PEOPLE[turn].name}, ${a[1].toLowerCase()} ${other()}: ${z[1]}, per ${t} secondi.`;
+    $("diceTimer").classList.remove("hidden"); $("diceTimer").textContent = t + "s";
+    $("diceTimerBtn").classList.remove("hidden");
+    $("rollBtn").textContent = "🎲 RILANCIA · tocca all'altro";
+    tone(440, 0.2); setTimeout(() => tone(554, 0.3), 120);
+  });
+  $("diceTimerBtn").addEventListener("click", () => {
+    if (timer){ stopTimer(); return; }
+    runTimer(diceSecs, $("diceTimer"), $("diceTimerBtn"));
+  });
+
+  /* ---- schede e controlli ---- */
+  $("tabs").addEventListener("click", e => {
+    const t = e.target.closest(".tab"); if (!t) return;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+    document.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== t.dataset.tab));
+  });
+  $("levelSelect").addEventListener("change", e => {
+    const v = Number(e.target.value);
+    if (v === 4 && maxLevel < 4){
+      if (!confirm("🔞 Livello Senza Filtri\n\nCarte e dadi espliciti. Lo attivate solo se volete entrambi. Continuare?")){ e.target.value = String(level); return; }
+      maxLevel = 4;
+    }
+    setLevel(v, true);
+  });
+  $("swapBtn").addEventListener("click", nextTurn);
+  $("soundBtn").addEventListener("click", () => { sound = !sound; $("soundBtn").textContent = sound ? "🔊" : "🔇"; });
+  $("restartBtn").addEventListener("click", () => {
+    if (!confirm("Ricominciare dal livello Scintilla?")) return;
+    stopTimer(); drawn = 0; decks = {}; currentCard = null; autoLevel = true; setLevel(1);
+    $("card").innerHTML = '<div class="back-face">🂠</div><div class="card-text">Gira la prima carta</div>';
+    $("drawBtn").textContent = "🃏 GIRA LA CARTA";
+    $("passBtn").classList.add("hidden"); $("timerBtn").classList.add("hidden");
+  });
+  document.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
+    maxLevel = $("unfilteredChk").checked ? 4 : 3;
+    const v = b.dataset.start;
+    turn = v === "r" ? Math.floor(Math.random() * 2) : Number(v);
+    renderTurn(); setLevel(1);
+    $("intro").classList.add("hidden"); $("game").classList.remove("hidden");
+    chime();
+  }));
+  $("gateOk").addEventListener("click", () => { $("gate").classList.add("hidden"); sessionStorage.setItem("caliente18", "1"); });
+  if (sessionStorage.getItem("caliente18")) $("gate").classList.add("hidden");
+</script>
+</body>
+</html>

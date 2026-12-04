@@ -138,6 +138,14 @@
       rules: ["Appare un personaggio con un dettaglio in grigio.", "La squadra di turno prova i colori e ne conferma uno.", "Giusto = +1, sbagliato = turno alla squadra successiva."]
     },
 
+    {
+      collection: "party", tags: ["visivi"], time: "15–30 min", players: "2+ squadre",
+      icon: "🕵️", title: "Indovina Chi", badge: "🟢 Foto a Raffica", ...G("#4ade80"),
+      desc: "Quasi 800 foto in cinque categorie (Celebrità, Film e Serie, Città, Animali e Cibo dal Mondo), una alla volta: la prima squadra che dice il nome giusto prende il punto. Con modalità sfocata per i più bravi.",
+      link: "indovina-chi.html",
+      rules: ["Si sceglie una categoria e appare una foto.", "La prima squadra che dice la risposta giusta prende il punto (+1).", "Le foto già viste non tornano finché la categoria non è finita."]
+    },
+
     /* ===================== DRINKING GAMES ===================== */
     {
       collection: "drink", icon: "🍻", title: "Il Più Probabile", badge: "🟠 Most Likely To", ...G("#ff9f1c"),
