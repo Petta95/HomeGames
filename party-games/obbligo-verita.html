@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obbligo o Verità — Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  body.theme-rose{
+    --accent: #ff4d8d; --accent2: #ff8a3d;
+    --accent-soft: rgba(255,77,141,0.16); --accent-glow: rgba(255,77,141,0.55);
+  }
+  .panel{
+    width: min(720px, 100%); margin: 0 auto; background: var(--glass-bg); border: 1px solid var(--glass-border);
+    border-radius: 24px; padding: 26px; backdrop-filter: blur(14px);
+  }
+  .panel h2{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 6px; }
+  .panel p.hint{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .name-row{ display: flex; gap: 8px; margin-bottom: 12px; }
+  .name-row input{
+    flex: 1; min-width: 0; font: 600 1rem 'Inter', sans-serif; color: #fff; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--glass-border); border-radius: 12px; padding: 11px 14px; outline: none;
+  }
+  .name-row input:focus{ border-color: var(--accent); }
+  .chips{ display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; margin-bottom: 18px; }
+  .chip{
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem;
+    background: var(--accent-soft); border: 1px solid var(--accent); color: #fff; padding: 6px 8px 6px 14px; border-radius: 999px;
+  }
+  .chip button{ width: 22px; height: 22px; border-radius: 50%; border: none; cursor: pointer; background: rgba(255,255,255,0.18); color: #fff; font-weight: 800; }
+  .levels{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .level{
+    text-align: center; cursor: pointer; border-radius: 16px; padding: 14px 8px; background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border); color: var(--text-muted); font-family: 'Poppins', sans-serif; font-weight: 700; transition: all 0.2s ease;
+  }
+  .level small{ display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.78rem; margin-top: 4px; }
+  .level.active{ border-color: var(--accent); background: var(--accent-soft); color: #fff; box-shadow: 0 0 22px -8px var(--accent-glow); }
+  .turn-name{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(2rem, 6vw, 3.4rem); color: var(--accent); text-align: center; line-height: 1.1; }
+  .turn-label{ text-align: center; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; }
+  .choice-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(720px, 100%); margin: 22px auto 0; }
+  .choice{
+    font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.3rem, 3.4vw, 2rem); cursor: pointer;
+    border-radius: 22px; padding: 26px 10px; border: 2px solid; background: rgba(255,255,255,0.04); color: #fff; transition: transform 0.15s ease;
+  }
+  .choice:hover{ transform: translateY(-3px) scale(1.02); }
+  .choice.truth{ border-color: #4dd9ff; box-shadow: 0 0 30px -12px #4dd9ff; }
+  .choice.dare{ border-color: #ff4d8d; box-shadow: 0 0 30px -12px #ff4d8d; }
+  .result-kind{ font-family: 'Poppins', sans-serif; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem; }
+  .result-kind.truth{ color: #4dd9ff; } .result-kind.dare{ color: #ff4d8d; }
+  .question-card.flip{ animation: cardIn 0.35s ease; }
+  @keyframes cardIn{ from{ opacity: 0; transform: translateY(14px) scale(0.98); } to{ opacity: 1; transform: none; } }
+  .hidden{ display: none !important; }
+  .small-link{ background: none; border: none; color: var(--text-muted); cursor: pointer; font-weight: 600; text-decoration: underline; margin-top: 14px; }
+  @media (max-width: 560px){ .levels{ grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="theme-rose">
+
+<div class="bg-blobs"><span></span><span></span></div>
+
+<nav class="navbar">
+  <a class="nav-back" href="menu.html?c=drink">← Drinking Games</a>
+  <span class="nav-title"><span class="dot"></span>🎭 Obbligo o Verità</span>
+  <span class="nav-counter" id="counter">Setup</span>
+</nav>
+
+<main class="stage">
+  <!-- SETUP -->
+  <section class="panel" id="setup">
+    <h2>👥 Chi gioca?</h2>
+    <p class="hint">Scrivi i nomi dei presenti (almeno 2): il gioco sceglie a chi tocca e chi coinvolgere negli obblighi.</p>
+    <form class="name-row" id="nameForm">
+      <input id="nameInput" maxlength="18" placeholder="Nome e Invio" autocomplete="off">
+      <button class="btn btn-primary" type="submit">+ Aggiungi</button>
+    </form>
+    <div class="chips" id="chips"></div>
+
+    <h2>🌡️ Livello</h2>
+    <div class="levels" id="levels">
+      <div class="level active" data-level="soft">🍹 Soft<small>Divertente, per tutti</small></div>
+      <div class="level" data-level="spicy">🌶️ Spicy<small>Imbarazzante e malizioso</small></div>
+      <div class="level" data-level="hot">🔥 Bollente +18<small>Solo adulti consenzienti</small></div>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <button class="btn btn-primary" id="startBtn">INIZIA ▶</button>
+    </div>
+  </section>
+
+  <!-- GIOCO -->
+  <section class="hidden" id="game" style="width:100%">
+    <div class="turn-label">Tocca a</div>
+    <div class="turn-name" id="turnName">—</div>
+
+    <div class="choice-row" id="choiceRow">
+      <button class="choice truth" data-kind="truth">🗣️ VERITÀ</button>
+      <button class="choice dare" data-kind="dare">🎯 OBBLIGO</button>
+    </div>
+
+    <div class="question-card hidden" id="resultCard" style="margin-top:22px">
+      <div class="result-kind" id="resultKind"></div>
+      <p class="question-text" id="resultText"></p>
+    </div>
+
+    <div class="info-box" id="refuseInfo">
+      🍺 <strong>Chi si rifiuta beve 2 sorsi.</strong> Il livello si può cambiare in qualsiasi momento qui sotto.
+    </div>
+
+    <div class="actions-row">
+      <button class="btn btn-outline hidden" id="refuseBtn">🍺 SI RIFIUTA (beve 2)</button>
+      <button class="btn btn-outline hidden" id="otherBtn">🔄 ALTRA CARTA</button>
+      <button class="btn btn-primary hidden" id="doneBtn">✅ FATTO · PROSSIMO ▶</button>
+    </div>
+    <div style="text-align:center">
+      <select id="levelSelect" class="small-link" style="text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:10px;padding:6px 10px;color:#fff">
+        <option value="soft">🍹 Soft</option><option value="spicy">🌶️ Spicy</option><option value="hot">🔥 Bollente +18</option>
+      </select>
+      <button class="small-link" id="editPlayersBtn">✏️ Modifica giocatori</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     CARTE — {altro} viene sostituito con il nome di un altro
+     giocatore scelto a caso.
+     ========================================================= */
+  const CARDS = {
+    soft: {
+      truth: [
+        "Qual è la figuraccia più grande che hai mai fatto?", "Qual è la bugia più grossa che hai detto ai tuoi genitori?", "Chi è stata la tua prima cotta?",
+        "Qual è la cosa più strana che hai mangiato?", "Qual è il tuo guilty pleasure musicale?", "Qual è stato il tuo peggior appuntamento?",
+        "Cosa cercheresti per prima cosa nel telefono di {altro}?", "Qual è l'abitudine più strana che hai quando sei solo in casa?", "Qual è la serie che ti vergogni di aver guardato tutta?",
+        "Qual è il regalo più brutto che hai ricevuto (e da chi)?", "Hai mai finto di essere malato? Per cosa?", "Qual è la cosa più infantile che fai ancora?",
+        "Chi in questa stanza ti fa più ridere?", "Qual è stata la tua fase peggiore (look, musica, capelli)?", "Qual è la tua paura più irrazionale?",
+        "Qual è l'ultima cosa che hai cercato su Google?", "Cosa faresti con un milione di euro domani?", "A chi qui affideresti un segreto e a chi mai?",
+        "Qual è stato il momento più imbarazzante con i tuoi genitori?", "Qual è il soprannome peggiore che ti hanno dato?", "Che voto daresti da 1 a 10 al tuo ultimo taglio di capelli?",
+        "Qual è il lavoro che non faresti mai, nemmeno per tanti soldi?", "Qual è il messaggio più imbarazzante che hai mandato?", "Hai mai pianto per un film? Quale?",
+        "Qual è la cosa più costosa che hai rotto?", "Se potessi scambiare vita con qualcuno qui per un giorno, chi sceglieresti?"
+      ],
+      dare: [
+        "Imita {altro} finché qualcuno non indovina chi è.", "Parla con un accento straniero fino al tuo prossimo turno.", "Fai 10 squat cantando una canzone.",
+        "Mostra l'ultima foto nella tua galleria.", "Fai una dichiarazione d'amore teatrale alla bottiglia più vicina.", "Balla 20 secondi senza musica.",
+        "Leggi ad alta voce l'ultimo messaggio che hai mandato.", "Fai il verso di un animale scelto da {altro}.", "Racconta una barzelletta: se nessuno ride, bevi.",
+        "Fai un complimento sincero a ogni persona presente.", "Parla in rima fino al tuo prossimo turno.", "Lascia che {altro} ti faccia una pettinatura.",
+        "Canta il ritornello di una canzone scelta dal gruppo.", "Fai una pubblicità improvvisata per l'oggetto più vicino a te.", "Tieni un cucchiaio sul naso per 10 secondi.",
+        "Mima un film: gli altri devono indovinarlo.", "Fai una sfilata da top model da una parte all'altra della stanza.", "Chiama qualcuno e cantagli \"tanti auguri\".",
+        "Scambia una scarpa con {altro} fino alla fine del gioco.", "Fai la tua migliore faccia sexy per una foto di gruppo.", "Non puoi dire \"sì\" né \"no\" fino al tuo prossimo turno.",
+        "Racconta la tua giornata come se fossi un telecronista sportivo.", "Fai 5 flessioni (o bevi 2 sorsi).", "Lascia che {altro} scelga la tua foto profilo per 1 ora."
+      ]
+    },
+    spicy: {
+      truth: [
+        "Chi qui presente baceresti se fossi obbligato?", "Qual è la cosa più audace che hai fatto per conquistare qualcuno?", "Con quanti ti sei baciato nella stessa serata, al massimo?",
+        "Qual è la tua più grande red flag in amore?", "Hai mai avuto una cotta per qualcuno di questo gruppo?", "Cosa ti attrae di più fisicamente in una persona?",
+        "Qual è il messaggio più piccante che hai mai scritto?", "Hai mai stalkerato un ex? Fin dove sei arrivato?", "Qual è il posto più strano dove hai baciato qualcuno?",
+        "Hai mai mentito sulla tua esperienza in amore?", "Chi di noi secondo te bacia meglio?", "Qual è il tuo tipo ideale, descritto in 3 parole?",
+        "Hai mai mandato un messaggio all'ex da ubriaco? Cosa hai scritto?", "Qual è la cosa che non perdoneresti mai in una relazione?", "Con chi qui andresti in vacanza da soli?",
+        "Qual è la cosa più imbarazzante che ti è successa durante un bacio?", "Quale celebrità è la tua fantasia proibita?", "Hai mai fatto ghosting? Perché?",
+        "Qual è la cosa più romantica che hai fatto per qualcuno?", "Hai mai avuto un appuntamento al buio?", "Cosa pensi davvero del partner di {altro}?",
+        "Qual è il complimento più bello che ti hanno fatto sul tuo aspetto?", "Hai mai flirtato per ottenere qualcosa?", "Qual è il tuo peggior bacio di sempre?"
+      ],
+      dare: [
+        "Fai un massaggio alle spalle a {altro} per 30 secondi.", "Sussurra qualcosa di seducente all'orecchio di {altro}.", "Mostra l'ultima chat con la persona che ti piace (o bevi 3 sorsi).",
+        "Fai un balletto sensuale di 15 secondi.", "Siediti in braccio a {altro} fino al tuo prossimo turno.", "Manda un'emoji 🔥 all'ultima persona con cui hai flirtato.",
+        "Lascia che il gruppo scriva il tuo stato WhatsApp per 10 minuti.", "Bacia la guancia di {altro}.", "Descrivi il tuo primo bacio mimandolo con la mano.",
+        "Fai la tua miglior frase di rimorchio a {altro}.", "Fai 10 secondi di contatto visivo intenso con {altro} senza ridere.", "Togliti un accessorio o un capo (non intimo) a scelta del gruppo.",
+        "Leggi a voce alta l'ultimo messaggio di una chat scelta da {altro}.", "Imita il modo in cui flirti di solito.", "Dai un voto da 1 a 10 al fascino di ogni persona presente.",
+        "Lascia che {altro} ti scriva una parola sul braccio con una penna.", "Fai finta di fare una proposta di matrimonio a {altro}.", "Fai una sfilata in versione \"sexy\" per la stanza.",
+        "Mangia qualcosa dalla mano di {altro}.", "Fai un'imitazione della tua celebrità preferita mentre flirta."
+      ]
+    },
+    hot: {
+      truth: [
+        "Qual è la tua fantasia che non hai mai confessato?", "Qual è il posto più rischioso dove l'hai fatto?", "Ti sei mai sentito attratto da qualcuno in questa stanza? Chi?",
+        "Qual è la parte del corpo che trovi più sexy in una persona?", "Qual è stata la tua notte più selvaggia?", "Hai mai fatto qualcosa di intimo di cui ti sei pentito?",
+        "Preferisci dominare o essere dominato?", "Qual è la cosa più piccante che hai fatto in vacanza?", "Hai mai mandato o ricevuto foto osé?",
+        "Qual è il tuo record di volte in una notte?", "Qual è la cosa più strana che ti eccita?", "Hai mai fatto qualcosa con qualcuno conosciuto la stessa sera?",
+        "Con chi qui presente passeresti una notte, se nessuno lo sapesse?", "Qual è il tuo gioco preferito in camera da letto?", "Hai mai provato giochi di ruolo o accessori?",
+        "Qual è la cosa più audace che faresti per il tuo partner?", "Hai mai fatto qualcosa in un luogo pubblico?", "Cosa ti fa perdere la testa in un bacio?",
+        "Qual è la tua posizione preferita?", "Qual è il messaggio più esplicito che hai mai mandato?"
+      ],
+      dare: [
+        "Bacia {altro} (dove decide {altro}: guancia, collo o mano).", "Fai una lap dance di 20 secondi a {altro}.", "Togli un capo di abbigliamento a scelta tua.",
+        "Fai un succhiotto finto (con le labbra sulla mano) a {altro} mentre il gruppo cronometra 10 secondi.", "Lascia che {altro} ti bendi e indovina chi ti tocca la mano.", "Descrivi nei dettagli il bacio perfetto guardando {altro}.",
+        "Bevi un sorso dal bicchiere di {altro} tenuto da {altro}.", "Fai 30 secondi di massaggio a {altro} nel punto che sceglie.", "Mordi delicatamente il lobo dell'orecchio di {altro} (se d'accordo, altrimenti bevi 3).",
+        "Mostra la foto più sexy che hai nel telefono (o bevi 3 sorsi).", "Fai un body shot (sale, shot, limone) su {altro}.", "Racconta la tua ultima volta in 3 frasi.",
+        "Scambia un capo di abbigliamento con {altro} fino a fine gioco.", "Imita un tuo momento di passione usando solo suoni.", "Siediti sulle gambe di {altro} e sussurragli una fantasia.",
+        "Fai 7 minuti in un'altra stanza con {altro} (o bevete entrambi 2 sorsi).", "Lascia che {altro} ti tolga un accessorio usando solo i denti.", "Fai il tuo spogliarello più lento togliendo solo le scarpe."
+      ]
+    }
+  };
+
+  const PLAYERS_KEY = "homeGamesDrinkPlayers";
+  let players = []; try { players = JSON.parse(localStorage.getItem(PLAYERS_KEY)) || []; } catch(e) {}
+  let level = "soft", adultOk = false, turnOrder = [], current = null, lastKind = null, decks = {}, turns = 0;
+
+  const $ = id => document.getElementById(id);
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  /* ---- setup ---- */
+  function renderChips(){
+    $("chips").innerHTML = players.map((p, i) => `<span class="chip">${esc(p)}<button type="button" data-i="${i}" aria-label="Rimuovi">×</button></span>`).join("")
+      || '<span style="color:var(--text-muted)">Nessun giocatore ancora…</span>';
+    localStorage.setItem(PLAYERS_KEY, JSON.stringify(players));
+  }
+  $("nameForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("nameInput").value.trim();
+    if (v && !players.includes(v)) players.push(v);
+    $("nameInput").value = "";
+    renderChips();
+  });
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]");
+    if (b){ players.splice(Number(b.dataset.i), 1); renderChips(); }
+  });
+  function confirmAdult(want){
+    if (want !== "hot" || adultOk) return true;
+    if (!confirm("🔥 Livello Bollente +18\n\nCarte esplicite per adulti: giocatelo solo se tutti i presenti sono maggiorenni e d'accordo. Ognuno può sempre rifiutare e bere. Continuare?")) return false;
+    adultOk = true; return true;
+  }
+  $("levels").addEventListener("click", e => {
+    const l = e.target.closest(".level");
+    if (!l || !confirmAdult(l.dataset.level)) return;
+    level = l.dataset.level;
+    document.querySelectorAll(".level").forEach(x => x.classList.toggle("active", x === l));
+  });
+  $("startBtn").addEventListener("click", () => {
+    if (players.length < 2){ alert("Servono almeno 2 giocatori."); return; }
+    $("setup").classList.add("hidden");
+    $("game").classList.remove("hidden");
+    $("levelSelect").value = level;
+    turnOrder = []; turns = 0;
+    nextTurn();
+  });
+  $("editPlayersBtn").addEventListener("click", () => { $("game").classList.add("hidden"); $("setup").classList.remove("hidden"); $("counter").textContent = "Setup"; });
+  $("levelSelect").addEventListener("change", e => {
+    if (!confirmAdult(e.target.value)){ e.target.value = level; return; }
+    level = e.target.value;
+  });
+
+  /* ---- turni ---- */
+  function nextTurn(){
+    if (!turnOrder.length){
+      turnOrder = shuffle([...players]);
+      if (turnOrder.length > 1 && turnOrder[0] === current) turnOrder.push(turnOrder.shift());
+    }
+    current = turnOrder.shift();
+    turns++;
+    $("turnName").textContent = current;
+    $("counter").textContent = `Turno ${turns}`;
+    $("choiceRow").classList.remove("hidden");
+    $("resultCard").classList.add("hidden");
+    ["refuseBtn", "otherBtn", "doneBtn"].forEach(id => $(id).classList.add("hidden"));
+  }
+  function draw(kind){
+    const key = level + "-" + kind;
+    if (!decks[key] || !decks[key].length) decks[key] = shuffle([...CARDS[level][kind]]);
+    const others = players.filter(p => p !== current);
+    const other = () => others[Math.floor(Math.random() * others.length)] || "qualcuno";
+    let picked = null;
+    return decks[key].pop().replace(/\{altro\}/g, () => picked || (picked = other()));
+  }
+  function showCard(kind){
+    lastKind = kind;
+    $("resultKind").textContent = kind === "truth" ? "🗣️ Verità" : "🎯 Obbligo";
+    $("resultKind").className = "result-kind " + kind;
+    $("resultText").textContent = draw(kind);
+    const card = $("resultCard");
+    card.classList.remove("hidden", "flip"); void card.offsetWidth; card.classList.add("flip");
+    $("choiceRow").classList.add("hidden");
+    ["refuseBtn", "otherBtn", "doneBtn"].forEach(id => $(id).classList.remove("hidden"));
+  }
+  document.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => showCard(b.dataset.kind)));
+  $("otherBtn").addEventListener("click", () => showCard(lastKind));
+  $("doneBtn").addEventListener("click", nextTurn);
+  $("refuseBtn").addEventListener("click", () => { $("resultText").textContent = `🍺 ${current} beve 2 sorsi!`; $("refuseBtn").classList.add("hidden"); $("otherBtn").classList.add("hidden"); });
+
+  renderChips();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

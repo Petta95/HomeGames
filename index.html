@@ -35,6 +35,10 @@
     --c-prossimamente-soft: rgba(255, 194, 71, 0.18);
     --c-misto: #e04fb0;              /* Party + Competizione */
     --c-misto-soft: rgba(224, 79, 176, 0.18);
+    --c-drink: #ff8a3d;              /* Drinking Games */
+    --c-drink-soft: rgba(255, 138, 61, 0.18);
+    --c-strumenti: #2dd4bf;          /* Strumenti per la serata */
+    --c-strumenti-soft: rgba(45, 212, 191, 0.18);
 
     --accent: #4dd9ff;
     --glass-border: rgba(255, 255, 255, 0.10);
@@ -266,6 +270,25 @@
     margin-bottom: 22px;
   }
 
+  .card-count{
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: #06090f;
+    background: var(--card-color);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin: -6px 0 16px;
+    align-self: flex-start;
+  }
+  .card-extra.oldstyle{
+    color: #e9d8b4;
+    background: rgba(233, 216, 180, 0.08);
+    border: 1px dashed rgba(233, 216, 180, 0.6);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.3px;
+  }
   .card-extra{
     display: inline-flex;
     align-items: center;
@@ -361,9 +384,17 @@
     color: var(--text-muted);
     font-size: 0.88rem;
     line-height: 1.5;
-    margin-bottom: 18px;
+    margin-bottom: 8px;
     max-width: 760px;
   }
+  .teams-help{ margin-bottom: 18px; max-width: 760px; font-size: 0.85rem; color: var(--text-muted); }
+  .teams-help summary{
+    cursor: pointer; display: inline-block; list-style: none;
+    font-weight: 700; color: var(--accent); padding: 2px 0;
+  }
+  .teams-help summary::-webkit-details-marker{ display: none; }
+  .teams-help ul{ margin: 8px 0 0 18px; line-height: 1.55; }
+  .teams-help li{ margin-bottom: 4px; }
   .teams-count-row{
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
   }
@@ -479,7 +510,15 @@
 <section class="teams-panel" id="teamsPanel">
   <div class="teams-panel-head">
     <h2>🏆 Le Tue Squadre</h2>
-    <p>Imposta nomi, colori e punteggio una volta sola: verranno usati automaticamente in Battaglia all'Asta, Numero Esatto, Nomi Cose Città Speed, Family Feud e Ordina, senza doverli richiedere di nuovo ad ogni partita. I punti match valgono solo dentro un gioco e si azzerano quando ne esci; a fine gioco premi "🏁 Termina Partita" (in basso a destra in ogni gioco) e chi ha più punti match prende 🏆 1 punto gioco; puoi correggerlo anche a mano.</p>
+    <p>Nomi, colori e punteggi valgono in automatico in tutti i giochi a squadre: impostali una volta sola.</p>
+    <details class="teams-help">
+      <summary>ⓘ Come funziona</summary>
+      <ul>
+        <li><strong>Punti match</strong>: si sommano dentro un gioco. Restano anche se torni al menu dei giochi, si azzerano quando torni qui alla Home.</li>
+        <li>A fine gioco premi <strong>🏁 Termina Partita</strong> (in basso a destra): chi ha più punti match prende <strong>🏆 1 punto gioco</strong>.</li>
+        <li>I punti gioco sono la classifica della serata. Puoi correggere tutto a mano con − e +.</li>
+      </ul>
+    </details>
   </div>
   <div class="teams-count-row" id="teamsCountRow"></div>
   <div class="teams-grid" id="teamsGrid"></div>
@@ -494,7 +533,6 @@
     <button class="filter-btn active" data-filter="tutti">Tutti</button>
     <button class="filter-btn" data-filter="competizione">🔴 Competitivi</button>
     <button class="filter-btn" data-filter="party">🟣 Party / Casual</button>
-    <button class="filter-btn" data-filter="prossimamente">🟡 Da Creare</button>
   </div>
   <button class="random-btn" id="randomBtn">🎲 Scegli a Caso!</button>
 </div>
@@ -503,8 +541,9 @@
   <!-- Le card vengono generate dinamicamente da JavaScript -->
 </main>
 
-<footer>HOME GAMES · Serate tra amici · Aggiorna l'array <code>GAMES</code> per aggiungere nuovi giochi</footer>
+<footer>HOME GAMES · Serate tra amici</footer>
 
+<script src="party-games/games-list.js"></script>
 <script>
   /* =========================================================
      SQUADRE GLOBALI — nomi, colori e punteggio condivisi con
@@ -668,36 +707,60 @@
      DATI DEI GIOCHI
      Per aggiungere un nuovo gioco basta inserire un nuovo
      oggetto in questo array: la UI si aggiorna da sola.
-     categories: uno o più tra "competizione" | "party" | "prossimamente".
+     categories: "competizione" | "party" (filtri) oppure "strumenti" (solo in Tutti); style forza un colore (es. "drink").
      Colore e badge dipendono SOLO dalla tipologia (vedi TYPE_STYLES),
      così i giochi dello stesso tipo hanno sempre lo stesso colore.
      ========================================================= */
+  const N_PARTY = (window.PARTY_GAMES || []).length;
+  const N_DRINK = (window.DRINK_GAMES || []).length;
   const GAMES = [
     {
       id: "party-collection",
       icon: "🎉",
-      title: "Party Games Collection",
+      title: `Party Games — ${N_PARTY} Sfide da Salotto`,
       categories: ["party", "competizione"],
-      description: "Lista di minigiochi party-competitivi pronti da giocare: Il Più Probabile, Dilemmi Morali, Chi Si Conosce Meglio, Fire Down, Nomi Cose Città Speed, Ordina, Family Feud, Numero Esatto, Il Picco, Skill Test, Battaglia all'Asta, La Ghigliottina e Duello Lampo. Perfetti per rompere il ghiaccio e ridere insieme.",
+      description: `Asta, musica, quiz visivi, classifiche e prove lampo: ${N_PARTY} minigiochi a squadre da proiettare in TV, con punti condivisi e 🏆 a fine gioco.`,
+      count: `🎮 ${N_PARTY} giochi`,
       link: "party-games/menu.html",
+      extraNote: null
+    },
+    {
+      id: "drinking-games",
+      icon: "🍹",
+      title: "Drinking Games",
+      categories: ["party"],
+      description: "Ice-breaker e giochi da bere: Il Più Probabile, Dilemmi, Mai Dire Mai, Obbligo o Verità e la Ruota del Brindisi, con pacchetti piccanti +18. Bevete responsabilmente!",
+      count: `🍹 ${N_DRINK} giochi`,
+      style: "drink",
+      link: "party-games/menu.html?c=drink",
       extraNote: null
     },
     {
       id: "pettaquiz",
       icon: "🧠",
-      title: "PettaQuiz",
+      title: "PettaQuiz — Il Quizzone a Squadre",
       categories: ["party", "competizione"],
-      description: "Grande sfida a squadre ricca di minigiochi, quiz di cultura generale, reattività e prove veloci. Vince la squadra con più punti!",
+      description: "La sfida a round: cultura generale, riflessi e prove veloci. Una sola partita lunga, una sola squadra campione.",
       link: "https://petta95.github.io/pettaquiz/index.html",
-      extraNote: null
+      extraNote: "📼 Old style — il PettaQuiz originale, grafica e regole d'epoca",
+      extraClass: "oldstyle"
     },
     {
       id: "tournament",
-      icon: "🏆",
-      title: "Tournament",
+      icon: "⚔️",
+      title: "Torneo — Chi è il Migliore?",
       categories: ["party"],
-      description: "Sfida di votazione a gironi! Scegliamo e votiamo la preferita per ogni categoria (cibo, celebrità, serie tv, ecc.). Nessun vincitore singolo, solo dibattito e divertimento.",
+      description: "64 categorie a eliminazione diretta: pizza contro sushi, Shrek contro Toy Story… votate sfida dopo sfida fino alla finale. Nessun punto, solo discussioni.",
       link: "https://petta95.github.io/Torneo/index.html",
+      extraNote: null
+    },
+    {
+      id: "arbitro",
+      icon: "📖",
+      title: "Regolamento e Arbitro",
+      categories: ["strumenti"],
+      description: "Regole veloci di tutti i giochi, timer universale, dadi e moneta, sorteggio delle squadre e di chi inizia dai nomi dei presenti.",
+      link: "party-games/arbitro.html",
       extraNote: null
     }
   ];
@@ -707,9 +770,11 @@
     "party+competizione": { color: "var(--c-misto)",         soft: "var(--c-misto-soft)",         badge: "🔴🟣 Party & Competizione" },
     "competizione":       { color: "var(--c-competizione)",  soft: "var(--c-competizione-soft)",  badge: "🔴 Competizione / Sfida a Squadre" },
     "party":              { color: "var(--c-party)",         soft: "var(--c-party-soft)",         badge: "🟣 Party / No Competizione" },
-    "prossimamente":      { color: "var(--c-prossimamente)", soft: "var(--c-prossimamente-soft)", badge: "🟡 Da Creare" }
+    "drink":              { color: "var(--c-drink)",         soft: "var(--c-drink-soft)",         badge: "🍹 Party / Da Bere" },
+    "strumenti":          { color: "var(--c-strumenti)",     soft: "var(--c-strumenti-soft)",     badge: "🧰 Strumento per la Serata" }
   };
   function gameType(game){
+    if (game.style) return game.style;
     const c = game.categories;
     if (c.includes("party") && c.includes("competizione")) return "party+competizione";
     return c[0];
@@ -732,9 +797,9 @@
     card.innerHTML = `
       <div class="card-icon">${game.icon}</div>
       <h2 class="card-title">${game.title}</h2>
-      <span class="card-badge">${style.badge || ""}</span>
+      <span class="card-badge">${style.badge || ""}</span>${game.count ? `<span class="card-count">${game.count}</span>` : ""}
       <p class="card-desc">${game.description}</p>
-      ${game.extraNote ? `<span class="card-extra">${game.extraNote}</span>` : ""}
+      ${game.extraNote ? `<span class="card-extra ${game.extraClass || ""}">${game.extraNote}</span>` : ""}
       <a class="play-btn" href="${game.link}" target="_blank" rel="noopener noreferrer">GIOCA ORA ▶</a>
     `;
     return card;

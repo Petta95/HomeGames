@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mai Dire Mai — Drinking Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  body.theme-violet{
+    --accent: #b06aff; --accent2: #ff4d8d;
+    --accent-soft: rgba(176,106,255,0.16); --accent-glow: rgba(176,106,255,0.55);
+  }
+  .pack-switch{
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 5px; margin: 0 auto 18px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    border-radius: 999px; backdrop-filter: blur(12px);
+  }
+  .pack-btn{
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem;
+    color: var(--text-muted); background: transparent; border: none;
+    padding: 9px 20px; border-radius: 999px; cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .pack-btn:hover{ color: #f2f4ff; }
+  .pack-btn.active{ background: var(--accent); color: #06090f; box-shadow: 0 0 18px -4px var(--accent-glow); }
+  .question-text .nhie{ display: block; font-size: 0.55em; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .question-card.flip{ animation: cardIn 0.35s ease; }
+  @keyframes cardIn{ from{ opacity: 0; transform: translateY(14px) scale(0.98); } to{ opacity: 1; transform: none; } }
+</style>
+</head>
+<body class="theme-violet">
+
+<div class="bg-blobs"><span></span><span></span></div>
+
+<nav class="navbar">
+  <a class="nav-back" href="menu.html?c=drink">← Drinking Games</a>
+  <span class="nav-title"><span class="dot"></span>🙊 Mai Dire Mai</span>
+  <span class="nav-counter" id="counter">Frase 1/1</span>
+</nav>
+
+<main class="stage">
+  <div class="pack-switch" role="group" aria-label="Pacchetto frasi">
+    <button type="button" class="pack-btn active" data-pack="soft">🍹 Soft</button>
+    <button type="button" class="pack-btn" data-pack="amici">👯 Tra amici</button>
+    <button type="button" class="pack-btn" data-pack="spicy">🌶️ Piccante +18</button>
+    <button type="button" class="pack-btn" data-pack="mix">🎲 Mix</button>
+  </div>
+
+  <div class="question-card" id="card">
+    <div class="question-eyebrow" id="eyebrow">Chi l'ha fatto beve!</div>
+    <p class="question-text" id="questionText"><span class="nhie">Non ho mai…</span>Caricamento…</p>
+  </div>
+
+  <div class="info-box">
+    🍹 <strong>Regola:</strong> chi l'ha fatto beve un sorso. Se beve <strong>una sola persona</strong>, deve raccontare com'è andata… oppure bere di nuovo!
+  </div>
+
+  <div class="actions-row">
+    <button class="btn btn-outline" id="prevBtn">◀ INDIETRO</button>
+    <button class="btn btn-primary" id="nextBtn">PROSSIMA FRASE ▶</button>
+  </div>
+</main>
+
+<script>
+  /* =========================================================
+     FRASI — "Non ho mai…" (la parte iniziale è già mostrata)
+     ========================================================= */
+  const SOFT = [
+    "mangiato qualcosa caduto per terra", "finto di stare male per saltare la scuola o il lavoro", "cantato a squarciagola in macchina da solo",
+    "parlato da solo per strada", "riso a un funerale o in un momento serio", "guardato una serie intera in un weekend",
+    "perso il telefono e poi trovato in tasca", "dormito più di 14 ore di fila", "bruciato l'acqua della pasta",
+    "inviato un messaggio alla persona sbagliata", "fatto finta di conoscere una canzone", "mangiato una pizza intera da solo",
+    "inciampato davanti a tanta gente", "fatto un selfie con uno sconosciuto famoso", "chiamato un insegnante \"mamma\" o \"papà\"",
+    "dimenticato il nome di qualcuno subito dopo averlo sentito", "salutato qualcuno che salutava un altro", "pianto per un film d'animazione",
+    "detto \"ho quasi finito\" senza aver iniziato", "fatto un tatuaggio", "preso una multa", "vinto qualcosa a una lotteria o un gratta e vinci",
+    "rotto uno schermo del telefono", "fatto il bagno al mare di notte", "visto l'alba senza essere andato a dormire",
+    "mangiato cibo scaduto da giorni (consapevolmente)", "cucinato qualcosa di immangiabile per ospiti", "dimenticato un compleanno importante",
+    "usato lo stesso paio di calzini due giorni di fila", "riciclato un regalo ricevuto", "finto di essere al telefono per evitare qualcuno",
+    "spoilerato un film o una serie apposta", "comprato qualcosa di inutile alle 3 di notte online", "perso un aereo o un treno",
+    "fatto una figuraccia a un colloquio", "parlato con il mio animale come se fosse una persona", "mangiato colazione a cena",
+    "giocato a un videogioco per più di 8 ore di fila", "fatto karaoke in pubblico", "ballato da solo davanti allo specchio",
+    "detto una bugia per uscire prima da una festa", "provato a tagliarmi i capelli da solo", "chiuso le chiavi dentro casa o in macchina",
+    "letto un libro intero in un giorno", "visto un fantasma (o creduto di vederlo)", "fatto un viaggio da solo",
+    "mangiato sushi con le mani", "fatto un bagno di mezzanotte in piscina", "perso il portafoglio", "cantato al karaoke una canzone che non sapevo",
+    "vomitato in un mezzo di trasporto", "fatto una maratona di film horror", "girato un video diventato virale (anche solo nel gruppo)",
+    "litigato con un navigatore", "dimenticato di aver messo qualcosa in forno", "detto \"ti amo\" per sbaglio a qualcuno",
+    "sbagliato aula, ufficio o festa", "fatto campeggio", "mangiato un insetto", "parlato a un pallone come Tom Hanks"
+  ];
+  const AMICI = [
+    "parlato male di qualcuno in questa stanza", "letto i messaggi di qualcun altro di nascosto", "finto di non vedere un messaggio di qualcuno qui",
+    "avuto una cotta per qualcuno di questo gruppo", "dimenticato il compleanno di qualcuno qui presente", "silenziato un gruppo WhatsApp di questi amici",
+    "mentito a qualcuno qui presente per non uscire", "fatto uno screenshot di una chat per mandarlo a qualcun altro", "stalkerato l'ex di un amico",
+    "copiato l'outfit di qualcuno di questo gruppo", "riso di nascosto di una foto di qualcuno qui", "preso in prestito qualcosa e non restituito",
+    "inventato una scusa per non prestare soldi a un amico", "detto un segreto che mi avevano chiesto di non dire", "finto che un regalo mi piacesse",
+    "baciato qualcuno che piaceva a un mio amico", "detto \"sto arrivando\" mentre ero ancora sotto la doccia", "spiato il profilo di qualcuno qui fino a foto di anni fa",
+    "messo like per sbaglio a una foto vecchissima", "pianto davanti a qualcuno di questo gruppo", "dormito sul divano di qualcuno qui presente",
+    "rubato cibo dal frigo di un amico", "fatto ghosting a qualcuno", "scritto all'ex da ubriaco", "cancellato un messaggio prima che lo leggessero",
+    "avuto un profilo social falso", "votato per me stesso in un sondaggio di gruppo", "lasciato qualcuno via messaggio",
+    "dato un consiglio d'amore che io per primo non avrei seguito", "finto di essere single", "finto di essere fidanzato",
+    "litigato con qualcuno di questo gruppo per una cavolata", "sparlato del regalo di qualcuno qui", "guardato una serie andando avanti senza il partner",
+    "detto a un amico che il suo partner non mi piaceva", "fatto un gruppo WhatsApp senza una persona per parlare di lei", "riciclato un regalo ricevuto da qualcuno qui",
+    "fatto finta di ridere a una battuta di qualcuno qui", "ingannato qualcuno qui a un gioco da tavolo", "preso il merito di un'idea non mia",
+    "mandato un vocale di più di 5 minuti", "ascoltato un vocale a velocità 2x per un amico qui", "risposto \"ahahah\" senza ridere davvero",
+    "nascosto una relazione ai miei amici", "chiesto il numero a qualcuno conosciuto quella sera stessa", "fatto pace con qualcuno solo per convenienza",
+    "fatto il doppio gioco tra due amici che litigavano", "commentato una foto con un'emoji per non dire cosa pensavo", "dimenticato il nome del partner di un amico",
+    "mentito sull'età"
+  ];
+  const SPICY = [
+    "baciato uno sconosciuto in discoteca", "mandato una foto osé", "fatto sesso in macchina", "avuto una storia di una notte",
+    "baciato qualcuno dello stesso sesso", "fatto sesso in un luogo pubblico", "finto un orgasmo", "usato un'app di incontri",
+    "avuto un appuntamento con due persone nello stesso giorno", "fatto sesso al primo appuntamento", "dormito con un ex dopo esserci lasciati",
+    "fatto sesso in casa dei genitori", "fatto il bagno nudo", "avuto una fantasia su qualcuno qui presente", "mandato un messaggio piccante alla persona sbagliata",
+    "fatto sesso al telefono o in videochiamata", "comprato un sex toy", "fatto un succhiotto visibile a qualcuno", "fatto sesso in spiaggia",
+    "baciato più di una persona nella stessa sera", "avuto una relazione segreta", "fatto un gioco di ruolo a letto", "avuto un'avventura in vacanza",
+    "fatto sesso in un bagno pubblico", "provato le manette", "detto il nome sbagliato in un momento intimo", "fatto sesso con qualcuno conosciuto quella sera",
+    "mandato un vocale piccante", "fatto uno spogliarello", "avuto un'esperienza a tre", "visto un film per adulti con qualcuno", "fatto sesso in ufficio o a scuola",
+    "flirtato con qualcuno per avere qualcosa gratis", "baciato qualcuno per una scommessa", "dormito nudo a casa di qualcuno", "avuto una cotta per il partner di un amico",
+    "fatto sesso più di 3 volte in una notte", "fatto sesso in tenda", "mandato una foto osé e poi me ne sono pentito", "avuto una storia con un collega",
+    "fatto skinny dipping in piscina", "scritto un messaggio piccante da ubriaco", "baciato qualcuno sotto il vischio solo per il vischio",
+    "fatto un massaggio che è finito in altro", "ricevuto una lap dance", "messo dell'intimo provocante per una sorpresa", "fatto sesso nella doccia",
+    "dimenticato con chi avevo passato la notte", "baciato qualcuno in questa stanza", "fatto il primo passo con qualcuno molto più grande di me",
+    "avuto un sogno erotico su qualcuno qui presente", "guardato di nascosto qualcuno cambiarsi", "fatto sesso in un camerino", "avuto un amico con benefici",
+    "registrato un momento intimo", "fatto sesso su un treno, aereo o nave", "rifiutato qualcuno e poi me ne sono pentito",
+    "fatto sexting durante il lavoro", "mentito sul numero di partner avuti", "baciato due persone di questo gruppo"
+  ];
+
+  const PACKS = {
+    soft:  { deck: () => SOFT, adult: false, eyebrow: "🍹 Soft — Chi l'ha fatto beve!" },
+    amici: { deck: () => AMICI, adult: false, eyebrow: "👯 Tra amici — Chi l'ha fatto beve!" },
+    spicy: { deck: () => SPICY, adult: true, eyebrow: "🌶️ Piccante +18 — Chi l'ha fatto beve!" },
+    mix:   { deck: () => [...SOFT, ...AMICI, ...SPICY], adult: true, eyebrow: "🎲 Mix — Chi l'ha fatto beve!" }
+  };
+
+  let pack = "soft", adultOk = false, order = [], index = 0;
+  const card = document.getElementById("card");
+  const qText = document.getElementById("questionText");
+  const eyebrow = document.getElementById("eyebrow");
+  const counter = document.getElementById("counter");
+  const packBtns = document.querySelectorAll(".pack-btn");
+
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function show(){
+    qText.innerHTML = '<span class="nhie">Non ho mai…</span>' + order[index].charAt(0).toUpperCase() + order[index].slice(1) + ".";
+    counter.textContent = `Frase ${index + 1}/${order.length}`;
+    card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
+  }
+
+  function setPack(want){
+    if (PACKS[want].adult && !adultOk){
+      if (!confirm("🌶️ Pacchetto piccante +18\n\nFrasi esplicite per adulti: giocatelo solo se tutti i presenti sono maggiorenni e d'accordo. Continuare?")) return;
+      adultOk = true;
+    }
+    pack = want;
+    packBtns.forEach(b => b.classList.toggle("active", b.dataset.pack === pack));
+    eyebrow.textContent = PACKS[pack].eyebrow;
+    order = shuffle([...PACKS[pack].deck()]);
+    index = 0;
+    show();
+  }
+  packBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.pack !== pack) setPack(b.dataset.pack); }));
+
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    index++;
+    if (index >= order.length){ order = shuffle([...PACKS[pack].deck()]); index = 0; }
+    show();
+  });
+  document.getElementById("prevBtn").addEventListener("click", () => { if (index > 0){ index--; show(); } });
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === " "){ e.preventDefault(); document.getElementById("nextBtn").click(); }
+    if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+  });
+
+  order = shuffle([...SOFT]);
+  eyebrow.textContent = PACKS.soft.eyebrow;
+  show();
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

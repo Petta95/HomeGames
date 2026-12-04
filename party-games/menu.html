@@ -95,6 +95,42 @@
     transition: filter 0.2s ease, transform 0.2s ease;
   }
   .box-play:hover{ filter: brightness(1.12); transform: scale(1.02); }
+
+  /* Meta della card: durata e giocatori */
+  .box-meta{ display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 16px; }
+  .box-meta span{
+    font-size: 0.8rem; font-weight: 600; color: #dfe4ff;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    padding: 4px 10px; border-radius: 999px;
+  }
+
+  /* Filtri per tipo + scegli a caso */
+  .hub-controls{
+    max-width: 1180px; margin: 18px auto 0; padding: 0 24px;
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center;
+  }
+  .hub-filters{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .hub-filter{
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.9rem;
+    color: var(--text-muted); background: var(--glass-bg); border: 1px solid var(--glass-border);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .hub-filter:hover{ color: #f2f4ff; border-color: rgba(255,255,255,0.3); }
+  .hub-filter.active{ color: #06090f; background: #f2f4ff; border-color: #f2f4ff; }
+  .hub-filter .n{ opacity: 0.6; font-weight: 600; margin-left: 4px; }
+  .hub-random{
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.95rem;
+    color: #06090f; background: linear-gradient(90deg, #ff9f1c, #ff2d55);
+    border: none; padding: 9px 20px; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 8px 24px -8px rgba(255,45,85,0.7); transition: transform 0.2s ease;
+  }
+  .hub-random:hover{ transform: scale(1.05); }
+  .game-box.shuffling{ border-color: #fff; transform: scale(1.03); box-shadow: 0 0 40px -6px var(--box-glow); }
+  .game-box.chosen{ border-color: var(--box-color); transform: scale(1.05); box-shadow: 0 0 0 3px var(--box-color), 0 0 60px -4px var(--box-glow); }
+  .hub-empty{ grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px 0; }
+
+  /* Raccolta Drinking Games */
+  body.drink .hub-title{ background: linear-gradient(90deg, #ffc247, #ff4d8d, #b06aff); -webkit-background-clip: text; background-clip: text; }
 </style>
 </head>
 <body>
@@ -102,220 +138,103 @@
 <div class="bg-blobs"><span></span><span></span></div>
 
 <header class="hub-header">
-  <h1 class="hub-title">🎉 Party Games Collection</h1>
-  <p class="hub-subtitle">Scegli il minigioco per la vostra serata — decide Petta!</p>
+  <h1 class="hub-title" id="hubTitle">🎉 Party Games</h1>
+  <p class="hub-subtitle" id="hubSubtitle">Scegli il minigioco per la vostra serata — decide Petta!</p>
   <a class="back-home" href="../index.html">← Torna a HOME GAMES</a>
 </header>
+
+<div class="hub-controls">
+  <div class="hub-filters" id="hubFilters"></div>
+  <button type="button" class="hub-random" id="hubRandom">🎲 Scegli a Caso!</button>
+</div>
 
 <main class="hub-grid" id="hubGrid">
   <!-- Le card vengono generate da JS a partire dall'array GAMES qui sotto -->
 </main>
 
+<script src="games-list.js"></script>
 <script>
-  /* Array di configurazione: per aggiungere un futuro minigioco basta
-     aggiungere un oggetto qui e collegare la relativa pagina HTML. */
-  const GAMES = [
-    {
-      icon: "🍻",
-      title: "Il Più Probabile",
-      badge: "🟠 Most Likely To",
-      color: "#ff9f1c",
-      soft: "rgba(255,159,28,0.16)",
-      glow: "rgba(255,159,28,0.5)",
-      desc: "Vota chi tra i tuoi amici è più propenso a... Chi prende più voti, beve! Quattro pacchetti: Classiche, Tra di noi, Spicy +18 ed Extra piccante.",
-      link: "most-likely.html"
-    },
-    {
-      icon: "⚖️",
-      title: "Dilemmi Morali",
-      badge: "🔴 Dibattito & Etica",
-      color: "#ff2d55",
-      soft: "rgba(255,45,85,0.16)",
-      glow: "rgba(255,45,85,0.5)",
-      desc: "Scelte impossibili da fare in coppia o in gruppo: dilemmi morali, \"Preferiresti…\" assurdi e \"Lo faresti per…?\". Tocca A o B per contare i voti e vedere come si divide il gruppo.",
-      link: "dilemmi.html"
-    },
-    {
-      icon: "💞",
-      title: "Chi Si Conosce Meglio",
-      badge: "🔵 Coppie & Amici",
-      color: "#4dd9ff",
-      soft: "rgba(77,217,255,0.16)",
-      glow: "rgba(77,217,255,0.5)",
-      desc: "Sfida a coppie (innamorate o amici) per scoprire chi conosce davvero l'altro: gusti, ricordi insieme, sogni per il futuro e round \"Chi dei due…\". Un punto per ogni risposta indovinata!",
-      link: "coppie.html"
-    },
-    {
-      icon: "🔥",
-      title: "Fire Down",
-      badge: "🟢 Categorie a Raffica",
-      color: "#00e676",
-      soft: "rgba(0,230,118,0.16)",
-      glow: "rgba(0,230,118,0.5)",
-      desc: "Categoria a schermo, timer da 10, 15 o 20 secondi e giocatori che vengono eliminati uno a uno. Oltre 300 categorie, anche in versione Difficile. Chi resta per ultimo vince!",
-      link: "fire-down.html"
-    },
-    {
-      icon: "🔤",
-      title: "Nomi Cose Città Speed",
-      badge: "🟡 Squadra vs Squadra",
-      color: "#ffd600",
-      soft: "rgba(255,214,0,0.16)",
-      glow: "rgba(255,214,0,0.5)",
-      desc: "Estrai una lettera, rispondi più veloce degli avversari sull'argomento mostrato e porta la tua squadra a 25 punti.",
-      link: "nomi-cose-citta.html"
-    },
-    {
-      icon: "🔀",
-      title: "Ordina",
-      badge: "🟣 Metti in Fila",
-      color: "#d500f9",
-      soft: "rgba(213,0,249,0.16)",
-      glow: "rgba(213,0,249,0.5)",
-      desc: "Riordina gli elementi secondo la regola mostrata (dal più letale al meno letale, dal più caro al più economico...). Chi indovina l'ordine esatto guadagna il punto!",
-      link: "ordina.html"
-    },
-    {
-      icon: "🏆",
-      title: "Family Feud",
-      badge: "🟡 Family Feud Style",
-      color: "#ffb703",
-      soft: "rgba(255,183,3,0.16)",
-      glow: "rgba(255,183,3,0.5)",
-      desc: "Petta proietta la categoria e digita le risposte a turno per ogni squadra: indovina gli elementi della Top 10 e scopri le caselle prima degli avversari!",
-      link: "top10.html"
-    },
-    {
-      icon: "🌡️",
-      title: "Numero Esatto",
-      badge: "🔴🔵 Indovina il Numero",
-      color: "#ff4757",
-      soft: "rgba(255,71,87,0.16)",
-      glow: "rgba(255,71,87,0.5)",
-      desc: "Un numero segreto da 1 a 100 e una frase di contesto buffa: a turno i due sfidanti provano a indovinarlo, il termostato si stringe con ogni 'più alto' o 'più basso'.",
-      link: "thermostat.html"
-    },
-    {
-      icon: "🏆",
-      title: "Il Picco",
-      badge: "🟡 A Turni · 2 Giocatori",
-      color: "#ffd60a",
-      soft: "rgba(255,214,10,0.16)",
-      glow: "rgba(255,214,10,0.5)",
-      desc: "A turni, indovinate il film con il voto IMDb più alto, la canzone più ascoltata su Spotify o l'episodio migliore di una serie TV del soggetto a schermo: chi ci arriva guadagna un punto.",
-      link: "il-picco.html"
-    },
-    {
-      icon: "🎯",
-      title: "Skill Test",
-      badge: "🟣 Trova l'Immagine",
-      color: "#8b5cf6",
-      soft: "rgba(139,92,246,0.16)",
-      glow: "rgba(139,92,246,0.5)",
-      desc: "Griglia di 15 foto e un elemento da trovare a turno: chi indovina per primo guadagna un punto. Occhio allenato e intuito visivo su pesci, formaggi, fiori, ortaggi, tagli di carne, cocktail, cavalli, bandiere difficili e stati USA e regioni da riconoscere sulla mappa muta!",
-      link: "skill-test.html"
-    },
-    {
-      icon: "🔨",
-      title: "Battaglia all'Asta",
-      badge: "🔵🟣 2 Giocatori · Aste a Punti",
-      color: "#22d3ee",
-      soft: "rgba(34,211,238,0.16)",
-      glow: "rgba(34,211,238,0.5)",
-      desc: "Due giocatori, 20€ di budget a testa e 10 elementi all'asta: rilancia ad alta voce e aggiudicati i 5 pezzi migliori per la tua rosa su oltre 20 categorie, da animali letali e supereroi a cocktail, dolci, oggetti magici, vacanze e sfide di gusto.",
-      link: "battaglia-asta.html"
-    },
-    {
-      icon: "🎤",
-      title: "Sarabanda",
-      badge: "🩷 Musica & Squadre",
-      color: "#ff2e88",
-      soft: "rgba(255,46,136,0.16)",
-      glow: "rgba(255,46,136,0.5)",
-      desc: "Riproduci uno snippet di 15 secondi da oltre 350 canzoni di ogni epoca e genere: chi indovina Titolo e Artista per primo guadagna 2 punti, solo uno dei due vale 1 punto.",
-      link: "sarabanda.html"
-    },
-    {
-      icon: "🔗",
-      title: "La Ghigliottina",
-      badge: "🟡 Parole & Squadre",
-      color: "#ffb300",
-      soft: "rgba(255,179,0,0.16)",
-      glow: "rgba(255,179,0,0.5)",
-      desc: "Come nel finale de L'Eredità: 5 parole e 40 secondi per trovare quella che le collega tutte, con ghigliottine facili e difficili. Ogni squadra scrive la sua risposta: verde se è giusta, rossa se è sbagliata, e +1 a chi indovina.",
-      link: "ghigliottina.html"
-    },
-    {
-      icon: "⚔️",
-      title: "Duello Lampo",
-      badge: "🔵 Sfide a Raffica",
-      color: "#00e5ff",
-      soft: "rgba(0,229,255,0.16)",
-      glow: "rgba(0,229,255,0.5)",
-      desc: "Una raffica di sfide diverse: indovinelli, logica, sequenze, calcolo lampo, anagrammi, intruso, cronometro cieco, memoria, Simon, riflessi, stima, paroliere, film dalle emoji, proverbi, bandiere lampo e sfide fisiche dal vivo. Ogni sfida vale un punto: a una squadra, a entrambe o a nessuna.",
-      link: "duello-lampo.html"
-    },
-    {
-      icon: "📈",
-      title: "La Stecca",
-      badge: "🟢 Chi Somma di Più",
-      color: "#00f5a0",
-      soft: "rgba(0,245,160,0.16)",
-      glow: "rgba(0,245,160,0.5)",
-      desc: "20 categorie, 5 elementi a manche e una risposta a testa: abitanti di città e nazioni, follower Instagram, stream Spotify, voti IMDb, fiumi, stadi, distanze da Roma, calorie e molto altro. Ogni valore si somma al totale e chi arriva più in alto vince la manche! Con pannello Master per correggere o aggiungere valori.",
-      link: "la-stecca.html"
-    },
-    {
-      icon: "🕵️",
-      title: "L'Intruso",
-      badge: "🟠 One Last Standing",
-      color: "#ff7a45",
-      soft: "rgba(255,122,69,0.16)",
-      glow: "rgba(255,122,69,0.5)",
-      desc: "Una domanda e 10 card coperte: a turno ogni squadra ne gira una. Verde se è salva, rossa se è l'intruso (il più giovane, il più lungo, quello che non c'entra…): chi lo trova perde il round e tutte le altre squadre prendono +1. 52 domande tra record e logica.",
-      link: "intruso.html"
-    },
-    {
-      icon: "💀",
-      title: "Deathmatch",
-      badge: "🔴 Classifica Nascosta",
-      color: "#ff3b5c",
-      soft: "rgba(255,59,92,0.16)",
-      glow: "rgba(255,59,92,0.5)",
-      desc: "12 tessere con foto e una classifica nascosta (le categorie di Ordina): a turno ogni squadra ne sceglie una e scopre la sua posizione. Il 1° posto vale 12 punti, il 12° solo 1. I punti si sommano categoria dopo categoria.",
-      link: "deathmatch.html"
-    },
-    {
-      icon: "🎨",
-      title: "Colore Esatto",
-      badge: "🟡 Occhio ai Dettagli",
-      color: "#ffc83d",
-      soft: "rgba(255,200,61,0.16)",
-      glow: "rgba(255,200,61,0.5)",
-      desc: "Un personaggio famoso con una parte in grigio (capelli, maglia, scarpe…) e 9 colori: toccane uno per vederlo addosso al personaggio, poi conferma. Giusto = +1 punto, sbagliato = il turno passa alla squadra seguente.",
-      link: "colore-esatto.html"
-    }
-  ];
+  /* Le card arrivano da games-list.js (stesso elenco usato da Home e Arbitro).
+     menu.html          → Party Games
+     menu.html?c=drink  → Drinking Games */
+  const IS_DRINK = new URLSearchParams(location.search).get("c") === "drink";
+  const GAMES = IS_DRINK ? window.DRINK_GAMES : window.PARTY_GAMES;
+  if (IS_DRINK){
+    document.body.classList.add("drink");
+    document.title = "Drinking Games — Home Games";
+    document.getElementById("hubTitle").textContent = "🍹 Drinking Games";
+    document.getElementById("hubSubtitle").textContent = "Ice-breaker, confessioni e giochi piccanti da bere. Bevete responsabilmente!";
+  }
 
   const grid = document.getElementById("hubGrid");
+  const filtersEl = document.getElementById("hubFilters");
+  let currentTag = "tutti";
 
-  GAMES.forEach(game => {
-    const box = document.createElement("article");
-    box.className = "game-box";
-    box.style.setProperty("--box-color", game.color);
-    box.style.setProperty("--box-soft", game.soft);
-    box.style.setProperty("--box-glow", game.glow);
-    box.innerHTML = `
-      <div class="box-icon">${game.icon}</div>
-      <h2 class="box-title">${game.title}</h2>
-      <span class="box-badge">${game.badge}</span>
-      <p class="box-desc">${game.desc}</p>
-      <a class="box-play" href="${game.link}">GIOCA ORA ▶</a>
-    `;
-    grid.appendChild(box);
+  function renderFilters(){
+    if (IS_DRINK){ filtersEl.style.display = "none"; return; }
+    const tags = [{ id: "tutti", label: "Tutti" }, ...window.GAME_TAGS];
+    filtersEl.innerHTML = tags.map(t => {
+      const n = t.id === "tutti" ? GAMES.length : GAMES.filter(g => (g.tags || []).includes(t.id)).length;
+      return `<button type="button" class="hub-filter${t.id === currentTag ? " active" : ""}" data-tag="${t.id}">${t.label}<span class="n">${n}</span></button>`;
+    }).join("");
+  }
+
+  function renderGames(){
+    grid.innerHTML = "";
+    const list = GAMES.filter(g => currentTag === "tutti" || (g.tags || []).includes(currentTag));
+    if (!list.length){ grid.innerHTML = '<div class="hub-empty">Nessun gioco in questa categoria… per ora!</div>'; return; }
+    list.forEach(game => {
+      const box = document.createElement("article");
+      box.className = "game-box";
+      box.style.setProperty("--box-color", game.color);
+      box.style.setProperty("--box-soft", game.soft);
+      box.style.setProperty("--box-glow", game.glow);
+      box.innerHTML = `
+        <div class="box-icon">${game.icon}</div>
+        <h2 class="box-title">${game.title}</h2>
+        <span class="box-badge">${game.badge}</span>
+        <div class="box-meta"><span>⏱ ${game.time}</span><span>👥 ${game.players}</span></div>
+        <p class="box-desc">${game.desc}</p>
+        <a class="box-play" href="${game.link}">GIOCA ORA ▶</a>
+      `;
+      grid.appendChild(box);
+    });
+  }
+
+  filtersEl.addEventListener("click", e => {
+    const b = e.target.closest(".hub-filter");
+    if (!b) return;
+    currentTag = b.dataset.tag;
+    renderFilters();
+    renderGames();
   });
-</script>
 
+  /* 🎲 Scegli a caso: effetto slot machine tra le card visibili */
+  document.getElementById("hubRandom").addEventListener("click", () => {
+    const cards = Array.from(grid.querySelectorAll(".game-box"));
+    if (!cards.length) return;
+    cards.forEach(c => c.classList.remove("shuffling", "chosen"));
+    let ticks = 0, last = -1;
+    const total = 16 + Math.floor(Math.random() * 6);
+    const timer = setInterval(() => {
+      if (last >= 0) cards[last].classList.remove("shuffling");
+      let idx = Math.floor(Math.random() * cards.length);
+      if (cards.length > 1 && idx === last) idx = (idx + 1) % cards.length;
+      cards[idx].classList.add("shuffling");
+      last = idx;
+      if (++ticks >= total){
+        clearInterval(timer);
+        cards[idx].classList.remove("shuffling");
+        cards[idx].classList.add("chosen");
+        cards[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => cards[idx].classList.remove("chosen"), 3500);
+      }
+    }, 90);
+  });
+
+  renderFilters();
+  renderGames();
+</script>
 
 <!-- ============================================================
      WIDGET PUNTEGGIO GLOBALE — visibile in ogni gioco, legge/scrive
@@ -324,8 +243,8 @@
      Per ogni squadra: punti match (score, sommati dai giochi) e
      punti gioco 🏆 (gamePoints). I punti gioco aumentano SOLO col
      pulsante "🏁 Termina Partita" (+1 a chi ha più punti match) oppure
-     a mano con + / −. I punti match si azzerano tornando al menu;
-     "azzera punti match" azzera solo quelli, mai i punti gioco.
+     a mano con + / −. I punti match si azzerano solo tornando alla
+     Home; "azzera punti match" azzera solo quelli, mai i punti gioco.
      ============================================================ -->
 <div id="globalScoreWidget" class="global-score-widget" data-gsw-hub></div>
 <style>
@@ -541,22 +460,13 @@
       '</div></div>';
     ov.classList.add("show");
   }
-  /* nel menu (fuori dai giochi) i punti match ripartono da zero */
-  function resetMatchIfHub(){
-    var el = document.getElementById("globalScoreWidget");
-    if (!el || !el.hasAttribute("data-gsw-hub")) return;
-    var data = load();
-    if (!data) return;
-    var changed = false;
-    data.teams.forEach(function(t){ if (t.score){ t.score = 0; changed = true; } });
-    if (changed) save(data);
-  }
-  resetMatchIfHub();
-  window.addEventListener("pageshow", function(e){ if (e.persisted){ resetMatchIfHub(); window.renderGlobalScoreWidget(); } });
+  /* tornando al menu (anche col tasto indietro) si rileggono i punti, senza azzerarli */
+  window.addEventListener("pageshow", function(e){ if (e.persisted) window.renderGlobalScoreWidget(); });
   window.addEventListener("storage", function(e){ if (e.key === KEY) window.renderGlobalScoreWidget(); });
   window.renderGlobalScoreWidget();
 })();
 </script>
 
+<script src="shared.js"></script>
 </body>
 </html>

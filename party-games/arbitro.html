@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regolamento e Arbitro — Home Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  body.theme-teal{
+    --accent: #2dd4bf; --accent2: #4dd9ff;
+    --accent-soft: rgba(45,212,191,0.16); --accent-glow: rgba(45,212,191,0.5);
+  }
+  .wrap{ width: min(1000px, 100%); margin: 0 auto; padding: 0 18px 90px; }
+  .tabs{
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 12px 0; margin-bottom: 18px; background: linear-gradient(var(--bg-deep) 70%, transparent);
+  }
+  .tab{
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.98rem; color: var(--text-muted);
+    background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  }
+  .tab.active{ color: #06090f; background: var(--accent); border-color: var(--accent); }
+  .panel{ background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 24px; backdrop-filter: blur(14px); }
+  .panel h2{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 14px; }
+  .hidden{ display: none !important; }
+  .input{
+    width: 100%; font: 500 1rem 'Inter', sans-serif; color: #fff; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--glass-border); border-radius: 12px; padding: 11px 14px; outline: none;
+  }
+  .input:focus{ border-color: var(--accent); }
+  .pill{
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.9rem; color: #f2f4ff; cursor: pointer;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); padding: 8px 14px; border-radius: 999px;
+  }
+  .pill:hover{ border-color: var(--accent); }
+  .pill.active{ background: var(--accent); color: #06090f; border-color: var(--accent); }
+  .row{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Regole */
+  .group-title{ font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; margin: 22px 0 10px; }
+  .rule{ border: 1px solid var(--glass-border); border-left: 4px solid var(--c); border-radius: 14px; margin-bottom: 10px; background: rgba(255,255,255,0.025); }
+  .rule summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .rule summary::-webkit-details-marker{ display: none; }
+  .rule .ico{ font-size: 1.6rem; }
+  .rule .t{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.05rem; flex: 1; }
+  .rule .m{ color: var(--text-muted); font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+  .rule[open] summary{ border-bottom: 1px solid var(--glass-border); }
+  .rule ol{ margin: 12px 16px 6px 40px; line-height: 1.55; }
+  .rule li{ margin-bottom: 4px; }
+  .rule .go{ display: inline-block; margin: 6px 16px 14px; color: var(--c); font-weight: 700; text-decoration: none; }
+  .rule .go:hover{ text-decoration: underline; }
+
+  /* Timer */
+  .timer-display{
+    font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(5rem, 20vw, 12rem); line-height: 1;
+    text-align: center; margin: 10px 0 18px; color: #fff; font-variant-numeric: tabular-nums; transition: color 0.2s ease;
+  }
+  .timer-display.warn{ color: #ffc247; }
+  .timer-display.done{ color: #ff3b5c; animation: blink 0.5s steps(2) 6; }
+  @keyframes blink{ 50%{ opacity: 0.2; } }
+  .timer-bar{ height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 20px; }
+  .timer-bar span{ display: block; height: 100%; width: 100%; background: var(--accent); transition: width 0.25s linear; }
+
+  /* Dadi e moneta */
+  .split{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .dice{ display: flex; justify-content: center; gap: 18px; min-height: 140px; align-items: center; margin: 12px 0; }
+  .die{
+    width: 110px; height: 110px; border-radius: 22px; background: #f2f4ff; position: relative;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,0.15), 0 10px 30px -10px var(--accent-glow);
+  }
+  .die i{ position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #0a0e1a; transform: translate(-50%, -50%); }
+  .die.roll{ animation: roll 0.6s ease; }
+  @keyframes roll{ 0%{ transform: rotate(0) scale(0.8); } 60%{ transform: rotate(320deg) scale(1.08); } 100%{ transform: rotate(360deg) scale(1); } }
+  .dice-total{ text-align: center; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.3rem; min-height: 1.6em; }
+  .coin{
+    width: 150px; height: 150px; margin: 12px auto; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.4rem; color: #3a2a00;
+    background: radial-gradient(circle at 35% 30%, #fff3c4, #ffc247 55%, #c98a00); border: 6px solid #e0a400;
+    box-shadow: 0 10px 34px -10px rgba(255,194,71,0.8);
+  }
+  .coin.flip{ animation: flip 1s ease; }
+  @keyframes flip{ 0%{ transform: rotateX(0); } 100%{ transform: rotateX(1800deg); } }
+
+  /* Squadre */
+  .teams-out{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; }
+  .team-box{ border-radius: 16px; padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-top: 4px solid var(--c); }
+  .team-box h3{ font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--c); margin-bottom: 8px; }
+  .team-box li{ list-style: none; font-weight: 600; padding: 3px 0; }
+  .pick-out{ text-align: center; font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(2rem, 7vw, 3.6rem); color: var(--accent); min-height: 1.3em; margin-top: 14px; }
+  .note{ color: var(--text-muted); font-size: 0.88rem; margin-top: 10px; }
+  @media (max-width: 720px){ .split{ grid-template-columns: 1fr; } .die{ width: 84px; height: 84px; } }
+</style>
+</head>
+<body class="theme-teal">
+
+<div class="bg-blobs"><span></span><span></span></div>
+
+<nav class="navbar">
+  <a class="nav-back" href="../index.html">← Home Games</a>
+  <span class="nav-title"><span class="dot"></span>📖 Regolamento e Arbitro</span>
+  <span class="nav-counter" id="navInfo"></span>
+</nav>
+
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="regole">📖 Regole</button>
+    <button class="tab" data-tab="timer">⏱️ Timer</button>
+    <button class="tab" data-tab="dadi">🎲 Dadi e Moneta</button>
+    <button class="tab" data-tab="squadre">👥 Squadre e Turni</button>
+  </div>
+
+  <!-- REGOLE -->
+  <section class="panel" data-panel="regole">
+    <input class="input" id="ruleSearch" placeholder="🔍 Cerca un gioco…" autocomplete="off">
+    <div id="rulesList"></div>
+  </section>
+
+  <!-- TIMER -->
+  <section class="panel hidden" data-panel="timer">
+    <div class="row" id="presets" style="justify-content:center"></div>
+    <div class="timer-display" id="timerDisplay">01:00</div>
+    <div class="timer-bar"><span id="timerBar"></span></div>
+    <div class="actions-row" style="margin-top:0">
+      <button class="btn btn-outline" id="minusBtn">− 10s</button>
+      <button class="btn btn-primary" id="startBtn">▶ AVVIA</button>
+      <button class="btn btn-outline" id="resetBtn">↺ RESET</button>
+      <button class="btn btn-outline" id="plusBtn">+ 10s</button>
+    </div>
+    <p class="note" style="text-align:center">Barra spaziatrice: avvia / pausa. Bip negli ultimi 3 secondi e sirena allo scadere.</p>
+  </section>
+
+  <!-- DADI E MONETA -->
+  <section class="panel hidden" data-panel="dadi">
+    <div class="split">
+      <div>
+        <h2>🎲 Dadi</h2>
+        <div class="row" id="diceCount">
+          <button class="pill active" data-n="1">1 dado</button>
+          <button class="pill" data-n="2">2 dadi</button>
+          <button class="pill" data-n="3">3 dadi</button>
+        </div>
+        <div class="dice" id="dice"></div>
+        <div class="dice-total" id="diceTotal"></div>
+        <div class="actions-row"><button class="btn btn-primary" id="rollBtn">🎲 LANCIA</button></div>
+      </div>
+      <div>
+        <h2>🪙 Moneta</h2>
+        <div class="coin" id="coin">?</div>
+        <div class="dice-total" id="coinOut"></div>
+        <div class="actions-row"><button class="btn btn-primary" id="flipBtn">🪙 LANCIA</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SQUADRE -->
+  <section class="panel hidden" data-panel="squadre">
+    <h2>👥 Chi c'è stasera?</h2>
+    <textarea class="input" id="namesInput" rows="4" placeholder="Scrivi i nomi, uno per riga o separati da virgola"></textarea>
+    <div class="row" style="margin-top:12px">
+      <span style="font-weight:700;color:var(--text-muted)">Squadre:</span>
+      <span class="row" id="teamCount"></span>
+    </div>
+    <div class="actions-row">
+      <button class="btn btn-primary" id="drawTeamsBtn">🔀 SORTEGGIA SQUADRE</button>
+      <button class="btn btn-outline" id="pickPlayerBtn">🎯 CHI INIZIA?</button>
+      <button class="btn btn-outline" id="pickTeamBtn">🏁 QUALE SQUADRA INIZIA?</button>
+    </div>
+    <div class="pick-out" id="pickOut"></div>
+    <div class="teams-out" id="teamsOut"></div>
+    <div class="actions-row hidden" id="applyRow">
+      <button class="btn btn-outline" id="applyBtn">📌 USA QUESTO NUMERO DI SQUADRE NEI GIOCHI</button>
+    </div>
+    <p class="note">Le squadre (nomi, colori e punti) si impostano nella Home: qui imposti solo quante sono. I nomi dei presenti vengono ricordati per la prossima volta.</p>
+  </section>
+</div>
+
+<script src="games-list.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  /* ---------- schede ---------- */
+  $("tabs").addEventListener("click", e => {
+    const t = e.target.closest(".tab");
+    if (!t) return;
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+    document.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== t.dataset.tab));
+    history.replaceState(null, "", "#" + t.dataset.tab);
+  });
+  const startTab = location.hash.slice(1);
+  if (startTab){ const t = document.querySelector(`.tab[data-tab="${startTab}"]`); if (t) t.click(); }
+
+  /* ---------- regole ---------- */
+  function renderRules(){
+    const q = $("ruleSearch").value.trim().toLowerCase();
+    const groups = [["🎉 Party Games", window.PARTY_GAMES], ["🍹 Drinking Games", window.DRINK_GAMES]];
+    let html = "";
+    groups.forEach(([label, list]) => {
+      const items = list.filter(g => !q || (g.title + " " + g.desc).toLowerCase().includes(q));
+      if (!items.length) return;
+      html += `<div class="group-title">${label}</div>`;
+      html += items.map(g => `
+        <details class="rule" style="--c:${g.color}" ${q ? "open" : ""}>
+          <summary><span class="ico">${g.icon}</span><span class="t">${g.title}</span><span class="m">⏱ ${g.time} · 👥 ${g.players}</span></summary>
+          <ol>${(g.rules || []).map(r => `<li>${r}</li>`).join("")}</ol>
+          <a class="go" href="${g.link}">Gioca ▶</a>
+        </details>`).join("");
+    });
+    $("rulesList").innerHTML = html || '<p class="note">Nessun gioco trovato.</p>';
+  }
+  $("ruleSearch").addEventListener("input", renderRules);
+  renderRules();
+  $("navInfo").textContent = `${window.ALL_GAMES.length} giochi`;
+
+  /* ---------- suoni ---------- */
+  function beep(freq, dur, type){
+    try {
+      const ctx = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.25, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
+    } catch(e) {}
+  }
+
+  /* ---------- timer ---------- */
+  const PRESETS = [10, 15, 20, 30, 45, 60, 90, 120, 180, 300];
+  let total = 60, left = 60, running = false, tick = null, endAt = 0;
+  function fmt(s){ s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+  function renderTimer(){
+    const d = $("timerDisplay");
+    d.textContent = fmt(left);
+    d.classList.toggle("warn", left > 0 && left <= 5);
+    $("timerBar").style.width = (total ? Math.max(0, left / total) * 100 : 0) + "%";
+    $("startBtn").textContent = running ? "⏸ PAUSA" : (left <= 0 ? "▶ RIPARTI" : "▶ AVVIA");
+    document.querySelectorAll("#presets .pill").forEach(p => p.classList.toggle("active", Number(p.dataset.s) === total));
+  }
+  $("presets").innerHTML = PRESETS.map(s => `<button class="pill" data-s="${s}">${s < 60 ? s + "s" : (s / 60) + " min"}</button>`).join("");
+  $("presets").addEventListener("click", e => { const p = e.target.closest(".pill"); if (p) setTimer(Number(p.dataset.s)); });
+  function setTimer(s){ stop(); total = left = s; $("timerDisplay").classList.remove("done"); renderTimer(); }
+  function stop(){ running = false; clearInterval(tick); }
+  function start(){
+    if (left <= 0) left = total;
+    $("timerDisplay").classList.remove("done");
+    running = true; endAt = Date.now() + left * 1000;
+    let lastSec = Math.ceil(left);
+    tick = setInterval(() => {
+      left = (endAt - Date.now()) / 1000;
+      const sec = Math.ceil(left);
+      if (sec !== lastSec){ lastSec = sec; if (sec > 0 && sec <= 3) beep(660, 0.15); }
+      if (left <= 0){
+        left = 0; stop();
+        $("timerDisplay").classList.add("done");
+        beep(220, 0.9, "sawtooth"); setTimeout(() => beep(180, 0.9, "sawtooth"), 350);
+      }
+      renderTimer();
+    }, 100);
+    renderTimer();
+  }
+  $("startBtn").addEventListener("click", () => { if (running){ stop(); renderTimer(); } else start(); });
+  $("resetBtn").addEventListener("click", () => setTimer(total));
+  function adjust(d){
+    left = Math.max(0, left + d); total = Math.max(total, left);
+    if (running) endAt = Date.now() + left * 1000;
+    renderTimer();
+  }
+  $("plusBtn").addEventListener("click", () => adjust(10));
+  $("minusBtn").addEventListener("click", () => adjust(-10));
+  document.addEventListener("keydown", e => {
+    if (e.key !== " " || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (document.querySelector('[data-panel="timer"]').classList.contains("hidden")) return;
+    e.preventDefault(); $("startBtn").click();
+  });
+  renderTimer();
+
+  /* ---------- dadi ---------- */
+  const PIPS = { 1: [[50,50]], 2: [[28,28],[72,72]], 3: [[28,28],[50,50],[72,72]], 4: [[28,28],[72,28],[28,72],[72,72]],
+                 5: [[28,28],[72,28],[50,50],[28,72],[72,72]], 6: [[28,25],[72,25],[28,50],[72,50],[28,75],[72,75]] };
+  let nDice = 1;
+  function dieHtml(v){ return `<div class="die roll">${PIPS[v].map(([x, y]) => `<i style="left:${x}%;top:${y}%"></i>`).join("")}</div>`; }
+  function roll(){
+    const vals = Array.from({ length: nDice }, () => 1 + Math.floor(Math.random() * 6));
+    $("dice").innerHTML = vals.map(dieHtml).join("");
+    $("diceTotal").textContent = nDice > 1 ? `Totale: ${vals.reduce((a, b) => a + b, 0)}` : `Esce ${vals[0]}`;
+    beep(520, 0.08);
+  }
+  $("diceCount").addEventListener("click", e => {
+    const p = e.target.closest(".pill"); if (!p) return;
+    nDice = Number(p.dataset.n);
+    document.querySelectorAll("#diceCount .pill").forEach(x => x.classList.toggle("active", x === p));
+    roll();
+  });
+  $("rollBtn").addEventListener("click", roll);
+  $("dice").innerHTML = dieHtml(6).replace(" roll", "");
+
+  /* ---------- moneta ---------- */
+  $("flipBtn").addEventListener("click", () => {
+    const c = $("coin");
+    c.classList.remove("flip"); void c.offsetWidth; c.classList.add("flip");
+    c.textContent = ""; $("coinOut").textContent = "";
+    const res = Math.random() < 0.5 ? "TESTA" : "CROCE";
+    setTimeout(() => { c.textContent = res; $("coinOut").textContent = res === "TESTA" ? "👑 Testa!" : "✖️ Croce!"; beep(880, 0.12); }, 1000);
+  });
+
+  /* ---------- squadre e turni ---------- */
+  const NAMES_KEY = "homeGamesPlayers";
+  const TEAMS_KEY = "homeGamesTeams";
+  const DEFAULT_COLORS = ["#22d3ee", "#ec4899", "#ffc247", "#7cff6b", "#b06aff", "#ff6f4d"];
+  let nTeams = 2, lastTeams = null;
+  function globalTeams(){ try { const d = JSON.parse(localStorage.getItem(TEAMS_KEY)); if (d && Array.isArray(d.teams)) return d; } catch(e) {} return null; }
+  function teamLabel(i){
+    const g = globalTeams();
+    const t = g && g.teams[i];
+    return { name: t ? t.name : `Squadra ${i + 1}`, color: t ? t.color : DEFAULT_COLORS[i % DEFAULT_COLORS.length] };
+  }
+  function names(){ return $("namesInput").value.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean); }
+  $("namesInput").value = (() => { try { return (JSON.parse(localStorage.getItem(NAMES_KEY)) || []).join("\n"); } catch(e) { return ""; } })();
+  $("namesInput").addEventListener("input", () => localStorage.setItem(NAMES_KEY, JSON.stringify(names())));
+
+  $("teamCount").innerHTML = [2, 3, 4, 5, 6].map(n => `<button class="pill${n === 2 ? " active" : ""}" data-n="${n}">${n}</button>`).join("");
+  $("teamCount").addEventListener("click", e => {
+    const p = e.target.closest(".pill"); if (!p) return;
+    nTeams = Number(p.dataset.n);
+    document.querySelectorAll("#teamCount .pill").forEach(x => x.classList.toggle("active", x === p));
+  });
+
+  /* effetto "slot machine" sul testo, poi si ferma sul risultato */
+  function slot(options, done){
+    let n = 0; const total = 14 + Math.floor(Math.random() * 6);
+    const t = setInterval(() => {
+      $("pickOut").textContent = options[Math.floor(Math.random() * options.length)];
+      beep(400 + n * 20, 0.04);
+      if (++n >= total){ clearInterval(t); const r = options[Math.floor(Math.random() * options.length)]; $("pickOut").textContent = r; beep(880, 0.25); if (done) done(r); }
+    }, 80);
+  }
+
+  $("drawTeamsBtn").addEventListener("click", () => {
+    const list = shuffle(names());
+    if (list.length < nTeams){ alert(`Servono almeno ${nTeams} nomi per fare ${nTeams} squadre.`); return; }
+    const teams = Array.from({ length: nTeams }, () => []);
+    list.forEach((p, i) => teams[i % nTeams].push(p));
+    lastTeams = teams;
+    $("pickOut").textContent = "";
+    $("teamsOut").innerHTML = teams.map((m, i) => {
+      const t = teamLabel(i);
+      return `<div class="team-box" style="--c:${t.color}"><h3>${esc(t.name)}</h3><ul>${m.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
+    }).join("");
+    $("applyRow").classList.remove("hidden");
+  });
+  $("pickPlayerBtn").addEventListener("click", () => {
+    const list = names();
+    if (!list.length){ alert("Scrivi prima i nomi dei presenti."); return; }
+    slot(list);
+  });
+  $("pickTeamBtn").addEventListener("click", () => {
+    const n = lastTeams ? lastTeams.length : ((globalTeams() || {}).count || nTeams);
+    slot(Array.from({ length: n }, (_, i) => teamLabel(i).name));
+  });
+  $("applyBtn").addEventListener("click", () => {
+    const g = globalTeams() || { count: 2, teams: [] };
+    while (g.teams.length < nTeams){
+      const i = g.teams.length;
+      g.teams.push({ name: `Squadra ${i + 1}`, color: DEFAULT_COLORS[i % DEFAULT_COLORS.length], score: 0 });
+    }
+    g.count = nTeams;
+    localStorage.setItem(TEAMS_KEY, JSON.stringify(g));
+    $("applyBtn").textContent = `✅ ${nTeams} SQUADRE IMPOSTATE`;
+    setTimeout(() => { $("applyBtn").textContent = "📌 USA QUESTO NUMERO DI SQUADRE NEI GIOCHI"; }, 2200);
+  });
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

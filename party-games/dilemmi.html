@@ -47,7 +47,7 @@
 <div class="bg-blobs"><span></span><span></span></div>
 
 <nav class="navbar">
-  <a class="nav-back" href="menu.html">← Menu</a>
+  <a class="nav-back" href="menu.html?c=drink">← Drinking Games</a>
   <span class="nav-title"><span class="dot"></span>⚖️ Dilemmi Morali</span>
   <span class="nav-counter" id="counter">Dilemma 1/80</span>
 </nav>
@@ -635,7 +635,7 @@
           '<span>' + (t.score || 0) + ' pt · 🏆 ' + (t.gamePoints || 0) + '</span></div>';
       }).join("") + '</div>' +
       '<div class="gsw-end-actions">' +
-        '<a href="menu.html">← Torna al Menu</a>' +
+        '<a href="menu.html?c=drink">← Torna al Menu</a>' +
         '<button type="button" id="gswEndStay">Resta qui</button>' +
       '</div></div>';
     ov.classList.add("show");
@@ -657,5 +657,6 @@
 })();
 </script>
 
+<script src="shared.js"></script>
 </body>
 </html>
