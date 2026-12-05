@@ -29,11 +29,11 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 PQ = os.path.abspath(os.path.join(ROOT, "..", "PettaQuiz", "assets", "images"))
 OUT = os.path.join(ROOT, "party-games", "assets", "img", "indovina-chi")
 DATA_JS = os.path.join(ROOT, "party-games", "indovina-chi-data.js")
-SECTIONS = ["celebrita", "film", "citta", "animali", "cibo"]
+SECTIONS = ["celebrita", "film", "citta", "animali", "cibo", "bandiere"]
 MAX_W = 1000  # lato lungo massimo
 QUALITY = 84
 # sotto questa misura (lato corto) l'immagine di PettaQuiz viene sostituita
-MIN_SIDE = {"celebrita": 420, "citta": 0, "cibo": 380, "animali": 380, "film": 0}
+MIN_SIDE = {"celebrita": 420, "citta": 0, "cibo": 380, "animali": 380, "film": 0, "bandiere": 0}
 # immagini di PettaQuiz da tenere anche se piccole (la foto di Wikipedia è peggio)
 NO_REPLACE = {"Gigi D'Agostino"}
 HEADERS = {"User-Agent": "HomeGamesIndovinaChi/1.0 (private hobby party game)"}
@@ -77,6 +77,16 @@ def wiki_image(title, lang):
 def download(title_spec):
     """title_spec: 'it:Titolo' oppure 'en:Title' oppure lista di alternative."""
     specs = title_spec if isinstance(title_spec, list) else [title_spec]
+    if specs[0].startswith("flag:"):  # bandiere: flagcdn.com (dominio pubblico), PNG largo 1280px
+        code = specs[0][5:]
+        url = f"https://flagcdn.com/w1280/{code}.png"
+        try:
+            time.sleep(0.2)
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=30) as r:
+                return Image.open(io.BytesIO(r.read())), specs[0]
+        except Exception as e:
+            print("   flag error", code, e)
+            return None, None
     for spec in specs:
         lang, title = spec.split(":", 1)
         for attempt in range(3):
@@ -124,7 +134,7 @@ def main():
     for section in SECTIONS:
         src_dir = os.path.join(PQ, section)
         seen = set()
-        for fname in sorted(os.listdir(src_dir)):
+        for fname in sorted(os.listdir(src_dir)) if os.path.isdir(src_dir) else []:
             if not fname.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                 continue
             raw = os.path.splitext(fname)[0]

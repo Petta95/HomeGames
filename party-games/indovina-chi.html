@@ -78,11 +78,12 @@
 <script>
   /* Sezioni del gioco: le stesse usate da indovina-chi-gioco.html */
   const SECTIONS = [
-    { id: "celebrita", icon: "⭐", name: "Celebrità", color: "#facc15", desc: "Attori, cantanti, sportivi e volti della TV, italiani e internazionali." },
+    { id: "celebrita", icon: "⭐", name: "Celebrità", color: "#facc15", desc: "Attori, cantanti, sportivi, volti della TV e personaggi storici, da Napoleone a Frida Kahlo." },
     { id: "film",      icon: "🎬", name: "Film e Serie", color: "#f472b6", desc: "Un fotogramma, nessun titolo: riconosci film, serie TV e cartoni." },
     { id: "citta",     icon: "🏙️", name: "Città", color: "#38bdf8", desc: "Skyline, piazze e panorami da tutto il mondo (e qualche chicca emiliana)." },
     { id: "animali",   icon: "🐾", name: "Animali", color: "#4ade80", desc: "Dal beagle al pangolino: animali comuni e rarità da documentario." },
-    { id: "cibo",      icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", desc: "Piatti tipici di tutto il mondo: indovina il nome (e se volete, il paese)." }
+    { id: "cibo",      icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", desc: "Piatti tipici di tutto il mondo: indovina il nome (e se volete, il paese)." },
+    { id: "bandiere",  icon: "🏳️", name: "Bandiere del Mondo", color: "#a78bfa", desc: "Tutti i paesi del mondo, più Scozia, Galles e Groenlandia: dalle facili alle impossibili." }
   ];
   const DATA = window.INDOVINA_CHI_DATA || {};
   let total = 0;

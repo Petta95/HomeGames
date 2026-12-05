@@ -134,3 +134,47 @@ NUOVI = {
         ("Bao", "en:Baozi", "Cina"), ("Tom yum", "en:Tom yum", "Thailandia"),
     ],
 }
+
+# --- personaggi storici (nella categoria Celebrità) ---
+NUOVI["celebrita"] += [
+    ("Napoleone Bonaparte", "en:Napoleon"), ("Albert Einstein", "en:Albert Einstein"), ("Frida Kahlo", "en:Frida Kahlo"),
+    ("Mahatma Gandhi", "en:Mahatma Gandhi"), ("Leonardo da Vinci", "en:Leonardo da Vinci"), ("Galileo Galilei", "en:Galileo Galilei"),
+    ("Abraham Lincoln", "en:Abraham Lincoln"), ("Winston Churchill", "en:Winston Churchill"), ("Martin Luther King", "en:Martin Luther King Jr."),
+    ("Che Guevara", "en:Che Guevara"), ("Giuseppe Garibaldi", "en:Giuseppe Garibaldi"), ("Dante Alighieri", "en:Dante Alighieri"),
+    ("Michelangelo", "en:Michelangelo"), ("Wolfgang Amadeus Mozart", "en:Wolfgang Amadeus Mozart"), ("Ludwig van Beethoven", "en:Ludwig van Beethoven"),
+    ("Charles Darwin", "en:Charles Darwin"), ("Isaac Newton", "en:Isaac Newton"), ("Marie Curie", "en:Marie Curie"),
+    ("Nikola Tesla", "en:Nikola Tesla"), ("Regina Elisabetta II", "en:Elizabeth II"), ("Madre Teresa di Calcutta", "en:Mother Teresa"),
+    ("Karl Marx", "en:Karl Marx"), ("Sigmund Freud", "en:Sigmund Freud"), ("Vincent van Gogh", "en:Vincent van Gogh"),
+    ("Pablo Picasso", "en:Pablo Picasso"), ("Salvador Dalí", "en:Salvador Dalí"), ("Charlie Chaplin", "en:Charlie Chaplin"),
+    ("Giovanni Falcone", "en:Giovanni Falcone"), ("Papa Giovanni Paolo II", "en:Pope John Paul II"), ("John F. Kennedy", "en:John F. Kennedy"),
+    ("Fidel Castro", "en:Fidel Castro"), ("William Shakespeare", "en:William Shakespeare"), ("Guglielmo Marconi", "en:Guglielmo Marconi"),
+    ("Rita Levi-Montalcini", "en:Rita Levi-Montalcini"), ("Enzo Ferrari", "en:Enzo Ferrari"), ("Audrey Hepburn", "en:Audrey Hepburn"),
+    ("Cristoforo Colombo", "en:Christopher Columbus"), ("Giuseppe Verdi", "en:Giuseppe Verdi"), ("Alessandro Volta", "en:Alessandro Volta"),
+    ("Thomas Edison", "en:Thomas Edison"),
+]
+
+# --- bandiere del mondo: (nome, "flag:codice ISO", continente) da flagcdn.com ---
+_B = {
+    "Europa": "it Italia|fr Francia|de Germania|es Spagna|pt Portogallo|gb Regno Unito|ie Irlanda|nl Paesi Bassi|be Belgio|lu Lussemburgo|ch Svizzera|at Austria|"
+              "dk Danimarca|se Svezia|no Norvegia|fi Finlandia|is Islanda|ee Estonia|lv Lettonia|lt Lituania|pl Polonia|cz Repubblica Ceca|sk Slovacchia|"
+              "hu Ungheria|si Slovenia|hr Croazia|ba Bosnia ed Erzegovina|rs Serbia|me Montenegro|al Albania|mk Macedonia del Nord|gr Grecia|bg Bulgaria|"
+              "ro Romania|md Moldavia|ua Ucraina|by Bielorussia|ru Russia|mt Malta|cy Cipro|mc Monaco|sm San Marino|va Città del Vaticano|ad Andorra|li Liechtenstein|"
+              "xk Kosovo|gb-sct Scozia|gb-wls Galles",
+    "Asia": "cn Cina|jp Giappone|kr Corea del Sud|kp Corea del Nord|in India|pk Pakistan|bd Bangladesh|lk Sri Lanka|np Nepal|bt Bhutan|mv Maldive|"
+            "th Thailandia|vn Vietnam|kh Cambogia|la Laos|mm Myanmar|my Malesia|sg Singapore|id Indonesia|ph Filippine|tl Timor Est|bn Brunei|mn Mongolia|"
+            "kz Kazakistan|uz Uzbekistan|tm Turkmenistan|kg Kirghizistan|tj Tagikistan|af Afghanistan|ir Iran|iq Iraq|sy Siria|lb Libano|il Israele|ps Palestina|"
+            "jo Giordania|sa Arabia Saudita|ye Yemen|om Oman|ae Emirati Arabi Uniti|qa Qatar|bh Bahrein|kw Kuwait|tr Turchia|ge Georgia|am Armenia|az Azerbaigian|tw Taiwan",
+    "Africa": "eg Egitto|ma Marocco|dz Algeria|tn Tunisia|ly Libia|sd Sudan|ss Sudan del Sud|et Etiopia|er Eritrea|dj Gibuti|so Somalia|ke Kenya|ug Uganda|"
+              "tz Tanzania|rw Ruanda|bi Burundi|cd Repubblica Democratica del Congo|cg Repubblica del Congo|ga Gabon|cm Camerun|ng Nigeria|ne Niger|td Ciad|"
+              "cf Repubblica Centrafricana|gh Ghana|ci Costa d'Avorio|bf Burkina Faso|ml Mali|sn Senegal|gm Gambia|gw Guinea-Bissau|gn Guinea|sl Sierra Leone|"
+              "lr Liberia|tg Togo|bj Benin|mr Mauritania|cv Capo Verde|gq Guinea Equatoriale|st São Tomé e Príncipe|ao Angola|zm Zambia|zw Zimbabwe|mw Malawi|"
+              "mz Mozambico|na Namibia|bw Botswana|za Sudafrica|ls Lesotho|sz Eswatini|mg Madagascar|mu Mauritius|sc Seychelles|km Comore",
+    "America": "us Stati Uniti|ca Canada|mx Messico|gt Guatemala|bz Belize|hn Honduras|sv El Salvador|ni Nicaragua|cr Costa Rica|pa Panama|cu Cuba|jm Giamaica|"
+               "ht Haiti|do Repubblica Dominicana|bs Bahamas|bb Barbados|tt Trinidad e Tobago|dm Dominica|lc Santa Lucia|vc Saint Vincent e Grenadine|gd Grenada|"
+               "ag Antigua e Barbuda|kn Saint Kitts e Nevis|co Colombia|ve Venezuela|gy Guyana|sr Suriname|ec Ecuador|pe Perù|bo Bolivia|br Brasile|py Paraguay|"
+               "uy Uruguay|ar Argentina|cl Cile|pr Porto Rico|gl Groenlandia",
+    "Oceania": "au Australia|nz Nuova Zelanda|pg Papua Nuova Guinea|fj Figi|sb Isole Salomone|vu Vanuatu|ws Samoa|to Tonga|ki Kiribati|tv Tuvalu|nr Nauru|"
+               "pw Palau|fm Micronesia|mh Isole Marshall",
+}
+NUOVI["bandiere"] = [(item.split(" ", 1)[1], "flag:" + item.split(" ", 1)[0], cont)
+                     for cont, lst in _B.items() for item in lst.split("|")]
