@@ -29,6 +29,8 @@
   function applyZoom(){
     var z = LEVELS[level()];
     document.documentElement.style.zoom = z === 1 ? "" : String(z);
+    // le pagine "a schermo intero" dividono la loro altezza per questo valore
+    document.documentElement.style.setProperty("--hg-zoom", String(z));
   }
   applyZoom();
 

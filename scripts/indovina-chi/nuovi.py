@@ -126,11 +126,11 @@ NUOVI = {
         ("Moussaka", "en:Moussaka", "Grecia"), ("Gyros", "en:Gyros", "Grecia"), ("Döner kebab", "en:Doner kebab", "Turchia"),
         ("Hummus", "en:Hummus", "Libano"), ("Guacamole", "en:Guacamole", "Messico"), ("Hamburger", "en:Hamburger", "Stati Uniti"),
         ("Pancake", "en:Pancake", "Stati Uniti"), ("Pierogi", "en:Pierogi", "Polonia"), ("Blini", "en:Blini", "Russia"),
-        ("Haggis", "en:Haggis", "Scozia"), ("Full English breakfast", "en:Full breakfast", "Inghilterra"),
+        ("Haggis", "en:Haggis", "Scozia (Regno Unito)"), ("Full English breakfast", "en:Full breakfast", "Inghilterra"),
         ("Bacalhau à Brás", "en:Bacalhau à Brás", "Portogallo"), ("Brigadeiro", "en:Brigadeiro", "Brasile"),
         ("Empanadas", "en:Empanada", "Argentina"), ("Jerk chicken", "en:Jamaican jerk spice", "Giamaica"),
         ("Injera", "en:Injera", "Etiopia"), ("Jollof rice", "en:Jollof rice", "Nigeria"), ("Nasi goreng", "en:Nasi goreng", "Indonesia"),
-        ("Poke", "en:Poke (dish)", "Hawaii"), ("Sachertorte", "en:Sachertorte", "Austria"), ("Smørrebrød", "en:Smørrebrød", "Danimarca"),
+        ("Poke", "en:Poke (dish)", "Stati Uniti (Hawaii)"), ("Sachertorte", "en:Sachertorte", "Austria"), ("Smørrebrød", "en:Smørrebrød", "Danimarca"),
         ("Bao", "en:Baozi", "Cina"), ("Tom yum", "en:Tom yum", "Thailandia"),
     ],
 }
@@ -178,3 +178,67 @@ _B = {
 }
 NUOVI["bandiere"] = [(item.split(" ", 1)[1], "flag:" + item.split(" ", 1)[0], cont)
                      for cont, lst in _B.items() for item in lst.split("|")]
+
+# --- stato di ogni città (secondo punto in gioco) ---
+_S = {
+    "Italia": "Bologna|Bolzano|Firenze|Genova|Lido delle Nazioni|Milano|Modena|Napoli|Portofino|Roma|Sestola|Siena|Torino|Verona|"
+              "Venezia|Bari|Trieste|Matera|Pisa|Lucca|Parma|Siracusa",
+    "Stati Uniti": "Atlanta|Denver|Detroit|Las Vegas|Los Angeles|Miami|New Orleans|New York|Seattle|San Francisco|Chicago|Boston",
+    "Francia": "Aix-en-Provence|Lione|Marsiglia|Nizza|Parigi", "Germania": "Amburgo|Berlino|Francoforte|Monaco di Baviera",
+    "Spagna": "Barcellona|Madrid|Siviglia|Granada", "Regno Unito": "Edimburgo|Londra|Manchester", "Cina": "Hong Kong|Macao|Pechino|Shanghai|Shenzhen",
+    "Giappone": "Kyoto|Osaka|Tokyo", "India": "Calcutta|Mumbai", "Emirati Arabi Uniti": "Abu Dhabi|Dubai", "Paesi Bassi": "Amsterdam",
+    "Grecia": "Atene", "Thailandia": "Bangkok", "Slovenia": "Bled", "Colombia": "Bogota", "Belgio": "Bruxelles|Bruges", "Ungheria": "Budapest",
+    "Argentina": "Buenos Aires", "Marocco": "Casablanca|Marrakech", "Moldavia": "Chisinau", "Sudafrica": "Città del Capo|Johannesburg",
+    "Messico": "Città del Messico", "Danimarca": "Copenaghen", "Polonia": "Cracovia|Varsavia", "Irlanda": "Dublino", "Croazia": "Dubrovnik",
+    "Israele / Palestina": "Gerusalemme", "Israele": "Tel Aviv", "Cuba": "L'Avana", "Egitto": "Il Cairo", "Turchia": "Istanbul", "Malesia": "Kuala Lumpur",
+    "Arabia Saudita": "La Mecca", "Bolivia": "La Paz", "Portogallo": "Lisbona|Porto", "Australia": "Melbourne|Sydney", "Russia": "Mosca|San Pietroburgo",
+    "Kenya": "Nairobi", "Norvegia": "Oslo|Bergen", "Panama": "Panama City", "Repubblica Ceca": "Praga", "Monaco": "Principato di Monaco",
+    "Islanda": "Reykjavik", "Lettonia": "Riga", "Brasile": "Rio de Janeiro|San Paolo", "Corea del Sud": "Seoul", "Singapore": "Singapore",
+    "Bulgaria": "Sofia", "Svezia": "Stoccolma", "Estonia": "Tallinn", "Canada": "Toronto|Vancouver|Montréal", "Malta": "Valletta", "Albania": "Valona",
+    "Austria": "Vienna|Salisburgo", "Svizzera": "Zurigo", "Perù": "Cusco", "Vietnam": "Hanoi", "Qatar": "Doha", "Finlandia": "Helsinki",
+    "Bosnia ed Erzegovina": "Sarajevo", "Giordania": "Petra",
+}
+STATO_CITTA = {c: stato for stato, lst in _S.items() for c in lst.split("|")}
+
+# --- tetto per categoria: i nuovi si aggiungono finché non si arriva a questo numero ---
+TARGET = {"celebrita": 300, "citta": 150, "animali": 150, "cibo": 100}
+
+# --- seconda ondata (dicembre 2026); qualche riserva in più se un download fallisce ---
+NUOVI["celebrita"] += [
+    ("Meryl Streep", "en:Meryl Streep"), ("Denzel Washington", "en:Denzel Washington"), ("Al Pacino", "en:Al Pacino"),
+    ("Clint Eastwood", "en:Clint Eastwood"), ("Jason Momoa", "en:Jason Momoa"), ("Gal Gadot", "en:Gal Gadot"),
+    ("Henry Cavill", "en:Henry Cavill"), ("Keira Knightley", "en:Keira Knightley"), ("Jack Nicholson", "en:Jack Nicholson"),
+    ("Freddie Mercury", "en:Freddie Mercury"), ("Elvis Presley", "en:Elvis Presley"), ("John Lennon", "en:John Lennon"),
+    ("Bob Marley", "en:Bob Marley"), ("Mick Jagger", "en:Mick Jagger"), ("Rafael Nadal", "en:Rafael Nadal"),
+    ("Diego Armando Maradona", "en:Diego Maradona"), ("Pelé", "en:Pelé"), ("Roberto Baggio", "en:Roberto Baggio"),
+]
+NUOVI["citta"] += [
+    ("Bergamo", "en:Bergamo", "Italia"), ("Padova", "en:Padua", "Italia"), ("Lecce", "en:Lecce", "Italia"),
+    ("Perugia", "en:Perugia", "Italia"), ("Assisi", "en:Assisi", "Italia"), ("Amalfi", "en:Amalfi", "Italia"),
+    ("Taormina", "en:Taormina", "Italia"), ("Washington", "en:Washington, D.C.", "Stati Uniti"), ("Lima", "en:Lima", "Perù"),
+    ("Québec", "en:Quebec City", "Canada"), ("Nuova Delhi", "en:New Delhi", "India"), ("Jaipur", "en:Jaipur", "India"),
+    ("Giacarta", "en:Jakarta", "Indonesia"), ("Taipei", "en:Taipei", "Taiwan"), ("Kathmandu", "en:Kathmandu", "Nepal"),
+    ("Auckland", "en:Auckland", "Nuova Zelanda"), ("Honolulu", "en:Honolulu", "Stati Uniti"), ("Bilbao", "en:Guggenheim Museum Bilbao", "Spagna"),
+    ("Ginevra", "en:Geneva", "Svizzera"), ("Lucerna", "en:Chapel Bridge", "Svizzera"), ("Bordeaux", "en:Bordeaux", "Francia"),
+    ("Strasburgo", "en:Strasbourg", "Francia"), ("Colonia", "en:Cologne", "Germania"), ("Dresda", "en:Dresden", "Germania"),
+    ("Liverpool", "en:Liverpool", "Regno Unito"), ("Lubiana", "en:Ljubljana", "Slovenia"), ("Bucarest", "en:Bucharest", "Romania"),
+    ("Salonicco", "en:Thessaloniki", "Grecia"), ("Bratislava", "en:Bratislava", "Slovacchia"), ("Santiago del Cile", "en:Santiago", "Cile"),
+    ("Manila", "en:Manila", "Filippine"), ("Como", "en:Como", "Italia"),
+]
+NUOVI["animali"] += [
+    ("Lupo", "en:Wolf"), ("Giraffa", "en:Giraffe"), ("Ippopotamo", "en:Hippopotamus"), ("Rinoceronte", "en:White rhinoceros"),
+    ("Gorilla", "en:Western gorilla"), ("Orso polare", "en:Polar bear"), ("Pinguino imperatore", "en:Emperor penguin"),
+    ("Delfino", "en:Common bottlenose dolphin"), ("Canguro", "en:Red kangaroo"), ("Tigre", "en:Tiger"),
+    ("Scimpanzé", "en:Chimpanzee"), ("Zebra", "en:Plains zebra"), ("Lama", "en:Llama"), ("Panda gigante", "en:Giant panda"),
+]
+NUOVI["cibo"] += [
+    ("Risotto alla milanese", "en:Risotto alla milanese", "Italia"), ("Piadina", "en:Piadina", "Italia"),
+    ("Croque monsieur", "en:Croque monsieur", "Francia"), ("Macaron", "en:Macaron", "Francia"), ("Gazpacho", "en:Gazpacho", "Spagna"),
+    ("Bratwurst", "en:Bratwurst", "Germania"), ("Shakshuka", "en:Shakshouka", "Tunisia"), ("Tajine", "en:Tajine", "Marocco"),
+    ("Samosa", "en:Samosa", "India"), ("Butter chicken", "en:Butter chicken", "India"), ("Tempura", "en:Tempura", "Giappone"),
+    ("Okonomiyaki", "en:Okonomiyaki", "Giappone"), ("Mochi", "en:Daifuku", "Giappone"), ("Chow mein", "en:Chow mein", "Cina"),
+    ("Bánh mì", "en:Bánh mì", "Vietnam"), ("Laksa", "en:Laksa", "Malesia"), ("Satay", "en:Satay", "Indonesia"),
+    ("Burrito", "en:Burrito", "Messico"), ("Chili con carne", "en:Chili con carne", "Stati Uniti"), ("Hot dog", "en:Hot dog", "Stati Uniti"),
+    ("Pão de queijo", "en:Pão de queijo", "Brasile"), ("Alfajores", "en:Alfajor", "Argentina"), ("Arepa", "en:Arepa", "Venezuela"),
+    ("Tabbouleh", "en:Tabbouleh", "Libano"), ("Francesinha", "en:Francesinha", "Portogallo"), ("Irish stew", "en:Irish stew", "Irlanda"),
+]

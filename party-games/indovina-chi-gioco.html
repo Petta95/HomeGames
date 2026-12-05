@@ -13,12 +13,18 @@
     --accent: var(--sec, #4ade80); --accent2: #22d3ee;
     --accent-soft: rgba(255,255,255,0.08); --accent-glow: var(--sec, #4ade80);
   }
-  .play{ width: min(1200px, 100%); margin: 0 auto; padding: 4px 18px 120px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  /* tutta la partita sta in uno schermo: la foto prende lo spazio che resta.
+     --hg-zoom arriva da shared.js (modalità TV) così l'altezza resta giusta anche ingrandita */
+  html, body{ height: 100%; }
+  body{ height: calc(100dvh / var(--hg-zoom, 1)); min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .navbar{ padding: 10px 24px; flex: none; }
+  .play{ flex: 1; min-height: 0; width: min(1200px, 100%); margin: 0 auto; padding: 8px 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .play > *{ flex: none; }
 
   /* tabellone squadre */
   .board{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .chip{
-    display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
+    display: flex; align-items: center; gap: 10px; padding: 5px 14px; border-radius: 999px;
     background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 5px solid var(--c);
     font-family: 'Poppins', sans-serif; font-weight: 800;
   }
@@ -28,7 +34,7 @@
 
   /* foto */
   .frame{
-    position: relative; width: 100%; height: min(62vh, 640px); border-radius: 26px; overflow: hidden;
+    position: relative; width: 100%; flex: 1 1 auto !important; min-height: 120px; border-radius: 24px; overflow: hidden;
     background: #0b1020; border: 1px solid var(--glass-border); box-shadow: 0 30px 80px -40px var(--sec);
   }
   .frame .bg{ position: absolute; inset: -30px; background: center/cover no-repeat; filter: blur(28px) brightness(.45); transform: scale(1.1); }
@@ -42,33 +48,82 @@
   .frame .missing{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--text-muted); }
 
   /* risposta */
-  .answer{ min-height: 92px; text-align: center; }
+  /* altezza fissa: la foto non cambia misura quando compare la risposta */
+  .answer{ height: clamp(64px, 11vh, 104px); display: flex; flex-direction: column; justify-content: center; text-align: center; }
   .answer .lab{ font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
-  .answer .name{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.1; color: #fff; text-shadow: 0 0 30px var(--sec); }
-  .answer .extra{ font-weight: 700; color: var(--sec); font-size: 1.15rem; margin-top: 4px; }
+  .answer .name{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.5rem, min(5vw, 6vh), 3.4rem); line-height: 1.05; color: #fff; text-shadow: 0 0 30px var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .answer .extra{ font-weight: 700; color: var(--sec); font-size: 1.05rem; margin-top: 2px; }
   .answer.show{ animation: pop .45s ease; }
   @keyframes pop{ from{ opacity: 0; transform: scale(.9); } to{ opacity: 1; transform: none; } }
 
   .controls{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .play .btn{ padding: 12px 28px; }
+  /* Rivela/Salta e i pulsanti punto occupano lo stesso spazio */
+  #revealRow, #award{ min-height: 50px; align-items: center; }
   .award{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .award button{
-    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; border-radius: 14px; padding: 12px 18px;
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; border-radius: 14px; padding: 11px 18px;
     background: var(--c); color: #06090f; border: none; box-shadow: 0 10px 26px -12px var(--c); transition: transform .15s ease;
   }
   .award button:hover{ transform: translateY(-2px); }
   .award button.none{ background: rgba(255,255,255,.08); color: #fff; border: 1px solid var(--glass-border); box-shadow: none; }
   .award button:disabled{ opacity: .3; cursor: default; transform: none; }
-  .tools{ display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .tools{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
   .tool{
     font-weight: 700; font-size: .85rem; color: var(--text-muted); background: var(--glass-bg); border: 1px solid var(--glass-border);
-    border-radius: 999px; padding: 7px 14px; cursor: pointer;
+    border-radius: 999px; padding: 5px 12px; cursor: pointer;
   }
   .tool:hover, .tool.on{ color: #fff; border-color: var(--sec); }
-  .keys{ color: var(--text-muted); font-size: .8rem; text-align: center; }
+  .keys{ color: var(--text-muted); font-size: .75rem; text-align: center; }
+  .tools .keys{ margin-left: 6px; }
+  /* doppio punto (Cibo: piatto + stato, Città: città + stato) */
+  .award.dual{ flex-direction: column; flex-wrap: nowrap; gap: 6px; }
+  .arow{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+  .arow .alab{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: .85rem; color: var(--sec); min-width: 82px; text-align: right; }
+  .award.dual button{ padding: 7px 14px; font-size: .9rem; border-radius: 12px; }
+  .arow.decided button{ opacity: .25; pointer-events: none; }
+  .arow.decided button.picked{ opacity: 1; outline: 3px solid #fff; outline-offset: 2px; }
+  /* zoom */
+  .zoom-btn{
+    position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; cursor: zoom-in;
+    font-size: 1.15rem; color: #fff; background: rgba(8,10,20,.7); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .zoom-btn:hover{ transform: scale(1.1); border-color: var(--sec); }
+  .frame img{ cursor: zoom-in; }
+  .lightbox{
+    position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center;
+    background: rgba(3,5,12,.92); backdrop-filter: blur(6px); cursor: zoom-out; animation: lbIn .2s ease;
+  }
+  .lightbox img{ width: 96%; height: 92%; object-fit: contain; transition: filter .6s ease; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+  .lightbox.blur img{ filter: blur(22px); }
+  .lightbox .lb-close{
+    position: absolute; top: 14px; right: 18px; width: 46px; height: 46px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+    color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+  }
+  .lightbox .lb-hint{ position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.55); font-size: .8rem; }
+  @keyframes lbIn{ from{ opacity: 0; } to{ opacity: 1; } }
   .hidden{ display: none !important; }
-  .done{ text-align: center; padding: 40px 0; }
+  .done{ text-align: center; padding: 40px 0; margin: auto 0; }
   .done h2{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 2rem; margin-bottom: 10px; }
-  @media (max-width: 640px){ .frame{ height: 48vh; } }
+  @media (max-width: 900px){ .tools .keys{ display: none; } }
+  @media (max-height: 620px){ .board{ display: none; } }
+  /* telefono: niente uscite a destra, spazio in basso per il widget punteggi */
+  .play > *{ max-width: 100%; }
+  @media (max-width: 700px){
+    .navbar{ padding: 8px 10px !important; gap: 8px; flex-wrap: nowrap !important; }
+    .nav-back, .nav-counter{ flex: none; white-space: nowrap; }
+    .nav-back{ padding: 7px 11px !important; }
+    .nav-title{ flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; font-size: .9rem !important; text-align: center; }
+    .nav-title .dot{ display: none; }
+    .play{ padding: 6px 10px 150px; gap: 6px; }
+    .board{ gap: 6px; } .chip{ padding: 4px 10px; font-size: .85rem; }
+    .play .btn{ padding: 10px 20px; }
+    .award{ gap: 6px; } .award button{ padding: 9px 12px; font-size: .85rem; }
+    .arow{ gap: 5px; } .arow .alab{ min-width: 0; width: 100%; text-align: center; font-size: .75rem; }
+    .award.dual button{ padding: 6px 10px; font-size: .8rem; }
+    .tool{ font-size: .75rem; }
+  }
 </style>
 </head>
 <body class="theme-guess">
@@ -77,7 +132,7 @@
 
 <nav class="navbar">
   <a class="nav-back" href="indovina-chi.html">← Categorie</a>
-  <span class="nav-title"><span class="dot"></span><span id="secTitle">🕵️ Indovina Chi</span></span>
+  <span class="nav-title"><span class="dot"></span><span id="secTitle">📸 Indovina Chi</span></span>
   <span class="nav-counter" id="counter"></span>
 </nav>
 
@@ -88,6 +143,7 @@
     <div class="bg" id="photoBg"></div>
     <img id="photo" alt="Foto da indovinare">
     <span class="ask" id="ask"></span>
+    <button type="button" class="zoom-btn" id="zoomBtn" title="Ingrandisci la foto (Z)">🔍</button>
   </div>
 
   <div class="answer" id="answer"></div>
@@ -99,11 +155,17 @@
   <div class="award hidden" id="award"></div>
 
   <div class="tools">
-    <button class="tool" id="blurBtn" title="La foto parte sfocata e si scopre al tocco: più difficile">🌫️ Modalità sfocata</button>
-    <button class="tool" id="unblurBtn" title="Togli la sfocatura alla foto corrente">🔍 Togli sfocatura</button>
-    <button class="tool" id="resetSeenBtn" title="Le foto già viste torneranno in gioco">↺ Rimetti in gioco le foto viste</button>
+    <button class="tool" id="blurBtn" title="La foto parte sfocata e si scopre al tocco: più difficile">🌫️ Sfocata</button>
+    <button class="tool" id="unblurBtn" title="Togli la sfocatura alla foto corrente">✨ Togli sfocatura</button>
+    <button class="tool" id="resetSeenBtn" title="Le foto già viste torneranno in gioco">↺ Foto viste</button>
+    <span class="keys">⌨️ <b>Invio</b> rivela · <b>1–6</b> punto · <b>0</b> nessuno · <b>Z</b> zoom · <b>→</b> salta</span>
   </div>
-  <p class="keys">Tastiera: <b>Invio</b> rivela · <b>1–6</b> punto alla squadra · <b>0</b> nessuno · <b>→</b> salta</p>
+
+  <div class="lightbox hidden" id="lightbox" title="Clicca per chiudere">
+    <button type="button" class="lb-close" aria-label="Chiudi">✕</button>
+    <img id="lbImg" alt="Foto ingrandita">
+    <span class="lb-hint">Clicca ovunque o premi Esc per chiudere</span>
+  </div>
 
   <div class="done hidden" id="done">
     <h2>🎉 Categoria finita!</h2>
@@ -120,9 +182,9 @@
   const SECTIONS = {
     celebrita: { icon: "⭐", name: "Celebrità", color: "#facc15", ask: "Chi è?", lab: "È" },
     film:      { icon: "🎬", name: "Film e Serie", color: "#f472b6", ask: "Che film o serie è?", lab: "Il titolo è" },
-    citta:     { icon: "🏙️", name: "Città", color: "#38bdf8", ask: "Che città è?", lab: "La città è" },
+    citta:     { icon: "🏙️", name: "Città", color: "#38bdf8", ask: "Che città è? E di che stato?", lab: "La città è", parts: ["🏙️ Città", "📍 Stato"] },
     animali:   { icon: "🐾", name: "Animali", color: "#4ade80", ask: "Che animale è?", lab: "L'animale è" },
-    cibo:      { icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", ask: "Che piatto è?", lab: "Il piatto è" },
+    cibo:      { icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", ask: "Che piatto è? E di che stato?", lab: "Il piatto è", parts: ["🍝 Piatto", "📍 Stato"] },
     bandiere:  { icon: "🏳️", name: "Bandiere del Mondo", color: "#a78bfa", ask: "Di che paese è?", lab: "La bandiera è di" }
   };
   const SEC_ID = SECTIONS[new URLSearchParams(location.search).get("s")] ? new URLSearchParams(location.search).get("s") : "celebrita";
@@ -157,13 +219,25 @@
     $("board").innerHTML = activeTeams().map((t, i) =>
       `<div class="chip${i === bumpIndex ? " bump" : ""}" style="--c:${esc(t.color)}">${esc(t.name)} <b>${t.score || 0}</b></div>`).join("");
     bumpIndex = -1;
-    $("award").innerHTML = activeTeams().map((t, i) =>
-      `<button type="button" data-i="${i}" style="--c:${esc(t.color)}">+1 ${esc(t.name)}</button>`).join("") +
-      `<button type="button" class="none" data-i="-1">Nessuno</button>`;
+    renderAward();
   }
-  function award(i){
+  // una riga di pulsanti per ogni parte da indovinare (Cibo e Città: nome + stato)
+  function parts(){ return SEC.parts && current && current.x ? SEC.parts : [null]; }
+  function renderAward(){
+    const btns = p => activeTeams().map((t, i) =>
+      `<button type="button" data-p="${p}" data-i="${i}" class="${picks[p] === i ? "picked" : ""}" style="--c:${esc(t.color)}">+1 ${esc(t.name)}</button>`).join("") +
+      `<button type="button" class="none${picks[p] === -1 ? " picked" : ""}" data-p="${p}" data-i="-1">Nessuno</button>`;
+    const ps = parts();
+    $("award").classList.toggle("dual", ps.length > 1);
+    $("award").innerHTML = ps.length > 1
+      ? ps.map((lab, p) => `<div class="arow${picks[p] !== undefined ? " decided" : ""}"><span class="alab">${lab}</span>${btns(p)}</div>`).join("")
+      : btns(0);
+  }
+  function award(i, p){
     if (awarded || !revealed) return;
-    awarded = true;
+    const ps = parts();
+    if (p === undefined) p = ps.findIndex((_, k) => picks[k] === undefined);
+    if (p < 0 || picks[p] !== undefined) return;
     if (i >= 0){
       const d = loadTeams();
       if (!d.teams[i]) return;
@@ -173,10 +247,13 @@
       if (window.renderGlobalScoreWidget) window.renderGlobalScoreWidget();
       ding();
     }
+    picks[p] = i;
+    const doneAll = ps.every((_, k) => picks[k] !== undefined);
+    if (doneAll) awarded = true;
     renderBoard();
-    setTimeout(next, i >= 0 ? 900 : 200);
+    if (doneAll) setTimeout(next, picks.some(v => v >= 0) ? 900 : 200);
   }
-  $("award").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) award(Number(b.dataset.i)); });
+  $("award").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) award(Number(b.dataset.i), Number(b.dataset.p)); });
   window.addEventListener("globalScoreChanged", renderBoard);
   window.addEventListener("storage", e => { if (e.key === TEAMS_KEY) renderBoard(); });
 
@@ -197,7 +274,7 @@
   function markSeen(f){ const s = seenList(); if (!s.includes(f)){ s.push(f); localStorage.setItem(SEEN_KEY, JSON.stringify(s)); } }
   function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  let queue = [], current = null, revealed = false, awarded = false;
+  let queue = [], current = null, revealed = false, awarded = false, picks = [];
   let blurMode = localStorage.getItem(BLUR_KEY) === "1";
 
   function buildQueue(){
@@ -211,7 +288,8 @@
   }
 
   function show(it){
-    current = it; revealed = false; awarded = false;
+    current = it; revealed = false; awarded = false; picks = [];
+    closeZoom();
     $("done").classList.add("hidden");
     ["frame", "answer", "revealRow"].forEach(id => $(id).classList.remove("hidden"));
     $("award").classList.add("hidden");
@@ -243,12 +321,27 @@
       (current.x ? `<div class="extra">📍 ${esc(current.x)}</div>` : "");
     $("answer").classList.add("show");
     $("revealRow").classList.add("hidden");
+    renderAward();
     $("award").classList.remove("hidden");
+    $("lightbox").classList.remove("blur");
   }
+
+  /* ---------- zoom: la foto a tutto schermo in un popup ---------- */
+  function openZoom(){
+    if (!current || !$("photo").getAttribute("src")) return;
+    $("lbImg").src = $("photo").src;
+    $("lightbox").classList.toggle("blur", $("frame").classList.contains("blur"));
+    $("lightbox").classList.remove("hidden");
+  }
+  function closeZoom(){ $("lightbox").classList.add("hidden"); }
+  function zoomOpen(){ return !$("lightbox").classList.contains("hidden"); }
+  $("zoomBtn").addEventListener("click", e => { e.stopPropagation(); openZoom(); });
+  $("photo").addEventListener("click", openZoom);
+  $("lightbox").addEventListener("click", closeZoom);
 
   $("revealBtn").addEventListener("click", reveal);
   $("skipBtn").addEventListener("click", next);
-  $("unblurBtn").addEventListener("click", () => $("frame").classList.remove("blur"));
+  $("unblurBtn").addEventListener("click", () => { $("frame").classList.remove("blur"); $("lightbox").classList.remove("blur"); });
   $("blurBtn").addEventListener("click", () => {
     blurMode = !blurMode;
     localStorage.setItem(BLUR_KEY, blurMode ? "1" : "0");
@@ -264,6 +357,8 @@
 
   document.addEventListener("keydown", e => {
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.key === "Escape"){ closeZoom(); return; }
+    if (e.key === "z" || e.key === "Z"){ zoomOpen() ? closeZoom() : openZoom(); return; }
     if (e.key === "Enter"){ e.preventDefault(); revealed ? null : reveal(); }
     else if (e.key === "ArrowRight") next();
     else if (/^[0-6]$/.test(e.key) && revealed && !awarded){

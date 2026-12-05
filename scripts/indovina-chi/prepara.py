@@ -23,7 +23,7 @@ from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from nuovi import NUOVI, FIX, TITOLI, CIBO_NOMI, PAESI  # noqa: E402
+from nuovi import NUOVI, FIX, TITOLI, CIBO_NOMI, PAESI, STATO_CITTA, TARGET  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 PQ = os.path.abspath(os.path.join(ROOT, "..", "PettaQuiz", "assets", "images"))
@@ -112,6 +112,9 @@ def clean_name(section, raw):
                 country, dish = key, raw[len(key) + 1:]
                 break
         return CIBO_NOMI.get(dish, dish.replace("_", " ").capitalize()), PAESI.get(country, country)
+    if section == "citta":
+        name = FIX["citta"].get(raw, raw)
+        return name, STATO_CITTA[name]
     name = FIX.get(section, {}).get(raw)
     if name is None:
         name = raw.replace("-", " ") if section == "animali" else raw
@@ -166,6 +169,10 @@ def main():
             extra = item[2] if len(item) > 2 else None
             if slug(name) in seen:
                 continue
+            if section in TARGET and len(data[section]) >= TARGET[section]:
+                break
+            if section == "citta" and not extra:
+                extra = STATO_CITTA[name]
             file = f"{slug(name)}.jpg"
             dst = os.path.join(OUT, section, file)
             if not SOLO_DATI and not os.path.exists(dst):
@@ -181,6 +188,7 @@ def main():
             if extra:
                 entry["x"] = extra
             data[section].append(entry)
+            seen.add(slug(name))
         print(section, len(data[section]), flush=True)
 
     with open(DATA_JS, "w", encoding="utf-8", newline="\n") as f:

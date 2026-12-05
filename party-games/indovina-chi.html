@@ -58,7 +58,7 @@
 
 <nav class="navbar">
   <a class="nav-back" href="menu.html">← Menu</a>
-  <span class="nav-title"><span class="dot"></span>🕵️ Indovina Chi</span>
+  <span class="nav-title"><span class="dot"></span>📸 Indovina Chi</span>
   <span class="nav-counter" id="total"></span>
 </nav>
 
@@ -69,7 +69,7 @@
 
 <div class="how">
   <strong>Come si gioca:</strong> Petta proietta la foto, le squadre gridano la risposta. Premi <strong>Rivela</strong> per mostrare il nome,
-  poi tocca la squadra che ha indovinato per prima (+1). Le foto già viste non tornano finché non avete finito la categoria.
+  poi tocca la squadra che ha indovinato per prima (+1). In Città e Cibo si danno due punti: uno per il nome e uno per lo stato. Le foto già viste non tornano finché non avete finito la categoria.
 </div>
 
 <main class="ic-grid" id="grid"></main>
@@ -80,9 +80,9 @@
   const SECTIONS = [
     { id: "celebrita", icon: "⭐", name: "Celebrità", color: "#facc15", desc: "Attori, cantanti, sportivi, volti della TV e personaggi storici, da Napoleone a Frida Kahlo." },
     { id: "film",      icon: "🎬", name: "Film e Serie", color: "#f472b6", desc: "Un fotogramma, nessun titolo: riconosci film, serie TV e cartoni." },
-    { id: "citta",     icon: "🏙️", name: "Città", color: "#38bdf8", desc: "Skyline, piazze e panorami da tutto il mondo (e qualche chicca emiliana)." },
+    { id: "citta",     icon: "🏙️", name: "Città", color: "#38bdf8", desc: "Skyline, piazze e panorami da tutto il mondo: +1 per la città e +1 per lo stato." },
     { id: "animali",   icon: "🐾", name: "Animali", color: "#4ade80", desc: "Dal beagle al pangolino: animali comuni e rarità da documentario." },
-    { id: "cibo",      icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", desc: "Piatti tipici di tutto il mondo: indovina il nome (e se volete, il paese)." },
+    { id: "cibo",      icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", desc: "Piatti tipici di tutto il mondo: +1 per il nome del piatto e +1 per lo stato." },
     { id: "bandiere",  icon: "🏳️", name: "Bandiere del Mondo", color: "#a78bfa", desc: "Tutti i paesi del mondo, più Scozia, Galles e Groenlandia: dalle facili alle impossibili." }
   ];
   const DATA = window.INDOVINA_CHI_DATA || {};

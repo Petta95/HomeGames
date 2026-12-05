@@ -140,10 +140,10 @@
 
     {
       collection: "party", tags: ["visivi"], time: "15–30 min", players: "2+ squadre",
-      icon: "🕵️", title: "Indovina Chi", badge: "🟢 Foto a Raffica", ...G("#4ade80"),
-      desc: "Oltre 1000 foto in sei categorie (Celebrità e personaggi storici, Film e Serie, Città, Animali, Cibo dal Mondo e Bandiere), una alla volta: la prima squadra che dice il nome giusto prende il punto. Con modalità sfocata per i più bravi.",
+      icon: "📸", title: "Indovina Chi", badge: "🟢 Foto a Raffica", ...G("#4ade80"),
+      desc: "Oltre 1100 foto in sei categorie (Celebrità e personaggi storici, Film e Serie, Città, Animali, Cibo dal Mondo e Bandiere), una alla volta: la prima squadra che dice il nome giusto prende il punto. Con modalità sfocata per i più bravi.",
       link: "indovina-chi.html",
-      rules: ["Si sceglie una categoria e appare una foto.", "La prima squadra che dice la risposta giusta prende il punto (+1).", "Le foto già viste non tornano finché la categoria non è finita."]
+      rules: ["Si sceglie una categoria e appare una foto.", "La prima squadra che dice la risposta giusta prende il punto (+1).", "In Città e Cibo dal Mondo i punti sono due: +1 per il nome e +1 per lo stato.", "🔍 o tasto Z: ingrandisce la foto a tutto schermo.", "Le foto già viste non tornano finché la categoria non è finita."]
     },
 
     /* ===================== DRINKING GAMES ===================== */
