@@ -153,8 +153,8 @@
 </div>
 
 <!-- NAVBAR -->
-<nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
-  <a href="menu.html" class="text-white/60 hover:text-white text-sm font-semibold transition">← Menu</a>
+<nav class="w-full max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
+  <a href="menu.html" id="navBack" class="glass rounded-full px-4 py-2 text-white/75 hover:text-white hover:border-cyan-neon text-sm font-semibold transition whitespace-nowrap">← Menu</a>
   <span class="font-display font-extrabold text-sm sm:text-base tracking-wide flex items-center gap-2">
     <i data-lucide="gavel" class="w-4 h-4 text-gold-neon"></i>
     BATTAGLIA ALL'ASTA
@@ -286,6 +286,7 @@
           <span>·</span>
           <span id="itemCategoryLabel"></span>
         </div>
+        <p id="categoryNote" class="hidden text-[0.75rem] sm:text-sm font-bold text-center text-pink-neon shrink-0 px-2"></p>
         <div id="itemImageWrap" class="flex-1 min-h-0 w-full max-w-xs sm:max-w-md lg:max-w-none flex items-center justify-center"></div>
         <h2 id="itemName" class="font-display font-black text-lg sm:text-2xl text-center shrink-0 px-2 leading-tight"></h2>
       </div>
@@ -396,7 +397,7 @@
   </div>
 
   <div class="glass rounded-2xl p-5 flex flex-col items-center gap-3 w-full sm:w-auto">
-    <p class="text-white/60 text-sm font-semibold">Vota il Vincitore della Manche (ad Alta Voce)</p>
+    <p id="voteHint" class="text-white/60 text-sm font-semibold text-center">Vota il Vincitore della Manche (ad Alta Voce)</p>
     <div class="flex gap-3">
       <button id="voteABtn" class="font-display font-bold px-6 py-3 rounded-xl bg-cyan-neon text-[#04121a] hover:brightness-110 transition">🏆 <span id="voteANameLabel"></span></button>
       <button id="voteBBtn" class="font-display font-bold px-6 py-3 rounded-xl bg-pink-neon text-[#1a0311] hover:brightness-110 transition">🏆 <span id="voteBNameLabel"></span></button>
@@ -1927,6 +1928,165 @@ const CATEGORIES = [
       { name: "Grand Canyon in Elicottero", file: "grand_canyon.jpg", emoji: "🚁" },
       { name: "Scalare il Kilimangiaro", file: "kilimangiaro.jpg", emoji: "🏔️" }
     ]
+  },
+  {
+    key: "giardinosogni", label: "Giardino dei Sogni", icon: "🌸",
+    items: [
+      { name: "Piscina a Sfioro", file: "piscina_sfioro.jpg", emoji: "🏊" },
+      { name: "Amaca tra le Palme", file: "amaca.jpg", emoji: "🌴" },
+      { name: "Labirinto di Siepi", file: "labirinto.jpg", emoji: "🌿" },
+      { name: "Serra Tropicale", file: "serra_tropicale.jpg", emoji: "🪴" },
+      { name: "Fontana Monumentale", file: "fontana.jpg", emoji: "⛲" },
+      { name: "Laghetto con Carpe Koi", file: "laghetto_koi.jpg", emoji: "🐟" },
+      { name: "Casetta sull'Albero", file: "casetta_albero.jpg", emoji: "🌳" },
+      { name: "Angolo Barbecue", file: "barbecue.jpg", emoji: "🍖" },
+      { name: "Vasca Idromassaggio", file: "idromassaggio.jpg", emoji: "🛁" },
+      { name: "Campo da Minigolf", file: "minigolf.jpg", emoji: "⛳" },
+      { name: "Roseto Profumato", file: "roseto.jpg", emoji: "🌹" },
+      { name: "Giardino Giapponese", file: "giardino_giapponese.jpg", emoji: "🎋" },
+      { name: "Orto con Frutta e Verdura", file: "orto.jpg", emoji: "🥕" },
+      { name: "Alpaca da Compagnia", file: "alpaca.jpg", emoji: "🦙" },
+      { name: "Gazebo con Lucine", file: "gazebo.jpg", emoji: "✨" },
+      { name: "Braciere per Falò sotto le Stelle", file: "brace_falo.jpg", emoji: "🔥" },
+      { name: "Cinema all'Aperto", file: "cinema_aperto.jpg", emoji: "🎬" },
+      { name: "Cascata Naturale", file: "cascata.jpg", emoji: "💧" },
+      { name: "Campo di Lavanda", file: "lavanda.jpg", emoji: "💜" },
+      { name: "Pavoni in Libertà", file: "pavoni.jpg", emoji: "🦚" }
+    ]
+  },
+  {
+    key: "pianetasogni", label: "Pianeta dei Sogni", icon: "🪐",
+    items: [
+      { name: "Anelli come Saturno", file: "anelli.jpg", emoji: "🪐" },
+      { name: "Aurora Boreale Ogni Notte", file: "aurora.jpg", emoji: "🌌" },
+      { name: "Gravità Ridotta: Salti Giganti", file: "gravita.jpg", emoji: "🦘" },
+      { name: "Due Soli al Tramonto", file: "due_soli.jpg", emoji: "🌅" },
+      { name: "Due Lune Giganti", file: "due_lune.jpg", emoji: "🌕" },
+      { name: "Oceani Turchesi Cristallini", file: "oceani.jpg", emoji: "🌊" },
+      { name: "Montagne Fluttuanti", file: "montagne_fluttuanti.jpg", emoji: "⛰️" },
+      { name: "Foreste e Spiagge che Brillano al Buio", file: "bioluminescenza.jpg", emoji: "✨" },
+      { name: "Draghi Addomesticati", file: "draghi.jpg", emoji: "🐉" },
+      { name: "Laghi Rosa", file: "laghi_rosa.jpg", emoji: "🩷" },
+      { name: "Pioggia di Stelle Cadenti", file: "stelle_cadenti.jpg", emoji: "🌠" },
+      { name: "Grotte di Cristalli Giganti", file: "cristalli.jpg", emoji: "💎" },
+      { name: "Deserto di Sale a Specchio", file: "deserto_sale.jpg", emoji: "🪞" },
+      { name: "Arcobaleno Doppio Fisso", file: "arcobaleno.jpg", emoji: "🌈" },
+      { name: "Animali Parlanti", file: "animali_parlanti.jpg", emoji: "🦜" },
+      { name: "Fiumi di Cioccolato", file: "cioccolato.jpg", emoji: "🍫" },
+      { name: "Estate Eterna a 26 Gradi", file: "estate_eterna.jpg", emoji: "☀️" },
+      { name: "Giornate da 30 Ore", file: "giornate_30.jpg", emoji: "⏰" },
+      { name: "Nessuna Malattia", file: "nessuna_malattia.jpg", emoji: "💚" },
+      { name: "Isole Volanti", file: "isole_volanti.jpg", emoji: "🏝️" }
+    ]
+  },
+  {
+    key: "matrimoniosogno", label: "Matrimonio da Sogno", icon: "💍",
+    items: [
+      { name: "Location sul Lago di Como", file: "lago_como.jpg", emoji: "🏞️" },
+      { name: "Castello da Favola", file: "castello.jpg", emoji: "🏰" },
+      { name: "Villa tra le Colline Toscane", file: "toscana.jpg", emoji: "🌻" },
+      { name: "Cerimonia in Spiaggia alle Maldive", file: "maldive.jpg", emoji: "🏝️" },
+      { name: "Arrivo in Elicottero", file: "elicottero.jpg", emoji: "🚁" },
+      { name: "Torta Nuziale a 7 Piani", file: "torta.jpg", emoji: "🎂" },
+      { name: "Fuochi d'Artificio", file: "fuochi.jpg", emoji: "🎆" },
+      { name: "Abito di Alta Moda", file: "abito.jpg", emoji: "👗" },
+      { name: "Anelli con Diamanti", file: "anelli_diamanti.jpg", emoji: "💍" },
+      { name: "DJ Famoso alla Festa", file: "dj.jpg", emoji: "🎧" },
+      { name: "Orchestra dal Vivo", file: "orchestra.jpg", emoji: "🎻" },
+      { name: "Open Bar Illimitato", file: "open_bar.jpg", emoji: "🍸" },
+      { name: "Riprese con il Drone", file: "drone.jpg", emoji: "🚁" },
+      { name: "Luna di Miele a Bora Bora", file: "bora_bora.jpg", emoji: "🌺" },
+      { name: "Carrozza con Cavalli Bianchi", file: "carrozza.jpg", emoji: "🐴" },
+      { name: "Buffet di Sushi e Ostriche", file: "ostriche.jpg", emoji: "🦪" },
+      { name: "Photo Booth con Costumi", file: "photo_booth.jpg", emoji: "📸" },
+      { name: "Uscita in Rolls-Royce d'Epoca", file: "rolls.jpg", emoji: "🚗" },
+      { name: "Lanterne in Cielo", file: "lanterne.jpg", emoji: "🏮" },
+      { name: "Primo Ballo Coreografato", file: "primo_ballo.jpg", emoji: "💃" },
+      { name: "Testimone Famoso", file: "testimone.jpg", emoji: "⭐" }
+    ]
+  },
+  {
+    key: "redflag", label: "Red Flag del Partner (al contrario!)", icon: "🚩",
+    note: "Al contrario: si comprano i difetti MENO gravi. Vince chi ha il partner meno peggio!",
+    items: [
+      { name: "Russa come un Trattore", file: "russa.jpg", emoji: "😴" },
+      { name: "Mette l'Ananas sulla Pizza", file: "ananas_pizza.jpg", emoji: "🍍" },
+      { name: "Lascia i Calzini Ovunque", file: "calzini.jpg", emoji: "🧦" },
+      { name: "Ha 15 Gatti in Casa", file: "gatti.jpg", emoji: "🐈" },
+      { name: "Ama Excel più di Te", file: "excel.jpg", emoji: "📊" },
+      { name: "Gioca alla Play fino alle 4", file: "play.jpg", emoji: "🎮" },
+      { name: "Lascia Sempre la Tavoletta Alzata", file: "tavoletta.jpg", emoji: "🚽" },
+      { name: "Ruba Tutte le Coperte", file: "coperte.jpg", emoji: "🛏️" },
+      { name: "Non Sa Cuocere Nemmeno la Pasta", file: "pasta.jpg", emoji: "🍝" },
+      { name: "Ex Ancora Migliore Amica/o", file: "ex_amico.jpg", emoji: "💔" },
+      { name: "Visualizza e Non Risponde", file: "visualizza.jpg", emoji: "📱" },
+      { name: "Sempre in Ritardo di 40 Minuti", file: "ritardo.jpg", emoji: "⏰" },
+      { name: "Spoilera le Serie TV", file: "spoiler.jpg", emoji: "📺" },
+      { name: "Chiama la Mamma 5 Volte al Giorno", file: "mamma.jpg", emoji: "📞" },
+      { name: "Tifa la Squadra Rivale", file: "squadra_rivale.jpg", emoji: "⚽" },
+      { name: "Ti Ruba le Patatine dal Piatto", file: "patatine.jpg", emoji: "🍟" },
+      { name: "Manda Vocali da 10 Minuti", file: "vocali.jpg", emoji: "🎙️" },
+      { name: "Mette Like alle Foto degli Ex", file: "like_ex.jpg", emoji: "❤️" },
+      { name: "Vuole Sempre l'Ultima Parola", file: "ultima_parola.jpg", emoji: "🗣️" },
+      { name: "Musica a Tutto Volume senza Cuffie", file: "musica_alta.jpg", emoji: "🔊" },
+      { name: "Ha un Suo Poster in Camera", file: "poster.jpg", emoji: "🖼️" },
+      { name: "Dice \"Ti Chiamo Dopo\" e Non Chiama", file: "ti_chiamo.jpg", emoji: "🙊" }
+    ]
+  },
+  {
+    key: "partnerperfetto", label: "Il Partner Perfetto", icon: "💚",
+    items: [
+      { name: "Cucina come uno Chef Stellato", file: "chef.jpg", emoji: "👨‍🍳" },
+      { name: "Massaggi Ogni Sera", file: "massaggi.jpg", emoji: "💆" },
+      { name: "Balla Divinamente", file: "balla.jpg", emoji: "💃" },
+      { name: "Suona la Chitarra e Canta", file: "chitarra.jpg", emoji: "🎸" },
+      { name: "Pulisce Casa senza che Glielo Chiedi", file: "pulisce.jpg", emoji: "🧹" },
+      { name: "Ama gli Animali", file: "animali.jpg", emoji: "🐶" },
+      { name: "Organizza Viaggi a Sorpresa", file: "viaggi_sorpresa.jpg", emoji: "✈️" },
+      { name: "Colazione a Letto Ogni Domenica", file: "colazione.jpg", emoji: "🥐" },
+      { name: "Fiori a Sorpresa", file: "fiori.jpg", emoji: "💐" },
+      { name: "Ti Lascia l'Ultimo Pezzo di Pizza", file: "pizza.jpg", emoji: "🍕" },
+      { name: "Sempre Puntuale", file: "puntuale.jpg", emoji: "⌚" },
+      { name: "Ricorda Ogni Anniversario", file: "anniversari.jpg", emoji: "📅" },
+      { name: "Ricco Sfondato", file: "ricco.jpg", emoji: "💰" },
+      { name: "Fisico da Atleta", file: "fisico.jpg", emoji: "💪" },
+      { name: "Ti Fa Ridere Sempre", file: "ridere.jpg", emoji: "😂" },
+      { name: "Va d'Accordo con la Tua Famiglia", file: "famiglia.jpg", emoji: "👨‍👩‍👧" },
+      { name: "Fedele al 100%", file: "fedele.jpg", emoji: "💍" },
+      { name: "Ascolta senza Giudicare", file: "ascolta.jpg", emoji: "👂" },
+      { name: "Bello/a da Togliere il Fiato", file: "bellezza.jpg", emoji: "😍" },
+      { name: "Parla 5 Lingue", file: "lingue.jpg", emoji: "🗣️" },
+      { name: "Tifa la Tua Stessa Squadra", file: "stessa_squadra.jpg", emoji: "⚽" },
+      { name: "Non Russa Mai", file: "non_russa.jpg", emoji: "🤫" }
+    ]
+  },
+  {
+    key: "cittasogni", label: "La Tua Città dei Sogni", icon: "🌆",
+    items: [
+      { name: "Mare a 5 Minuti", file: "mare.jpg", emoji: "🏖️" },
+      { name: "Montagne Innevate a un'Ora", file: "montagne.jpg", emoji: "🏔️" },
+      { name: "Metro Gratis e Velocissima", file: "metro.jpg", emoji: "🚇" },
+      { name: "Clima della California", file: "clima.jpg", emoji: "☀️" },
+      { name: "Stadio da Champions League", file: "stadio.jpg", emoji: "🏟️" },
+      { name: "Quartiere dei Food Truck", file: "food_truck.jpg", emoji: "🚚" },
+      { name: "Movida Notturna Infinita", file: "movida.jpg", emoji: "🪩" },
+      { name: "Parco Enorme Stile Central Park", file: "parco.jpg", emoji: "🌳" },
+      { name: "Skyline di Grattacieli", file: "skyline.jpg", emoji: "🏙️" },
+      { name: "Centro Storico Medievale", file: "centro_storico.jpg", emoji: "🏰" },
+      { name: "Piste Ciclabili Ovunque", file: "ciclabili.jpg", emoji: "🚲" },
+      { name: "Aeroporto Internazionale Vicino", file: "aeroporto.jpg", emoji: "✈️" },
+      { name: "Ruota Panoramica Gigante", file: "ruota.jpg", emoji: "🎡" },
+      { name: "Mercato Coperto con Street Food", file: "mercato.jpg", emoji: "🥘" },
+      { name: "Lungomare con le Palme", file: "lungomare.jpg", emoji: "🌴" },
+      { name: "Terme Pubbliche", file: "terme.jpg", emoji: "♨️" },
+      { name: "Musei di Livello Mondiale", file: "musei.jpg", emoji: "🖼️" },
+      { name: "Parco Divertimenti", file: "luna_park.jpg", emoji: "🎢" },
+      { name: "Concerti Ogni Weekend", file: "concerti.jpg", emoji: "🎤" },
+      { name: "Pizza Buona come a Napoli", file: "pizza_napoli.jpg", emoji: "🍕" },
+      { name: "Mercatini di Natale con la Neve", file: "mercatini.jpg", emoji: "🎄" },
+      { name: "Affitti Bassissimi", file: "affitti.jpg", emoji: "🏠" },
+      { name: "Zero Traffico", file: "zero_traffico.jpg", emoji: "🚗" }
+    ]
   }
 ];
 
@@ -2095,6 +2255,7 @@ function handleImgError(imgEl){
   if (frame){
     // niente foto da cui calcolare le proporzioni: il riquadro riempie lo spazio disponibile
     const box = frame.parentElement;
+    if (!box) return;                  // l'elemento è già cambiato: riquadro non più nella pagina
     frame.style.width = box.clientWidth + "px";
     frame.style.height = box.clientHeight + "px";
   }
@@ -2105,7 +2266,7 @@ window.handleImgError = handleImgError;
     un'immagine verticale non lascia grandi bordi bianchi ai lati. */
 function fitMainFrame(imgEl){
   const frame = imgEl.closest(".main-item-frame");
-  if (!frame) return;
+  if (!frame || !frame.parentElement) return;
   const box = frame.parentElement;
   const availW = box.clientWidth;
   const availH = box.clientHeight;
@@ -2174,7 +2335,8 @@ const CATEGORY_SECTIONS = [
   { title: "⚔️ Combattimento & Squadre", keys: ["animali", "medievale", "futuristico", "zombie", "natura", "rapina", "quiz", "colleghi", "festa"] },
   { title: "✨ Fantasia & Curiosità", keys: ["superpoteri", "poteriinutili", "oggettimagici", "freeforlife", "trio"] },
   { title: "🍽️ Cibo & Bevande", keys: ["colazioni", "pizze", "piattiregionali", "cibocasuale", "dolci", "scontrigusto", "cocktail", "chef", "ristorantimodena"] },
-  { title: "🌴 Viaggi & Stile di Vita", keys: ["viaggi", "vacanzaperfetta", "nostrevacanze", "esperienze", "cittaitaliane", "dreamhouse", "statodeisogni", "autosogni", "isoladeserta", "lavorisogno", "moda", "natale", "doveri"] },
+  { title: "🌴 Viaggi & Stile di Vita", keys: ["viaggi", "vacanzaperfetta", "nostrevacanze", "esperienze", "cittaitaliane", "dreamhouse", "statodeisogni", "giardinosogni", "pianetasogni", "cittasogni", "autosogni", "isoladeserta", "lavorisogno", "moda", "natale", "doveri"] },
+  { title: "💘 Amore & Coppia", keys: ["matrimoniosogno", "partnerperfetto", "redflag"] },
   { title: "🎤 Musica, Sport & Giochi", keys: ["cantanti", "cantantiitaliani", "calciatori", "calciologhi", "videogiochi", "giochitavolo", "app"] }
 ];
 
@@ -2245,6 +2407,8 @@ function startAuction(){
   document.body.classList.add("auction-mode");
   window.scrollTo(0, 0);
   resetScenes(state.categoryKey);   // entrambe le scene ripartono dall'immagine base
+  if (!(history.state && history.state.battaglia)) history.pushState({ battaglia: true }, "");
+  updateNavBack();
   renderCurrentItem();
 }
 
@@ -2336,7 +2500,11 @@ function renderCurrentItem(){
 
   const missing = 2 * SLOTS_PER_TEAM - state.teamA.items.length - state.teamB.items.length;
   document.getElementById("itemCounter").textContent = `Elemento ${state.index + 1} · ne mancano ${missing} per finire`;
-  document.getElementById("itemCategoryLabel").textContent = CATEGORIES.find(c => c.key === state.categoryKey).label;
+  const cat = CATEGORIES.find(c => c.key === state.categoryKey);
+  document.getElementById("itemCategoryLabel").textContent = cat.label;
+  const noteEl = document.getElementById("categoryNote");
+  noteEl.textContent = cat.note ? `🚩 ${cat.note}` : "";
+  noteEl.classList.toggle("hidden", !cat.note);
   document.getElementById("itemName").textContent = item.name;
   document.getElementById("itemImageWrap").innerHTML = mainItemImageHTML(item);
 
@@ -2416,6 +2584,10 @@ function finishAuction(){
 
   document.getElementById("finalItemsA").innerHTML = renderFinalRoster(state.teamA.items);
   document.getElementById("finalItemsB").innerHTML = renderFinalRoster(state.teamB.items);
+  const finalCat = CATEGORIES.find(c => c.key === state.categoryKey);
+  document.getElementById("voteHint").textContent = finalCat && finalCat.note
+    ? `🚩 ${finalCat.note} Votate ad alta voce.`
+    : "Vota il Vincitore della Manche (ad Alta Voce)";
 
   const isDreamCategory = false;   // sostituita dalle scene dei giocatori (sezione "Le Vostre Scene")
   document.getElementById("dreamFinalSection").classList.toggle("hidden", !isDreamCategory);
@@ -2468,6 +2640,45 @@ function vote(teamKey){
 document.getElementById("voteABtn").addEventListener("click", () => vote("A"));
 document.getElementById("voteBBtn").addEventListener("click", () => vote("B"));
 
+/* ---------- ritorno alla scelta delle categorie (pulsante in alto e "indietro" del browser) ---------- */
+function inGame(){
+  return !document.getElementById("auctionView").classList.contains("hidden")
+      || !document.getElementById("finalView").classList.contains("hidden");
+}
+function showCategories(){
+  document.getElementById("auctionView").classList.add("hidden");
+  document.getElementById("finalView").classList.add("hidden");
+  document.getElementById("setupView").classList.remove("hidden");
+  document.body.classList.remove("auction-mode");
+  state.categoryKey = null;
+  document.querySelectorAll(".cat-card").forEach(b => b.classList.remove("selected"));
+  updateStartButton();
+  refreshMatchScoreBar();
+  updateNavBack();
+  window.scrollTo(0, 0);
+}
+function auctionInProgress(){
+  return !document.getElementById("auctionView").classList.contains("hidden")
+      && (state.teamA.items.length + state.teamB.items.length) > 0;
+}
+function updateNavBack(){
+  document.getElementById("navBack").textContent = inGame() ? "← Categorie" : "← Menu";
+}
+document.getElementById("navBack").addEventListener("click", e => {
+  if (!inGame()) return;               // fuori dalla partita torna al menu dei giochi
+  e.preventDefault();
+  if (auctionInProgress() && !confirm("Tornare alle categorie? L'asta in corso andrà persa.")) return;
+  if (history.state && history.state.battaglia) history.back(); else showCategories();
+});
+window.addEventListener("popstate", () => {
+  if (!inGame()) return;
+  if (auctionInProgress() && !confirm("Tornare alle categorie? L'asta in corso andrà persa.")){
+    history.pushState({ battaglia: true }, "");
+    return;
+  }
+  showCategories();
+});
+
 document.getElementById("rematchBtn").addEventListener("click", () => {
   document.getElementById("finalView").classList.add("hidden");
   document.getElementById("setupView").classList.remove("hidden");
@@ -2475,6 +2686,7 @@ document.getElementById("rematchBtn").addEventListener("click", () => {
   document.querySelectorAll(".cat-card").forEach(b => b.classList.remove("selected"));
   updateStartButton();
   refreshMatchScoreBar();
+  updateNavBack();
 });
 
 document.getElementById("fullResetBtn").addEventListener("click", () => {
@@ -2486,6 +2698,7 @@ document.getElementById("fullResetBtn").addEventListener("click", () => {
   document.querySelectorAll(".cat-card").forEach(b => b.classList.remove("selected"));
   updateStartButton();
   refreshMatchScoreBar();
+  updateNavBack();
 });
 
 /* =========================================================
@@ -2552,7 +2765,18 @@ const SCENE_SLOTS = {
   quiz: slotRow([12.9, 31.3, 50, 68.7, 86.8], 63, 14, 32),
   natura: slotRow([13.8, 32.2, 50, 67.4, 84.2], 74, 15, 32),
   coinquilini: slotRow([14.2, 32, 50, 67.8, 85.5], 70, 15, 32),
-  mostri: slotRow([13.8, 32, 50, 68, 86.2], 70, 15, 34)
+  mostri: slotRow([13.8, 32, 50, 68, 86.2], 70, 15, 34),
+  giardinosogni: slotRow([12.5, 31.5, 50, 68.5, 87], 74, 14, 30),
+  pianetasogni: slotRow([12, 31, 50, 68.5, 87], 77, 14, 30),
+  matrimoniosogno: slotRow([15.8, 33, 50, 67, 84], 69, 13, 32),
+  redflag: [{ x: 27.0, y: 51.8, w: 9, h: 16.2 }, { x: 37.0, y: 51.5, w: 10, h: 18.0 }, { x: 48.5, y: 51.2, w: 11, h: 19.8 }, { x: 61.5, y: 50.9, w: 12, h: 21.6 }, { x: 76.5, y: 51.1, w: 13, h: 23.4 }],
+  partnerperfetto: slotRow([18.5, 33.5, 50, 66, 81], 73, 12, 30),
+  cittasogni: slotRow([12, 31, 50, 69, 88], 74, 13, 30),
+  app: slotRow([17, 33.5, 51, 67.5, 83.5], 74, 11, 30),
+  colazioni: slotRow([8, 27, 50, 73, 92], 80, 12, 30),
+  esperienze: slotRow([12, 29.5, 50, 69, 87.5], 80, 14, 30),
+  lavorisogno: slotRow([14, 31, 50, 68.5, 85.5], 59, 13, 30),
+  poteriinutili: slotRow([12.5, 31.5, 50, 68.5, 87], 68, 13, 30)
 };
 /* Spazi calibrati con ?calibra=1: incolla qui le righe stampate dallo strumento.
    Hanno la precedenza su quelli scritti sopra. */
@@ -2594,6 +2818,7 @@ function teamOf(key){ return key === "A" ? state.teamA : state.teamB; }
 
 /* ---------- disegno ---------- */
 const POLAROID_ROT = [-4, 3, -2.5, 4, -3];
+const POLAROID_SCALE = 1.22;
 const EMOJI_FONT = `"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
 
 function sceneSize(base){
@@ -2648,7 +2873,8 @@ function fitText(ctx, text, maxW, maxH, weight){
 function drawPolaroid(ctx, slot, W, H, item, photo, idx){
   const r = { x: slot.x / 100 * W, y: slot.y / 100 * H, w: slot.w / 100 * W, h: slot.h / 100 * H };
   const ratio = 1.2;
-  const pw = Math.min(r.w, r.h / ratio), ph = pw * ratio;
+  // le polaroid sono un po' più grandi dello spazio calibrato (restano centrate e appoggiate in basso)
+  const pw = Math.min(r.w, r.h / ratio) * POLAROID_SCALE, ph = pw * ratio;
   ctx.save();
   ctx.translate(r.x + r.w / 2, r.y + r.h - ph / 2);
   ctx.rotate(POLAROID_ROT[idx % 5] * Math.PI / 180);

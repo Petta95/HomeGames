@@ -23,17 +23,17 @@ from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from nuovi import NUOVI, FIX, TITOLI, CIBO_NOMI, PAESI, STATO_CITTA, TARGET  # noqa: E402
+from nuovi import NUOVI, FIX, TITOLI, CIBO_NOMI, PAESI, STATO_CITTA, TARGET, LOGO_CROP  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 PQ = os.path.abspath(os.path.join(ROOT, "..", "PettaQuiz", "assets", "images"))
 OUT = os.path.join(ROOT, "party-games", "assets", "img", "indovina-chi")
 DATA_JS = os.path.join(ROOT, "party-games", "indovina-chi-data.js")
-SECTIONS = ["celebrita", "film", "citta", "animali", "cibo", "bandiere"]
+SECTIONS = ["celebrita", "film", "citta", "animali", "cibo", "bandiere", "loghi", "bambini"]
 MAX_W = 1000  # lato lungo massimo
 QUALITY = 84
 # sotto questa misura (lato corto) l'immagine di PettaQuiz viene sostituita
-MIN_SIDE = {"celebrita": 420, "citta": 0, "cibo": 380, "animali": 380, "film": 0, "bandiere": 0}
+MIN_SIDE = {"celebrita": 420, "citta": 0, "cibo": 380, "animali": 380, "film": 0, "bandiere": 0, "loghi": 0, "bambini": 0}
 # immagini di PettaQuiz da tenere anche se piccole (la foto di Wikipedia è peggio)
 NO_REPLACE = {"Gigi D'Agostino"}
 HEADERS = {"User-Agent": "HomeGamesIndovinaChi/1.0 (private hobby party game)"}
@@ -45,9 +45,29 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def save_jpg(im, path):
+def save_jpg(im, path, logo=False, crop=None):
     im = ImageOps.exif_transpose(im)
-    if im.mode in ("RGBA", "LA", "P"):
+    if logo:  # loghi: su fondo bianco con margine, così si vedono anche quelli neri
+        im = im.convert("RGBA")
+        if crop:  # tiene solo il simbolo, senza la scritta
+            w, h = im.size
+            im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
+        # toglie i bordi vuoti (trasparenti o bianchi)
+        flat = Image.new("RGB", im.size, (255, 255, 255))
+        flat.paste(im, mask=im.split()[-1])
+        box = ImageOps.invert(flat.convert("L")).point(lambda v: 255 if v > 12 else 0).getbbox()
+        if box:
+            im = im.crop(box)
+        if max(im.size) < 800:
+            k = 800 / max(im.size)
+            im = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS)
+        im.thumbnail((800, 800), Image.LANCZOS)
+        bg = Image.new("RGB", (max(im.size) + 160, int(max(im.size) * 0.75) + 160), (255, 255, 255))
+        if bg.size[1] < im.size[1] + 160:
+            bg = Image.new("RGB", (bg.size[0], im.size[1] + 160), (255, 255, 255))
+        bg.paste(im, ((bg.size[0] - im.size[0]) // 2, (bg.size[1] - im.size[1]) // 2), mask=im.split()[-1])
+        im = bg
+    elif im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")
         bg = Image.new("RGB", im.size, (20, 24, 38))
         bg.paste(im, mask=im.split()[-1])
@@ -87,6 +107,22 @@ def download(title_spec):
         except Exception as e:
             print("   flag error", code, e)
             return None, None
+    if specs[0].startswith("file:"):  # file di Wikimedia Commons (licenza libera), anche SVG renderizzati in PNG
+        for attempt, width in enumerate(["960", "500", "330"]):  # misure standard: Wikimedia limita le altre
+            params = {"action": "query", "titles": "File:" + specs[0][5:], "prop": "imageinfo", "iiprop": "url",
+                      "iiurlwidth": width, "format": "json"}
+            url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
+            try:
+                time.sleep(2.0)
+                with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20) as r:
+                    pages = json.loads(r.read().decode("utf-8"))["query"]["pages"]
+                info = list(pages.values())[0]["imageinfo"][0]
+                with urllib.request.urlopen(urllib.request.Request(info.get("thumburl") or info["url"], headers=HEADERS), timeout=30) as r:
+                    return Image.open(io.BytesIO(r.read())), specs[0]
+            except Exception as e:
+                print("   retry", specs[0], e)
+                time.sleep(15 * (attempt + 1) if "429" in str(e) else 3)
+        return None, None
     for spec in specs:
         lang, title = spec.split(":", 1)
         for attempt in range(3):
@@ -180,7 +216,7 @@ def main():
                 if im is None:
                     report["new_failed"].append(f"{section}/{name}")
                     continue
-                save_jpg(im, dst)
+                save_jpg(im, dst, logo=(section == "loghi"), crop=LOGO_CROP.get(name))
                 report["new"].append(f"{section}/{name}")
             elif not os.path.exists(dst):
                 continue

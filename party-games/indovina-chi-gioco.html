@@ -185,7 +185,9 @@
     citta:     { icon: "🏙️", name: "Città", color: "#38bdf8", ask: "Che città è? E di che stato?", lab: "La città è", parts: ["🏙️ Città", "📍 Stato"] },
     animali:   { icon: "🐾", name: "Animali", color: "#4ade80", ask: "Che animale è?", lab: "L'animale è" },
     cibo:      { icon: "🍝", name: "Cibo dal Mondo", color: "#fb923c", ask: "Che piatto è? E di che stato?", lab: "Il piatto è", parts: ["🍝 Piatto", "📍 Stato"] },
-    bandiere:  { icon: "🏳️", name: "Bandiere del Mondo", color: "#a78bfa", ask: "Di che paese è?", lab: "La bandiera è di" }
+    bandiere:  { icon: "🏳️", name: "Bandiere del Mondo", color: "#a78bfa", ask: "Di che paese è?", lab: "La bandiera è di" },
+    loghi:     { icon: "🏷️", name: "Loghi e Marchi", color: "#f43f5e", ask: "Di che marchio è?", lab: "Il marchio è", xi: "🏷️" },
+    bambini:   { icon: "👶", name: "Celebrità da Bambini", color: "#2dd4bf", ask: "Chi è da grande?", lab: "Da grande è", xi: "⭐" }
   };
   const SEC_ID = SECTIONS[new URLSearchParams(location.search).get("s")] ? new URLSearchParams(location.search).get("s") : "celebrita";
   const SEC = SECTIONS[SEC_ID];
@@ -318,7 +320,7 @@
     revealed = true;
     $("frame").classList.remove("blur");
     $("answer").innerHTML = `<div class="lab">${SEC.lab}</div><div class="name">${esc(current.n)}</div>` +
-      (current.x ? `<div class="extra">📍 ${esc(current.x)}</div>` : "");
+      (current.x ? `<div class="extra">${SEC.xi || "📍"} ${esc(current.x)}</div>` : "");
     $("answer").classList.add("show");
     $("revealRow").classList.add("hidden");
     renderAward();

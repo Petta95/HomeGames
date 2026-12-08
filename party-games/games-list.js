@@ -84,7 +84,7 @@
     {
       collection: "party", tags: ["party"], time: "20–30 min", players: "2 giocatori",
       icon: "🔨", title: "Battaglia all'Asta", badge: "🔵🟣 2 Giocatori · Aste a Punti", ...G("#22d3ee"),
-      desc: "Due giocatori, 20€ a testa e 58 categorie: rilancia ad alta voce e aggiudicati i 5 pezzi migliori. Ogni acquisto compare come polaroid nella tua scena, e alla fine si vota la squadra migliore.",
+      desc: "Due giocatori, 20€ a testa e 64 categorie: rilancia ad alta voce e aggiudicati i 5 pezzi migliori. Ogni acquisto compare come polaroid nella tua scena, e alla fine si vota la squadra migliore.",
       link: "battaglia-asta.html",
       rules: ["Ognuno ha 20€ per comprare 5 elementi della categoria scelta.", "Si rilancia a voce: chi offre di più si aggiudica l'elemento, che compare come polaroid nella sua scena.", "A fine asta si confrontano le due squadre e si vota la migliore."]
     },
@@ -141,7 +141,7 @@
     {
       collection: "party", tags: ["visivi"], time: "15–30 min", players: "2+ squadre",
       icon: "📸", title: "Indovina Chi", badge: "🟢 Foto a Raffica", ...G("#4ade80"),
-      desc: "Oltre 1100 foto in sei categorie (Celebrità e personaggi storici, Film e Serie, Città, Animali, Cibo dal Mondo e Bandiere), una alla volta: la prima squadra che dice il nome giusto prende il punto. Con modalità sfocata per i più bravi.",
+      desc: "Oltre 1200 foto in otto categorie (Celebrità e personaggi storici, Film e Serie, Città, Animali, Cibo dal Mondo, Bandiere, Loghi e Marchi, Celebrità da Bambini), una alla volta: la prima squadra che dice il nome giusto prende il punto. Con modalità sfocata per i più bravi.",
       link: "indovina-chi.html",
       rules: ["Si sceglie una categoria e appare una foto.", "La prima squadra che dice la risposta giusta prende il punto (+1).", "In Città e Cibo dal Mondo i punti sono due: +1 per il nome e +1 per lo stato.", "🔍 o tasto Z: ingrandisce la foto a tutto schermo.", "Le foto già viste non tornano finché la categoria non è finita."]
     },
