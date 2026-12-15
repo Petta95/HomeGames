@@ -38,13 +38,7 @@
     background: #0b1020; border: 1px solid var(--glass-border); box-shadow: 0 30px 80px -40px var(--sec);
   }
   .frame .bg{ position: absolute; inset: -30px; background: center/cover no-repeat; filter: blur(28px) brightness(.45); transform: scale(1.1); }
-  .frame img{ position: relative; width: 100%; height: 100%; object-fit: contain; display: block; transition: filter .6s ease; }
-  .frame.blur img{ filter: blur(22px); }
-  .frame .ask{
-    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
-    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: .5px;
-    background: rgba(8,10,20,.78); border: 1px solid var(--sec); color: #fff; padding: 8px 18px; border-radius: 999px; backdrop-filter: blur(8px);
-  }
+  .frame img{ position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
   .frame .missing{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--text-muted); }
 
   /* risposta */
@@ -53,6 +47,8 @@
   .answer .lab{ font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
   .answer .name{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.5rem, min(5vw, 6vh), 3.4rem); line-height: 1.05; color: #fff; text-shadow: 0 0 30px var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .answer .extra{ font-weight: 700; color: var(--sec); font-size: 1.05rem; margin-top: 2px; }
+  /* la domanda sta qui (non sopra la foto) finché non si rivela */
+  .answer .ask{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(1.1rem, min(4.5vw, 4vh), 1.7rem); line-height: 1.15; color: #fff; }
   .answer.show{ animation: pop .45s ease; }
   @keyframes pop{ from{ opacity: 0; transform: scale(.9); } to{ opacity: 1; transform: none; } }
 
@@ -84,19 +80,12 @@
   .arow.decided button{ opacity: .25; pointer-events: none; }
   .arow.decided button.picked{ opacity: 1; outline: 3px solid #fff; outline-offset: 2px; }
   /* zoom */
-  .zoom-btn{
-    position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; cursor: zoom-in;
-    font-size: 1.15rem; color: #fff; background: rgba(8,10,20,.7); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px);
-    transition: transform .15s ease, border-color .15s ease;
-  }
-  .zoom-btn:hover{ transform: scale(1.1); border-color: var(--sec); }
-  .frame img{ cursor: zoom-in; }
+  .frame{ cursor: zoom-in; }
   .lightbox{
     position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center;
     background: rgba(3,5,12,.92); backdrop-filter: blur(6px); cursor: zoom-out; animation: lbIn .2s ease;
   }
-  .lightbox img{ width: 96%; height: 92%; object-fit: contain; transition: filter .6s ease; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
-  .lightbox.blur img{ filter: blur(22px); }
+  .lightbox img{ width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
   .lightbox .lb-close{
     position: absolute; top: 14px; right: 18px; width: 46px; height: 46px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
     color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
@@ -116,13 +105,34 @@
     .nav-back{ padding: 7px 11px !important; }
     .nav-title{ flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; font-size: .9rem !important; text-align: center; }
     .nav-title .dot{ display: none; }
-    .play{ padding: 6px 10px 150px; gap: 6px; }
-    .board{ gap: 6px; } .chip{ padding: 4px 10px; font-size: .85rem; }
+    .play{ padding: 6px 10px 4px; gap: 6px; }
     .play .btn{ padding: 10px 20px; }
     .award{ gap: 6px; } .award button{ padding: 9px 12px; font-size: .85rem; }
     .arow{ gap: 5px; } .arow .alab{ min-width: 0; width: 100%; text-align: center; font-size: .75rem; }
     .award.dual button{ padding: 6px 10px; font-size: .8rem; }
     .tool{ font-size: .75rem; }
+  }
+  /* telefono (dritto o girato): punteggi e Termina Partita stanno in fondo alla pagina, non sopra ai pulsanti */
+  @media (max-width: 700px), (max-height: 500px){
+    .board{ display: none; }
+    .lightbox .lb-hint{ display: none; }
+    body.theme-guess .global-score-widget{
+      position: relative; inset: auto; flex: none; z-index: 5;
+      flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px;
+      padding: 6px 10px 8px; max-height: 148px; overflow-y: auto;
+      border-top: 1px solid var(--glass-border);
+    }
+    body.theme-guess .gsw-team{ box-shadow: none; }
+    body.theme-guess .gsw-end, body.theme-guess .gsw-reset{ order: 2; }
+  }
+  @media (max-height: 500px){
+    .navbar{ padding: 4px 12px !important; }
+    .play{ padding: 4px 10px; gap: 4px; }
+    .play .tools{ display: none; }
+    .hg-tools .hg-tv, body.theme-guess .gsw-reset{ display: none; }
+    body.theme-guess .global-score-widget{ padding-left: 56px; }
+    .answer{ height: 52px; }
+    .answer .lab{ display: none; }
   }
 </style>
 </head>
@@ -139,11 +149,9 @@
 <main class="play">
   <div class="board" id="board"></div>
 
-  <div class="frame" id="frame">
+  <div class="frame" id="frame" title="Clicca per ingrandire">
     <div class="bg" id="photoBg"></div>
     <img id="photo" alt="Foto da indovinare">
-    <span class="ask" id="ask"></span>
-    <button type="button" class="zoom-btn" id="zoomBtn" title="Ingrandisci la foto (Z)">🔍</button>
   </div>
 
   <div class="answer" id="answer"></div>
@@ -155,16 +163,9 @@
   <div class="award hidden" id="award"></div>
 
   <div class="tools">
-    <button class="tool" id="blurBtn" title="La foto parte sfocata e si scopre al tocco: più difficile">🌫️ Sfocata</button>
-    <button class="tool" id="unblurBtn" title="Togli la sfocatura alla foto corrente">✨ Togli sfocatura</button>
+    <button class="tool" id="zoomBtn" title="Ingrandisci la foto (Z)">🔍 Ingrandisci</button>
     <button class="tool" id="resetSeenBtn" title="Le foto già viste torneranno in gioco">↺ Foto viste</button>
     <span class="keys">⌨️ <b>Invio</b> rivela · <b>1–6</b> punto · <b>0</b> nessuno · <b>Z</b> zoom · <b>→</b> salta</span>
-  </div>
-
-  <div class="lightbox hidden" id="lightbox" title="Clicca per chiudere">
-    <button type="button" class="lb-close" aria-label="Chiudi">✕</button>
-    <img id="lbImg" alt="Foto ingrandita">
-    <span class="lb-hint">Clicca ovunque o premi Esc per chiudere</span>
   </div>
 
   <div class="done hidden" id="done">
@@ -176,6 +177,13 @@
     </div>
   </div>
 </main>
+
+<div class="lightbox hidden" id="lightbox" title="Clicca per chiudere">
+  <button type="button" class="lb-close" aria-label="Chiudi">✕</button>
+  <img id="lbImg" alt="Foto ingrandita">
+  <span class="lb-hint">Clicca ovunque o premi Esc per chiudere</span>
+</div>
+
 
 <script src="indovina-chi-data.js"></script>
 <script>
@@ -193,7 +201,6 @@
   const SEC = SECTIONS[SEC_ID];
   const ITEMS = (window.INDOVINA_CHI_DATA || {})[SEC_ID] || [];
   const SEEN_KEY = "indovinaChiSeen:" + SEC_ID;
-  const BLUR_KEY = "indovinaChiBlur";
   const TEAMS_KEY = "homeGamesTeams";
   const DEFAULT_COLORS = ["#22d3ee", "#ec4899", "#ffc247", "#7cff6b", "#b06aff", "#ff6f4d"];
   const $ = id => document.getElementById(id);
@@ -201,7 +208,6 @@
   document.body.style.setProperty("--sec", SEC.color);
   document.title = `Indovina Chi: ${SEC.name} — Party Games Collection`;
   $("secTitle").textContent = `${SEC.icon} Indovina Chi · ${SEC.name}`;
-  $("ask").textContent = SEC.ask;
 
   /* ---------- squadre: stesse di tutti gli altri giochi (homeGamesTeams) ---------- */
   function loadTeams(){
@@ -277,7 +283,6 @@
   function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   let queue = [], current = null, revealed = false, awarded = false, picks = [];
-  let blurMode = localStorage.getItem(BLUR_KEY) === "1";
 
   function buildQueue(){
     const seen = new Set(seenList());
@@ -295,8 +300,7 @@
     $("done").classList.add("hidden");
     ["frame", "answer", "revealRow"].forEach(id => $(id).classList.remove("hidden"));
     $("award").classList.add("hidden");
-    $("answer").className = "answer"; $("answer").innerHTML = "";
-    $("frame").classList.toggle("blur", blurMode);
+    $("answer").className = "answer"; $("answer").innerHTML = `<div class="ask">${SEC.ask}</div>`;
     const img = $("photo");
     img.onerror = () => { img.removeAttribute("src"); $("photoBg").style.backgroundImage = ""; };
     img.src = src(it);
@@ -318,39 +322,28 @@
   function reveal(){
     if (!current || revealed) return;
     revealed = true;
-    $("frame").classList.remove("blur");
     $("answer").innerHTML = `<div class="lab">${SEC.lab}</div><div class="name">${esc(current.n)}</div>` +
       (current.x ? `<div class="extra">${SEC.xi || "📍"} ${esc(current.x)}</div>` : "");
     $("answer").classList.add("show");
     $("revealRow").classList.add("hidden");
     renderAward();
     $("award").classList.remove("hidden");
-    $("lightbox").classList.remove("blur");
   }
 
   /* ---------- zoom: la foto a tutto schermo in un popup ---------- */
   function openZoom(){
     if (!current || !$("photo").getAttribute("src")) return;
     $("lbImg").src = $("photo").src;
-    $("lightbox").classList.toggle("blur", $("frame").classList.contains("blur"));
     $("lightbox").classList.remove("hidden");
   }
   function closeZoom(){ $("lightbox").classList.add("hidden"); }
   function zoomOpen(){ return !$("lightbox").classList.contains("hidden"); }
-  $("zoomBtn").addEventListener("click", e => { e.stopPropagation(); openZoom(); });
-  $("photo").addEventListener("click", openZoom);
+  $("zoomBtn").addEventListener("click", openZoom);
+  $("frame").addEventListener("click", openZoom);
   $("lightbox").addEventListener("click", closeZoom);
 
   $("revealBtn").addEventListener("click", reveal);
   $("skipBtn").addEventListener("click", next);
-  $("unblurBtn").addEventListener("click", () => { $("frame").classList.remove("blur"); $("lightbox").classList.remove("blur"); });
-  $("blurBtn").addEventListener("click", () => {
-    blurMode = !blurMode;
-    localStorage.setItem(BLUR_KEY, blurMode ? "1" : "0");
-    $("blurBtn").classList.toggle("on", blurMode);
-    if (!revealed) $("frame").classList.toggle("blur", blurMode);
-  });
-  $("blurBtn").classList.toggle("on", blurMode);
   $("resetSeenBtn").addEventListener("click", () => {
     if (!confirm(`Rimettere in gioco tutte le ${ITEMS.length} foto di ${SEC.name}?`)) return;
     localStorage.removeItem(SEEN_KEY); buildQueue(); next();
