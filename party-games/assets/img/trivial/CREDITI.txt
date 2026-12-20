@@ -1,0 +1,534 @@
+Foto da Wikimedia Commons (Featured / Quality images), con le rispettive licenze libere.
+file	autore	licenza	pagina
+cultura/01.jpg	Joe Crawford from Moorpark, California, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:SanDiegoCityCollegeLearningResource_-_bookshelf.jpg
+cultura/02.jpg	NYC Wanderer (Kevin Eng)	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg
+cultura/03.jpg	Benh LIEU SONG (Flickr)	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg
+cultura/04.jpg	Arek N.	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Florence,_Italy_-_panoramio_(125).jpg
+cultura/05.jpg	David Keddie	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:The_Great_Globe,_Guyot_Hall,_Princeton_University.jpg
+cultura/06.jpg	Alan Light	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:ChessSet.jpg
+cultura/07.jpg	GodeNehler	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:MEK_II-371.jpg
+cultura/08.jpg	Petar Milošević	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg
+cultura/09.jpg	ElooKoN	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pocket_Watch_(Savonette).jpg
+cultura/10.jpg	Diliff	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg
+cultura/11.jpg	Ham	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG
+cultura/12.jpg	DXR	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27Orsay,_North-West_view,_Paris_7e_140402.jpg
+cultura/13.jpg	Emilio J. Rodríguez Posada	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_(25185969599).jpg
+cultura/14.jpg	Jacek Halicki	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:2016_Busola.JPG
+cultura/15.jpg	Jebulon	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Man%C3%A8geLR1.jpg
+cultura/16.jpg	Colin	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_2014-09-21_205MP.jpg
+cultura/17.jpg	Michelangelo	Public domain	https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n_(Miguel_%C3%81ngel).jpg
+cultura/18.jpg	Antoine Taveneaux	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling_02_(brightened).jpg
+cultura/19.jpg	Trougnouf (Benoit Brummer)	CC BY 4.0	https://commons.wikimedia.org/wiki/File:South_facade_of_the_Rijksmuseum_Amsterdam_(DSCF0528).jpg
+cultura/20.jpg	Ludvig14	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Milan_Biblioteca_Ambrosiana_016_4839.jpg
+cultura/21.jpg	Carol M. Highsmith	Public domain	https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg
+cultura/22.jpg	ajay_suresh	CC BY 2.0	https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Main_Branch_(51396225599).jpg
+cultura/23.jpg	Honcques Laus	CC0	https://commons.wikimedia.org/wiki/File:Bibliotheca_Bodleiana.jpg
+cultura/24.jpg	Matthew Petroff	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:George-peabody-library.jpg
+cultura/25.jpg	Roberto Fiadone	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Yenny_Ateneo_Grand_Splendid.jpg
+cultura/26.jpg	Hugo Schneider	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg
+cultura/27.jpg	Naotake Murayama	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Museo_Guggenheim,_Bilbao_(31273245344).jpg
+cultura/28.jpg	Jean-Christophe BENOIST	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg
+cultura/29.jpg	Jean-Pol GRANDMONT	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG
+cultura/30.jpg	Diego Delso	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Nacional,_Londres,_Inglaterra,_2014-08-07,_DD_036.JPG
+cultura/31.jpg	Acabashi	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tate_Modern_-_Bankside_Power_Station.jpg
+cultura/32.jpg	Mushki Brichta	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:%D7%A7%D7%9C%D7%A3,_%D7%A0%D7%95%D7%A6%D7%94_%D7%95%D7%93%D7%99%D7%95.jpg
+cultura/33.jpg	Khalili Collections	CC BY-SA 3.0 igo	https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_sci_0430_back.jpg
+cultura/34.jpg	Laitche	Public domain	https://commons.wikimedia.org/wiki/File:Cranes_made_by_Origami_paper.jpg
+cultura/35.jpg	Philip Pikart	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg
+cultura/36.jpg	Shonagon	CC0	https://commons.wikimedia.org/wiki/File:Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg
+cultura/37.jpg	Kaisching	Public domain	https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG
+cultura/38.jpg	Nancy Wong	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Berlin_Wall_graffiti_1986.jpg
+cultura/39.jpg	Walter Rademacher, derivative work Lämpel	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Aerial_photograph_60D_2012_05_13_8760_DxO_retusche.jpg
+cultura/40.jpg	Mihai Petre	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Libraria_Carturesti_Carusel_-_Interior_ziua.jpg
+cultura/41.jpg	Wilson44691	Public domain	https://commons.wikimedia.org/wiki/File:MootHallSundial.JPG
+cultura/42.jpg	No machine-readable author provided. Richardfabi~commonswiki	Public domain	https://commons.wikimedia.org/wiki/File:Medicibib.jpg
+cultura/43.jpg	Melozzo da Forlì	Public domain	https://commons.wikimedia.org/wiki/File:Melozzo_da_Forl%C3%AC_001.jpg
+cultura/44.jpg	Alvesgaspar	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Coimbra_November_2012-7.jpg
+cultura/45.jpg	Thomas Ledl	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Stift_Melk,_Westansicht.jpg
+cultura/46.jpg	Holger Uwe Schmitt	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg
+cultura/47.jpg	Myrabella	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Chateau_Versailles_Galerie_des_Glaces.jpg
+cultura/48.jpg	Didier Descouens	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:(Venice)_Doge%27s_Palace_and_campanile_of_St._Mark%27s_Basilica_facing_the_sea.jpg
+cultura/49.jpg	Almaak	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Palazzo_Pitti_nel_tardo_pomeriggio.jpg
+cultura/50.jpg	Thomas Wolf, www.foto-tw.de	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Berlin_Museumsinsel_Fernsehturm.jpg
+geografia/01.jpg	Gorgo	Public domain	https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
+geografia/02.jpg	Andreas Trepte	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg
+geografia/03.jpg	Suicasmo	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg
+geografia/04.jpg	Mariordo (Mario Roberto Durán Ortiz)	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg
+geografia/05.jpg	Fernando	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg
+geografia/06.jpg	NASA Johnson Space Center	Public domain	https://commons.wikimedia.org/wiki/File:Bora_Bora_ISS006.jpg
+geografia/07.jpg	Lennart Sikkema	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg
+geografia/08.jpg	CIAT	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Amazon17_(5641020319).jpg
+geografia/09.jpg	United States Air Force photo by Senior Airman Joshua Strang	Public domain	https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg
+geografia/10.jpg	User: (WT-shared) Roundtheworld at wts wikivoyage	Public domain	https://commons.wikimedia.org/wiki/File:Banaue-terrace.JPG
+geografia/11.jpg	Lukas Beck	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg
+geografia/12.jpg	kallerna	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d%27Ampezzo_10.jpg
+geografia/13.jpg	Dllu	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg
+geografia/14.jpg	Morio	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg
+geografia/15.jpg	Rafael Rabello de Barros	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Cidade_Maravilhosa.jpg
+geografia/16.jpg	Wikimedia Commons	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg
+geografia/17.jpg	Arian Zwegers from Brussels, Belgium	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg
+geografia/18.jpg	Taewangkorea	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg
+geografia/19.jpg	Saffron Blaze	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg
+geografia/20.jpg	Ek2030372672	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:ULURU.jpg
+geografia/21.jpg	Photo: chil, on Camptocamp.org Derivative work:Zacharie Gros	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg
+geografia/22.jpg	Rdevany	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg
+geografia/23.jpg	Diliff	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg
+geografia/24.jpg	Domenico Convertini	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg
+geografia/25.jpg	Danie van der Merwe from Cape Town, South Africa	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg
+geografia/26.jpg	chensiyuan	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg
+geografia/27.jpg	Zysko serhii	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:View_in_Plitvice_Lakes_National_Park.jpg
+geografia/28.jpg	Canadianhockey91	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg
+geografia/29.jpg	C.Stadler/Bwag	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG
+geografia/30.jpg	Bjørn Christian Tørrissen	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Cliffs-Of-Moher-OBriens-From-South.JPG
+geografia/31.jpg	code poet on flickr.	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg
+geografia/32.jpg	Robert Lukeman robertlukeman	CC0	https://commons.wikimedia.org/wiki/File:Idyllic_landscape_with_a_waterfall_(Unsplash).jpg
+geografia/33.jpg	Molechaser	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg
+geografia/34.jpg	Daniel Case	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Mountain_in_Wadi_Rum,_Jordan.jpg
+geografia/35.jpg	Sergey Pesterev	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg
+geografia/36.jpg	Diego Delso	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Lobo_marino_(Zalophus_californianus_wollebaeki),_Punta_Pitt,_isla_de_San_Crist%C3%B3bal,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-24,_DD_11.JPG
+geografia/37.jpg	Rhododendrites	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg
+geografia/38.jpg	Carsten Steger	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_south).jpg
+geografia/39.jpg	Biologg	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg
+geografia/40.jpg	King of Hearts	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg
+geografia/41.jpg	Michael J Fromholtz	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_2011.jpg
+geografia/42.jpg	C.M. Lynch (talk · contribs)	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Aoraki_Mount_Cook.JPG
+geografia/43.jpg	لا روسا	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Dead_Sea_beach_00.JPG
+geografia/44.jpg	Supertoff	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Tetiaroa_from_sky.JPG
+geografia/45.jpg	Lucas Löffler	Public domain	https://commons.wikimedia.org/wiki/File:USA_Antelope-Canyon.jpg
+geografia/46.jpg	Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:LakeTekapoNov242024_05.jpg
+geografia/47.jpg	Caleb Riston	CC0	https://commons.wikimedia.org/wiki/File:Rainier20200906.jpg
+geografia/48.jpg	Denali National Park and Preserve	Public domain	https://commons.wikimedia.org/wiki/File:Wonder_Lake_and_Denali.jpg
+geografia/49.jpg	Patrickroque01	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Mount_Mayon_Cagsawa_field_view_close-up_(Busay,_Daraga,_Albay;_04-21-2023).jpg
+geografia/50.jpg	Anjali Kiggal	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Kirkjufell_in_Iceland.jpg
+storia/01.jpg	FeaturedPics	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg
+storia/02.jpg	This Photo was taken by Wolfgang Moroder. Feel free to use m	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg
+storia/03.jpg	NikonZ7II	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg
+storia/04.jpg	Giles Laurent	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg
+storia/05.jpg	Steve Swayne	CC BY 2.0	https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg
+storia/06.jpg	KennyOMG	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg
+storia/07.jpg	Hesham Ebaid	CC0	https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg
+storia/08.jpg	Azurfrog	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG
+storia/09.jpg	garethwiscombe	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg
+storia/10.jpg	Severin.stalder	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg
+storia/11.jpg	Bjørn Christian Tørrissen	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg
+storia/12.jpg	Daniel Schwen	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg
+storia/13.jpg	Draceane	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg
+storia/14.jpg	AuHaidhausen	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg
+storia/15.jpg	ToucanWings	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg
+storia/16.jpg	Diego Delso	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg
+storia/17.jpg	Amaustan	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg
+storia/18.jpg	Benh LIEU SONG (Flickr)	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg
+storia/19.jpg	Claconvr	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Arena-XE3F2406a.jpg
+storia/20.jpg	Julian Lupyan	CC0	https://commons.wikimedia.org/wiki/File:Temple_of_Hephaestus_viewed_from_the_Stoa_of_Attalos_in_Athens,_Greece.jpg
+storia/21.jpg	René Hourdry	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg
+storia/22.jpg	youssef_alam	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Ramsis,_Aswan_Governorate,_Egypt_-_panoramio.jpg
+storia/23.jpg	xiquinhosilva	CC BY 2.0	https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg
+storia/24.jpg	Daniel Kraft	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg
+storia/25.jpg	[Duncan] from Nottingham, UK	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg
+storia/26.jpg	Pavel Kazachkov from Moscow, Russia	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg
+storia/27.jpg	Yann; edited by Jim Carter	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg
+storia/28.jpg	Adli Wahid	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg
+storia/29.jpg	Laurens R. Krol	CC BY 4.0	https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg
+storia/30.jpg	Benh LIEU SONG	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg
+storia/31.jpg	Mandyy88	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:St_Sebastian_Curtain_(cropped).jpg
+storia/32.jpg	Petter Ulleland	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Osebergskipet_2016.jpg
+storia/33.jpg	Dobre Cezar	CC BY-SA 3.0 ro	https://commons.wikimedia.org/wiki/File:Castelul_Bran2.jpg
+storia/34.jpg	Carsten Steger	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Aerial_image_of_Ch%C3%A2teau_de_Chambord_(view_from_the_southeast).jpg
+storia/35.jpg	Diliff	CC BY 2.5	https://commons.wikimedia.org/wiki/File:Windsor_Castle_at_Sunset_-_Nov_2006.jpg
+storia/36.jpg	Nikos Kitsakis	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg
+storia/37.jpg	Hdlrosa	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg
+storia/38.jpg	Mundo Maya	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tikal_3.jpg
+storia/39.jpg	Arne Müseler	CC BY-SA 3.0 de	https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg
+storia/40.jpg	Oliver-Bonjoch	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Veduta_di_Paestum_2010.jpg
+storia/41.jpg	Diego Delso	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Antigua_ciudad_de_Herculano,_Italia,_2023-03-27,_DD_135-138_PAN.jpg
+storia/42.jpg	tamara semina	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Delphi,_Greece_-_panoramio.jpg
+storia/43.jpg	Godot13	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_21-Masada.jpg
+storia/44.jpg	iMahesh	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple,_Hampi_(04)_(cropped).jpg
+storia/45.jpg	Heri nugroho	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pradaksina.jpg
+storia/46.jpg	It is a derivative work of Ra-smit's photo.	GFDL	https://commons.wikimedia.org/wiki/File:Chateau_de_Chenonceau_2008E_(adjusted2).jpg
+storia/47.jpg	A.Savin	FAL	https://commons.wikimedia.org/wiki/File:Burg_Hohenzollern_10-2016.jpg
+storia/48.jpg	Tilman2007	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_Praha,_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg
+storia/49.jpg	C.Stadler/Bwag	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG
+storia/50.jpg	Ninara from Helsinki, Finland	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Peterhof_Palace,_Saint_Petersburg,_Russia_(44408938295).jpg
+scienze/01.jpg	The Hubble Heritage Team (AURA/STScI/NASA)NASA Headquarters 	Public domain	https://commons.wikimedia.org/wiki/File:NGC_4414_(NASA-med).jpg
+scienze/02.jpg	Lviatour	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:M31-Andromede-16-09-2023-Hamois.jpg
+scienze/03.jpg	Credit: NASA, Jeff Hester, and Paul Scowen (Arizona State Un	Public domain	https://commons.wikimedia.org/wiki/File:Eagle_nebula_pillars.jpg
+scienze/04.jpg	ESO/Y. Beletsky	CC BY 4.0	https://commons.wikimedia.org/wiki/File:ESO-VLT-Laser-phot-33a-07.jpg
+scienze/05.jpg	Gregory H. Revera	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg
+scienze/06.jpg	Luc Viatour	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Solar_eclipse_1999_4.jpg
+scienze/07.jpg	NASA	Public domain	https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg
+scienze/08.jpg	NASA	Public domain	https://commons.wikimedia.org/wiki/File:Volkov_during_Russian_EVA28.jpg
+scienze/09.jpg	NASA	Public domain	https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg
+scienze/10.jpg	ESO/G. Hüdepohl (atacamaphoto.com)	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Paranal_and_the_Pacific_at_sunset_(dsc4088,_retouched,_cropped).jpg
+scienze/11.jpg	Géry PARENT	Public domain	https://commons.wikimedia.org/wiki/File:Quartz_28.jpg
+scienze/12.jpg	Didier Descouens	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg
+scienze/13.jpg	Gonzalo Devia	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Amatista_Laye_2.jpg
+scienze/14.jpg	Ann 2000	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Ukrainian_microscope_(cropped).jpg
+scienze/15.jpg	Maxime Raynal from France	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg
+scienze/16.jpg	ScottRobertAnselmo	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg
+scienze/17.jpg	Llez (H. Zell).	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Pleuroceras_solare,_Little_Switzerland,_Bavaria,_Germany.jpg
+scienze/18.jpg	NASA	Public domain	https://commons.wikimedia.org/wiki/File:Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg
+scienze/19.jpg	Jim Vajda from Oxford, Ohio, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_at_Mojave_National_Preserve_(51374983157)_(cropped).jpg
+scienze/20.jpg	Brocken Inaglory. The image was edited by user:Alvesgaspar	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Reflection_in_a_soap_bubble_edit.jpg
+scienze/21.jpg	D-Kuru	CC BY-SA 3.0 at	https://commons.wikimedia.org/wiki/File:Light_dispersion_of_a_mercury-vapor_lamp_with_a_flint_glass_prism_IPNr%C2%B00125.jpg
+scienze/22.jpg	fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-7	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Lightning_simulator_questacon02.jpg
+scienze/23.jpg	Colin	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Plasma_globe_60th.jpg
+scienze/24.jpg	EUMETSAT	Attribution	https://commons.wikimedia.org/wiki/File:Meteosat-12-fci-march-equinox-2025-noon.jpg
+scienze/25.jpg	Matúš Motlo	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:The_Sun_in_white_light.jpg
+scienze/26.jpg	Event Horizon Telescope, uploader cropped and converted TIF 	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg
+scienze/27.jpg	NASA, ESA, J. Hester and A. Loll (Arizona State University)	Public domain	https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg
+scienze/28.jpg	NASA, ESA, M. Robberto (Space Telescope Science Institute/ES	Public domain	https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg
+scienze/29.jpg	Neil A. Armstrong	Public domain	https://commons.wikimedia.org/wiki/File:A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg
+scienze/30.jpg	NASA	Public domain	https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg
+scienze/31.jpg	NIAID	Public domain	https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg
+scienze/32.jpg	Raimond Spekking	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg
+scienze/33.jpg	Pilarbini	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:250_mL_Erlenmeyer_flask.jpg
+scienze/34.jpg	Wikimedia Commons	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg
+scienze/35.jpg	Eric Rolph at English Wikipedia	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg
+scienze/36.jpg	Harel Boren	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Carina_Nebula_by_Harel_Boren_(151851961,_modified).jpg
+scienze/37.jpg	NASA and European Space Agency	Public domain	https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg
+scienze/38.jpg	ESA/Hubble &amp; NASA, K. Noll	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Sombrero_Galaxy_(heic2506a).jpg
+scienze/39.jpg	ESO	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Nebulosa_testa_di_cavallo_con_SPECULOOS.jpg
+scienze/40.jpg	Harrison Schmitt / Apollo 17	Public domain	https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg
+scienze/41.jpg	Leijurv	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Mauna_Kea_Summit_2021-06-16_33_(cropped).jpg
+scienze/42.jpg	Iztok Bončina/ESO	CC BY 4.0	https://commons.wikimedia.org/wiki/File:ALMA_Antennas_on_Chajnantor.jpg
+scienze/43.jpg	European Southern Observatory	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_ESO_Very_Large_Telescope_(VLT).jpg
+scienze/44.jpg	ESO/A. Ghizzi Panizza (www.albertoghizzipanizza.com)	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Guiding_the_Milky_Way_(potw2222a).jpg
+scienze/45.jpg	Gnsin	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:HONDA_ASIMO.jpg
+scienze/46.jpg	Argonne National Laboratory's Flickr page	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:IBM_Blue_Gene_P_supercomputer.jpg
+scienze/47.jpg	Ufficio Comunicazione, Azienda Ospedaliera SS. Antonio e Bia	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Antonio_e_Biagio_e_Cesare_Arrigo_Petri_dish.jpg
+scienze/48.jpg	Amitchell125 at English Wikipedia	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Two_small_test_tubes_held_in_spring_clamps.jpg
+scienze/49.jpg	Alchemist-hp (talk) (www.pse-mendelejew.de)	FAL	https://commons.wikimedia.org/wiki/File:Bismuth_crystals_and_1cm3_cube.jpg
+scienze/50.jpg	Ivar Leidus	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pyrite_-_Huanzala_mine,_Huallanca,_Bolognesi,_Ancash,_Peru.jpg
+cinema/01.jpg	This photo was taken by Roman Bonnefoy ( Romanceor [parlons-	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Projecteur_cin%C3%A9matographique_35mm.jpg
+cinema/02.jpg	Gnaphron	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg
+cinema/03.jpg	Bill Ebbesen	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Popcorn_-_Studio_-_2011.jpg
+cinema/04.jpg	Runner1616	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:35mm_movie_negative.jpg
+cinema/05.jpg	Carol M. Highsmith	Public domain	https://commons.wikimedia.org/wiki/File:Grauman%27s_Chinese_Theatre,_by_Carol_Highsmith_fixed_%26_straightened.jpg
+cinema/06.jpg	Thomas Laconis	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:GrandRexFacade_90ans.jpg
+cinema/07.jpg	Unify	Public domain	https://commons.wikimedia.org/wiki/File:Filmstudio_Babelsberg_Eingang.jpg
+cinema/08.jpg	Harsh.gavhane	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Waterhouse_Lake_Front.jpg
+cinema/09.jpg	Travis Wise	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Sundance_Film_Festival.jpg
+cinema/10.jpg	Kaethe17	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Hff-filmfest-muc-2019.jpg
+cinema/11.jpg	IvoShandor	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Chicago,_Illinois_Uptown_Theater1.jpg
+cinema/12.jpg	Busition	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Dolby_Theater_(September_2025).jpg
+cinema/13.jpg	Wikimedia Commons	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:El_Capitan(Hollywood).JPG
+cinema/14.jpg	Elisa.rolle	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Castro,_San_Francisco,_CA.jpg
+cinema/15.jpg	U.S. Navy photo by Photographer’s Mate 3rd Class Tyler J. Cl	Public domain	https://commons.wikimedia.org/wiki/File:US_Navy_040615-N-6817C-030_A_camera_crew_sets_up_for_scenes_to_be_taped_on_the_flight_deck_for_the_upcoming_motion_picture_Stealth.jpg
+cinema/16.jpg	Bart ryker	Public domain	https://commons.wikimedia.org/wiki/File:Festival_di_Venezia_2018.jpg
+cinema/17.jpg	Wikimedia Commons	CC BY 2.5	https://commons.wikimedia.org/wiki/File:IMAX_camera_1.jpg
+cinema/18.jpg	Mike1024	Public domain	https://commons.wikimedia.org/wiki/File:Steadicam_and_operator_in_front_of_crowd.jpg
+cinema/19.jpg	Jörg Zägel	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Karl-Marx-Allee_33,_Kino_International.jpg
+cinema/20.jpg	Unknown photographerUnknown photographer	Public domain	https://commons.wikimedia.org/wiki/File:Silent_film_theater_in_Sherlock_Jr.,_1924_(cropped).jpg
+cinema/21.jpg	pop culture geek from Los Angeles, CA, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:The_Prop_Store_of_London_-_LA_-_Rutger_Hauer_and_Harrison_Ford_chairs_from_Blade_Runner_(6300929083)_(cropped).jpg
+cinema/22.jpg	Diliff	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Hollywood_boulevard_from_kodak_theatre.jpg
+cinema/23.jpg	UpdateNerd	CC0	https://commons.wikimedia.org/wiki/File:Cinerama_Dome_front.jpg
+cinema/24.jpg	Ajay Suresh from New York, NY, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Film_Forum_(48072659326).jpg
+cinema/25.jpg	Ministry of Information Photo Division Photographer	Public domain	https://commons.wikimedia.org/wiki/File:ATS_Cine_Projector_Operators,_Aldershot,_Hampshire,_England,_UK,_1941_D5503.jpg
+cinema/26.jpg	Shillika	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Ramoji_Film_City.jpg
+cinema/27.jpg	Wikibusters	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_in_Turin.jpg
+cinema/28.jpg	Unknown authorUnknown author	Public domain	https://commons.wikimedia.org/wiki/File:Lumi%C3%A8re_brothers.jpg
+cinema/29.jpg	Helena Melezínková	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Karlovy_Vary_International_Film_Festival_2024.jpg
+cinema/30.jpg	JethroElfman (talk) 06:23, 11 April 2011 (UTC)	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Popcorn_Pumper_1.JPG
+cinema/31.jpg	Ɱ	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Ohio_Theatre_booth.jpg
+cinema/32.jpg	William P. Gottlieb	Public domain	https://commons.wikimedia.org/wiki/File:View_of_the_Apollo_Theatre_marquee,_New_York,_N.Y.,_between_1946_and_1948_(William_P._Gottlieb_00141).jpg
+cinema/33.jpg	jjron	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Pantages_Theater,_Hollywood,_LA,_CA,_jjron_21.03.2012.jpg
+cinema/34.jpg	Oleknutlee at en.wikipedia	Public domain	https://commons.wikimedia.org/wiki/File:Los_angeles_orpheum_marquee.JPG
+cinema/35.jpg	Los Angeles	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Los_Angeles_Theater_on_Broadway,_Los_Angeles.JPG
+cinema/36.jpg	Frank Schulenburg	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Fox_Theatre,_Atlanta_(2024)-104A8449.jpg
+cinema/37.jpg	Thomas Laconis	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pathe_Tuschinski.jpg
+cinema/38.jpg	Zarateman	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Madrid_-_Cine_Dor%C3%A9.jpg
+cinema/39.jpg	Nick.mon	CC0	https://commons.wikimedia.org/wiki/File:Piazza_Maggiore_2025.jpg
+cinema/40.jpg	NBCUniversal	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:USF_Entrance.jpg
+cinema/41.jpg	Leeyj0401	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg
+cinema/42.jpg	sailko	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Asmara,_cinema_impero,_07.JPG
+cinema/43.jpg	Wally Gobetz from hoboken, nj, us	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Stanley_Theater.jpg
+musica/01.jpg	Gryffindor	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Steinway_Vienna_002.JPG
+musica/02.jpg	Yamaha Corporation	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Yamaha_Trumpet_YTR-8335LA_crop.jpg
+musica/03.jpg	Սէրուժ Ուրիշեան (Serouj Ourishian)	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:National_Chamber_Orchestra_of_Armenia.jpg
+musica/04.jpg	Holger.Ellgaard	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Shure_mikrofon_55S.jpg
+musica/05.jpg	Hunter Kahn	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Weezer_Bethlehem_2019_5.jpg
+musica/06.jpg	Necz0r	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg
+musica/07.jpg	Ermell	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Neunkirchen_am_Brand_Kirche_Orgel-20210411-RM-155230.jpg
+musica/08.jpg	User:AndrewKepert	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:AGK_bass1_full.jpg
+musica/09.jpg	John Picken	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg
+musica/10.jpg	C.Stadler/Bwag	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Wien_-_Haus_des_Wiener_Musikvereins_(1).JPG
+musica/11.jpg	Diliff	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Royal_Albert_Hall,_London_-_Nov_2012.jpg
+musica/12.jpg	Evgenii Salganik	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Elbphilharmonie_2025.jpg
+musica/13.jpg	David Brossard	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Tanzania_Police_brass_band.jpg
+musica/14.jpg	Wiener Staatsoper GmbH	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Wiener_Staatsoper_Front.jpg
+musica/15.jpg	Peter Rivera	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg
+musica/16.jpg	Diego Delso	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Teatro_de_San_Carlos,_N%C3%A1poles,_Italia,_2023-03-25,_DD_184-186_HDR.jpg
+musica/17.jpg	Dimitris Kamaras from Athens, Greece	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Gran_Teatro_La_Fenice,_Venice_(30906998336).jpg
+musica/18.jpg	Ajay Suresh from New York, NY, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Carnegie_Hall_-_Full_(48155558466).jpg
+musica/19.jpg	Czampal	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Glastonbury_Tribute_(cropped_and_straightened).jpg
+musica/20.jpg	Raph_PH	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Coachella18W1-18_(42058161311).jpg
+musica/21.jpg	Arroser	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tomorrowland_open-start_29juillet2018_mainstage_(cropped).jpg
+musica/22.jpg	Lucas Kendall	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Scotland_Independence_March,_28_March_2026_(32).jpg
+musica/23.jpg	Angelo Mannello	CC0	https://commons.wikimedia.org/wiki/File:Mandolin_MET_DP169023_(2).jpg
+musica/24.jpg	glacial23	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:R.A.Moog_minimoog_2.jpg
+musica/25.jpg	Rebecca Wilson	CC BY 2.0	https://commons.wikimedia.org/wiki/File:SSL_SL9000J_(72ch)_@_The_Cutting_Room_Recording_Studios,_NYC.jpg
+musica/26.jpg	DiscoA340	CC0	https://commons.wikimedia.org/wiki/File:Edison_Phonograph_in_the_Phono_Museum.jpg
+musica/27.jpg	Thegreenj	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Compactcassette.jpg
+musica/28.jpg	Atleett	CC0	https://commons.wikimedia.org/wiki/File:Engelbrektskyrkan_h%C3%B6gm%C3%A4ssa_Alla_sj%C3%A4lars_dag_2026_k%C3%B6rframtr%C3%A4dande.jpg
+musica/29.jpg	Jaakko H.	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Macbeth_applause_at_Savonlinna_Opera_festival_in_2007_-_panoramio.jpg
+musica/30.jpg	Banfield	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Vinilos_distintos_tama%C3%B1os.jpg
+musica/31.jpg	User:Grateful Dead, aka mark l. knowles, aka rainbow_trout, 	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Jerry-Mickey_at_Red_Rocks_taken_08-11-87.jpg
+musica/32.jpg	Wikimedia Commons	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:S%C5%82uchawki_referencyjne_K-701_firmy_AKG.jpg
+musica/33.jpg	Stephen Michael Barnett from Adelaide, Australia	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Sharp_GF-9494_(22W)_Ghetto_Blaster_(edited).jpg
+musica/34.jpg	A.Savin	FAL	https://commons.wikimedia.org/wiki/File:Berlin_Philharmonie_asv2018-05_img2.jpg
+musica/35.jpg	Markus Schweizer	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Montreux_Jazz_2M2C_juillet_2023.jpg
+musica/36.jpg	Bill Ebbesen	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Roskilde_Festival_-_Orange_Stage_-_Bruce_Springsteen.jpg
+musica/37.jpg	Achim Raschka (talk)	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:13-06-07_RaR_Cro_01.jpg
+musica/38.jpg	AAT	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Sziget_2024_main_stage_day_6.jpg
+musica/39.jpg	Rn.brito	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Miley_Cyrus_no_palco_do_Lollapalooza_Brasil_2022.jpg
+musica/40.jpg	C.Stadler/Bwag	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Wien_-_Haus_des_Wiener_Musikvereins_(2).JPG
+musica/41.jpg	Rico Neitzel	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:Bayreuth_Festspielhaus_2006-07-16.jpg
+musica/42.jpg	Holger Uwe Schmitt	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:16._Mai_1897_An_diesem_Tag_wurde_die_Oper_von_Palermo_er%C3%B6ffnet._02.jpg
+musica/43.jpg	Iron Bishop	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:IB_teatro_regio.jpg
+musica/44.jpg	EEJCC	CC0	https://commons.wikimedia.org/wiki/File:Fachada_del_Teatro_Col%C3%B3n_en_Buenos_Aires,_Argentina.jpg
+musica/45.jpg	Юрий Д.К.	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Bolshoi_Theatre_-_Moscow_-_2024-8.jpg
+musica/46.jpg	D. Benjamin Miller	CC0	https://commons.wikimedia.org/wiki/File:Metropolitan_Opera_House,_Lincoln_Center,_January_30,_2025.jpg
+musica/47.jpg	jjron	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall,_LA,_CA,_jjron_22.03.2012.jpg
+musica/48.jpg	George Leung	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:16-hole_chrom_10-hole_diatonic.jpg
+musica/49.jpg	Jorge Royan	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Bandoneon_tango_player_-_7435.jpg
+musica/50.jpg	Kip1234	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Steelpan_Instruments_at_Trinidad_and_Tobago_Carnival.jpg
+sport/01.jpg	Rick Dikeman	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Football_in_Bloomington,_Indiana,_1995.jpg
+sport/02.jpg	A Cricket Premi	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg
+sport/03.jpg	Prelvini	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Stadio_Meazza_2021_3.jpg
+sport/04.jpg	Oh-Barcelona.com from Barcelona, Spain	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Camp_Nou_aerial.jpg
+sport/05.jpg	Arne Müseler	CC BY-SA 3.0 de	https://commons.wikimedia.org/wiki/File:London_Wembley.jpg
+sport/06.jpg	Brendan Dennis	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:2013_Australian_Open_-_Guillaume_Rufin.jpg
+sport/07.jpg	kris krüg from Vancouver, Canada	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_(2751923597).jpg
+sport/08.jpg	Fernando Frazão/Agência Brasil	CC BY 3.0 br	https://commons.wikimedia.org/wiki/File:Brasil_vence_a_Fran%C3%A7a_no_v%C3%B4lei_masculino_1037987-15.08.2016_ffz-6369.jpg
+sport/09.jpg	Chabe01	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:%C3%89preuve_Cyclisme_Route_Course_Ligne_Masculine_Jeux_Olympiques_2024_Rue_Saint_%C3%89leuth%C3%A8re_-_Paris_XVIII_(FR75)_-_2024-08-03_-_51.jpg
+sport/10.jpg	Morio	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:2010_Malaysian_GP_opening_lap.jpg
+sport/11.jpg	Taxiarchos228	FAL	https://commons.wikimedia.org/wiki/File:FIS_Ski_Weltcup_Titisee-Neustadt_2016_-_Peter_Prevc1.jpg
+sport/12.jpg	Ripley119	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Snowboarding.jpg
+sport/13.jpg	Shalom Jacobovitz	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Mavericks_Surf_Contest_2010b.jpg
+sport/14.jpg	Bratislavská župa from Bratislava, Slovakia	CC BY 2.0	https://commons.wikimedia.org/wiki/File:BSK_CSOB_MARATON046_(33791445325).jpg
+sport/15.jpg	Caroline Léna Becker	CC BY 3.0	https://commons.wikimedia.org/wiki/File:2014_Women%27s_Six_Nations_Championship_-_France_Italy_(51).jpg
+sport/16.jpg	Keith Allison from Hanover, MD, USA	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Pittsburgh_Penguins,_Washington_Capitals,_Bryan_Rust_(33744033514).jpg
+sport/17.jpg	Lilrizz	CC0	https://commons.wikimedia.org/wiki/File:Golfer_swing.jpg
+sport/18.jpg	Wikimedia Commons	Public domain	https://commons.wikimedia.org/wiki/File:Harvard_Rowing_Crew_at_Henley_2004_-2.JPG
+sport/19.jpg	Marie-Lan Nguyen	CC BY 2.5	https://commons.wikimedia.org/wiki/File:Final_Trophee_Monal_2012_n08.jpg
+sport/20.jpg	Noah Salzman	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:GGF_Race5.jpg
+sport/21.jpg	Paulliampritchard	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:01ElCaballo_copy.jpg
+sport/22.jpg	Sportingn	Public domain	https://commons.wikimedia.org/wiki/File:Panathinaikos_Inter_CL2008_09_b.jpg
+sport/23.jpg	Rz98	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Paris2024_-_Triathlon_-_02_-_Pont_Alexandre_III.jpg
+sport/24.jpg	Wikimedia Commons	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Pole_Vault_Sequence_3.jpg
+sport/25.jpg	Adriskala	Public domain	https://commons.wikimedia.org/wiki/File:Mundial_de_motocross.JPG
+sport/26.jpg	Mavila2	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Beach_volleyball_poland1.jpg
+sport/27.jpg	D.roller.saparena	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:SAP_Arena_Handball_ausverkauft.jpg
+sport/28.jpg	Massimo Finizio	CC BY-SA 2.0 it	https://commons.wikimedia.org/wiki/File:WaterPolo.JPG
+sport/29.jpg	M. Smelter	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Two-man_bobsleigh,_2014_winter_Olympics,_Jamaica.jpg
+sport/30.jpg	Peter	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Olympics_2012_Mixed_Doubles_Final.jpg
+sport/31.jpg	Pierre-Yves Beaudouin	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Mondial_Ping_-_Men%27s_Singles_-_Round_4_-_Kenta_Matsudaira-Vladimir_Samsonov_-_57.jpg
+sport/32.jpg	derivative work: Saibo (Δ) Image-ArcheryGermanyEarly1980s-Or	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:ArcheryGermanyEarly1980s-2.jpg
+sport/33.jpg	Jahn Ekman / SFF	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Alexandra_Engen_2012_London_Olympics_002.jpg
+sport/34.jpg	PeterPan23	Public domain	https://commons.wikimedia.org/wiki/File:Darts_in_a_dartboard.jpg
+sport/35.jpg	U.S. Navy photo by Mass Communication Specialist 2nd class E	Public domain	https://commons.wikimedia.org/wiki/File:US_Navy_090819-N-2259V-119_A_Sailor_releases_the_ball_down_the_lane_at_a_bowling_competition_during_the_2009_San_Diego_Surface_Line_Week.jpg
+sport/36.jpg	Gwangrung	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Julien_Do_parkour_in_park.jpg
+sport/37.jpg	Jmex60	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Depart4x100.jpg
+sport/38.jpg	Paul Cutler from Chaska, USA	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Bears_v_Packers_02_(cropped).jpg
+sport/39.jpg	Scinsvche	CC0	https://commons.wikimedia.org/wiki/File:2023_World_Baseball_Classic_-_Italy_vs_Japan.jpg
+sport/40.jpg	RThiele	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Regattafeld_vor_Laboe.jpg
+sport/41.jpg	Nicole Forrester	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Nicole_Forrester.JPG
+sport/42.jpg	Wikimedia Commons	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Horse_riding_in_coca_cola_arena_-_melbourne_show_2005.jpg
+sport/43.jpg	Messapi, cropped by Blackcat	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_2024.jpg
+sport/44.jpg	Badefa	CC0	https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_-_Real_Madrid-Real_Sociedad.jpg
+sport/45.jpg	Arne Müseler	CC BY-SA 3.0 de	https://commons.wikimedia.org/wiki/File:Maracana_2022.jpg
+sport/46.jpg	Arne Müseler from Salzburg, AT	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00060-Verbessert-RR_(53106651455).jpg
+sport/47.jpg	Arne Müseler	CC BY-SA 3.0 de	https://commons.wikimedia.org/wiki/File:Liverpool_anfield_road_stadium.jpg
+sport/48.jpg	2015 Michael 2015	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Allianz_Arena_2008-02-09.jpg
+sport/49.jpg	Arne Müseler / www.arne-mueseler.com	CC BY-SA 3.0 de	https://commons.wikimedia.org/wiki/File:Signal_iduna_park_stadium_dortmund_4.jpg
+sport/50.jpg	Ajay Suresh from New York, NY, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(MSG)_-_Full_(48124330357).jpg
+cibo/01.jpg	jules / stonesoup	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg
+cibo/02.jpg	Angelo.Muratore	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tortellini_Bolognesi.jpg
+cibo/03.jpg	igorovsyannykov	CC0	https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg
+cibo/04.jpg	Bex Walton from London, England	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg
+cibo/05.jpg	chidorian from Japan	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg
+cibo/06.jpg	Luca Nebuloni from Milan, Italy	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Risotto_with_speck_and_goat_cheese_(6101067436).jpg
+cibo/07.jpg	Javier Somoza	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg
+cibo/08.jpg	David Adam Kess	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:(Pasta)_by_David_Adam_Kess_(pic.2).jpg
+cibo/09.jpg	Tim Reckmann	CC BY 2.0	https://commons.wikimedia.org/wiki/File:International_cheese_platters.jpg
+cibo/10.jpg	Naturpuur	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Parmigiano_Reggiano,_Italien,_Europ%C3%A4ische_Union.jpg
+cibo/11.jpg	3268zauber	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Korb_mit_Br%C3%B6tchen.JPG
+cibo/12.jpg	Petr Kratochvil	CC0	https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg
+cibo/13.jpg	EquipmentAndConcepts	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Delicious_Gelato_on_display.jpg
+cibo/14.jpg	Raffaele Diomede from Pordenone, ITALIA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg
+cibo/15.jpg	Lynnereal	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Three_Bars_(1).jpg
+cibo/16.jpg	Hongreddotbrewhouse	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg
+cibo/17.jpg	Jan Harenburg	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg
+cibo/18.jpg	Quercus acuta	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg
+cibo/19.jpg	Honmustak Chooica	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_Kwan_Yick_Building_%E5%90%8D%E6%98%9F%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B6_Star_Seafood_Restaurant_food_%E5%90%9E%E9%BA%B5_Wonton_dim_sum_October_2020_SS2_01.jpg
+cibo/20.jpg	Larry Miller	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg
+cibo/21.jpg	Lemone	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg
+cibo/22.jpg	Vee Satayamas	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg
+cibo/23.jpg	Ralf Roletschek	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0084.jpg
+cibo/24.jpg	Michelle Naherny	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:VanillaMacaron.jpg
+cibo/25.jpg	Petar43	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Salame_di_Sauris.jpg
+cibo/26.jpg	Ivar Leidus	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg
+cibo/27.jpg	Marc-Lautenbacher	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Cupcakes,_chocolate_and_strawberry_flavour.jpg
+cibo/28.jpg	Mae Mu	CC0	https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg
+cibo/29.jpg	Francesc Fort	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Taj_Mahal_-_Lamb_Curry_Madras.jpg
+cibo/30.jpg	vxla from Chicago, US	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Barbecued_meats.jpg
+cibo/31.jpg	Frits Hoogesteger at nl.wikibooks	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Plateau_van_zeevruchten.jpg
+cibo/32.jpg	Marit &amp; Toomas Hinnosaar	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Gingerbread_house_with_gumdrops.jpg
+cibo/33.jpg	cyclonebill	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Ravioli_med_skinke_og_asparges_i_mascarponecreme.jpg
+cibo/34.jpg	Fred Benenson	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Focaccia_with_Crumb.jpg
+cibo/35.jpg	Evan-Amos	Public domain	https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg
+cibo/36.jpg	Ensahequ	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Cannoli_siciliani_al_Caff%C3%A8_Impero,_ad_Alcamo.jpg
+cibo/37.jpg	Takeaway	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:2014_Bruschetta_The_Larder_Chiang_Mai.jpg
+cibo/38.jpg	No machine-readable author provided. Gmelfi assumed (based o	Public domain	https://commons.wikimedia.org/wiki/File:Arancini_002.jpg
+cibo/39.jpg	N i c o l a from Fiumicino (Rome), Italy	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Panettone_-_Nicolettone_2017_-_IMG_7085_(31752542285).jpg
+cibo/40.jpg	Ɱ	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:BasilPesto.JPG
+cibo/41.jpg	Popo le Chien	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Mozzarella_di_bufala3.jpg
+cibo/42.jpg	Popo le Chien	CC0	https://commons.wikimedia.org/wiki/File:Burrata2.jpg
+cibo/43.jpg	J.P.Lon	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Cotechino-Servito-Polenta-Lenticchie.jpg
+cibo/44.jpg	Wikimedia Commons	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Cassatasiciliana.jpg
+cibo/45.jpg	LeonardKong	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Chinese_DimSum_(9023590541).jpg
+cibo/46.jpg	SerraKnightz	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg
+cibo/47.jpg	Takeaway	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg
+cibo/48.jpg	Matthias Meckel	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg
+cibo/49.jpg	Michael Brewer	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg
+cibo/50.jpg	David Monniaux	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg
+animali/01.jpg	Muhammad Mahdi Karim Facebook The making of this document wa	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg
+animali/02.jpg	Giles Laurent	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg
+animali/03.jpg	Charles J. Sharp	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg
+animali/04.jpg	Bernard DUPONT from FRANCE	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:African_Elephant_(Loxodonta_africana)_male_(17289351322).jpg
+animali/05.jpg	Yathin S Krishnappa	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg
+animali/06.jpg	J. Patrick Fischer	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG
+animali/07.jpg	Mathias Appel	CC0	https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg
+animali/08.jpg	Diliff	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg
+animali/09.jpg	fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-20	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg
+animali/10.jpg	Yathin S Krishnappa	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg
+animali/11.jpg	User:Mas3cf	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg
+animali/12.jpg	ClaudiaTen	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg
+animali/13.jpg	AfricanConservation	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Male_cheetah_facing_left_in_South_Africa.jpg
+animali/14.jpg	Sumeet Moghe	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:African_leopard_male_(cropped).jpg
+animali/15.jpg	Brocken Inaglory	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Male_gorilla_in_SF_zoo.jpg
+animali/16.jpg	Giles Laurent	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg
+animali/17.jpg	Nanosanchez	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tanjung_Puting30477.jpg
+animali/18.jpg	Muhammad Mahdi Karim	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg
+animali/19.jpg	Giles Laurent	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg
+animali/20.jpg	NASA	Public domain	https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg
+animali/21.jpg	Juan Cruzado Cortés	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg
+animali/22.jpg	Godot13	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:SGI-2016-South_Georgia_(Fortuna_Bay)%E2%80%93King_penguin_(Aptenodytes_patagonicus)_04.jpg
+animali/23.jpg	JeffreyGammon	CC BY 4.0	https://commons.wikimedia.org/wiki/File:American_Flamingo_JG.jpg
+animali/24.jpg	Luc Viatour	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Ara_ararauna_Luc_Viatour.jpg
+animali/25.jpg	Andy Morffew from Itchen Abbas, Hampshire, UK	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg
+animali/26.jpg	Kandukuru Nagarjun from Bangalore, India	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Peacock_on_tree_(52077240794).jpg
+animali/27.jpg	Charles J. Sharp	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg
+animali/28.jpg	Karin Langner-Bahmann, upload von Martin Bahmann	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg
+animali/29.jpg	Nilfanion	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Cow_on_Pupers.jpg
+animali/30.jpg	Lviatour	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg
+animali/31.jpg	Peter Trimming	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg
+animali/32.jpg	Jörg Hempel	CC BY-SA 2.0 de	https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg
+animali/33.jpg	Marshal Hedin from San Diego	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg
+animali/34.jpg	Charles J. Sharp	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg
+animali/35.jpg	Charles J. Sharp	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg
+animali/36.jpg	Photo by and (c)2007 Derek Ramsey (Ram-Man)	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg
+animali/37.jpg	Charles J. Sharp	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg
+animali/38.jpg	jeffreyw	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Archilochus_colubris_-flying_-male-8.jpg
+animali/39.jpg	Giles Laurent	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent_(cropped).jpg
+animali/40.jpg	Charles J. Sharp	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta)_Tswalu.jpg
+animali/41.jpg	Florian Prischl	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg
+animali/42.jpg	Irbis1983	Public domain	https://commons.wikimedia.org/wiki/File:Irbis4.JPG
+animali/43.jpg	Jack Dykinga	Public domain	https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg
+animali/44.jpg	Andrija12345678	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Llamas,_Vernagt-Stausee,_Italy.jpg
+animali/45.jpg	KKPCW	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Alpaca_in_Higashiyama_Zoo_-_1.jpg
+animali/46.jpg	Jonatan Pie (unsplash.com/@r3dmax)	CC0	https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg
+animali/47.jpg	Drew Avery	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg
+animali/48.jpg	Robert Pittman	Public domain	https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg
+animali/49.jpg	Nick Hobgood	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg
+animali/50.jpg	Francis C. Franklin	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Pair_of_mandarin_ducks.jpg
+italia/01.jpg	Anil Öztas	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Rom_(IT),_Kolosseum_--_2024_--_0610.jpg
+italia/02.jpg	kallerna	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Venezia_aerial_view.jpg
+italia/03.jpg	Giorgio Galeotti	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Firenze_-_Piazzale_Michelangelo,_Firenze,_Italy_-_April_6,_2015_02.jpg
+italia/04.jpg	Jiuguang Wang	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg
+italia/05.jpg	Bruno Rijsman	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Amalfi_Coast_(Italy,_October_2020)_-_75_(50558355441).jpg
+italia/06.jpg	Bruno Rijsman	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Cinque_Terre_(Italy,_October_2020)_-_24_(50543603956).jpg
+italia/07.jpg	Luca Casartelli	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg
+italia/08.jpg	Photo by Guido Adler. Upload by Moroder	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg
+italia/09.jpg	Richard Nevell	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Napoli_-_Maschio_Angioino_-_202209302342_3.jpg
+italia/10.jpg	Gerd Eichmann	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Pisa-Piazza_dei_Miracoli-10-Totale_von_Baptisterium-1983-gje.jpg
+italia/11.jpg	Zairon	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Siena_Cattedrale_nuova_Vista_su_la_Piazza_del_Campo_2.jpg
+italia/12.jpg	Hoppend	CC0	https://commons.wikimedia.org/wiki/File:Verona_cityscape_sunny.jpg
+italia/13.jpg	Benjamin Smith	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Matera_-_View_from_Sant%27Agostino.jpg
+italia/14.jpg	JeCCo	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Positano_Sunset.JPG
+italia/15.jpg	Nicolas Buffler from Guilherand Granges, France	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Italie_2020_(49608950896).jpg
+italia/16.jpg	Fabio Ciminelli	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Torri_di_Bologna,_Bologna.jpg
+italia/17.jpg	Zairon	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Torino_Piazza_Castello_11.jpg
+italia/18.jpg	Julian Lupyan	CC0	https://commons.wikimedia.org/wiki/File:Piazza_de_Ferrari,_Genoa.jpg
+italia/19.jpg	Quintin Soloviev	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Portofino,_Italy_2025.jpg
+italia/20.jpg	BenAveling	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Mt_Etna_and_Catania1.jpg
+italia/21.jpg	pietro scerrato	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Il_cratere_del_Vulcano_-_panoramio.jpg
+italia/22.jpg	NikonZ7II	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg
+italia/23.jpg	Alvesgaspar	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg
+italia/24.jpg	Carlo cattaneo fotografie	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:I_cipressi_della_Val_D%27Orcia.jpg
+italia/25.jpg	Phalaenopsis Aphrodite from Italy	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Langhe.jpg
+italia/26.jpg	Ввласенко	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:The_Upper_City_of_Bergamo._View_from_Via_al_Castello._Italy.jpg
+italia/27.jpg	Benjamin Smith	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Lecce_-_Santa_Croce_-_16.jpg
+italia/28.jpg	Carsten Steger	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_coast_of_Taormina_(view_from_the_southeast).jpg
+italia/29.jpg	kallerna	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Burano_Venice_17.jpg
+italia/30.jpg	NikonZ7II	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Panorama_di_Orvieto.jpg
+italia/31.jpg	Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:AssisiDec122023_03.jpg
+italia/32.jpg	Zairon	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Ravenna_Mausoleo_di_Teodorico_Esterno_08.jpg
+italia/33.jpg	Nick Savchenko from Kiev, Ukraine	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Trieste_(28766391880).jpg
+italia/34.jpg	Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:CastelloDiF%C3%A9nisJuly292023_06.jpg
+italia/35.jpg	Fiat 500e	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Corno_grande_da_campo_imperatore.jpg
+italia/36.jpg	Tango7174	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Sicilia_Palermo5_tango7174.jpg
+italia/37.jpg	Wittylama	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Murano_sunset.JPG
+italia/38.jpg	Benjamin Smith	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Tropea_-_Veduta_da_Via_Carmine_-_3.jpg
+italia/39.jpg	This Photo was taken by Timothy A. Gonsalves. Feel free to u	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Manarola_NW_Cinque_Terre_Sep23_A7C_07233.jpg
+italia/40.jpg	Wikimedia Commons	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Vernazza_and_the_sea,_Cinque_Terre,_Italy.jpg
+italia/41.jpg	This Photo was taken by Timothy A. Gonsalves. Feel free to u	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Riomaggiore_From_Ferry_Cinque_Terre_Italy_Sep23_A7C_07414.jpg
+italia/42.jpg	Tiia Monto	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg
+italia/43.jpg	Chensiyuan	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:1_Aerial_pano_san_gimignano_(2)a.jpg
+italia/44.jpg	Chensiyuan	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:1_montepulciano_aerial_2024.jpg
+italia/45.jpg	User:New2022	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Civita_(Bagnoregio)_-_Panorama.jpg
+italia/46.jpg	Luca Margheriti	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:70044_Polignano_A_Mare_BA,_Italy_-_panoramio_(4).jpg
+italia/47.jpg	ParisTaras	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Ostuni_col_drone.jpg
+italia/48.jpg	Ludvig14	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Cefalu_View_0832.jpg
+italia/49.jpg	Agostino Artnoir Sella	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Ortigia_dall%27alto.jpg
+italia/50.jpg	Carsten Steger	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Aerial_image_of_Stromboli_(view_from_the_northeast).jpg
+petta/01.jpg	Rob Chandler	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_on_Sydney_Harbour.jpg
+petta/02.jpg	GenerousExistence	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Ain_Dubai_View.jpg
+petta/03.jpg	Frank Kovalchek from Anchorage, Alaska, USA	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Venice_Carnival_-_Masked_Lovers_(2010).jpg
+petta/04.jpg	Steindy (talk) 21:50, 21 December 2014 (UTC)	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Christmas_baubles_and_sparkler_(02).jpg
+petta/05.jpg	Stevage	CC BY-SA 2.5	https://commons.wikimedia.org/wiki/File:Luna_Park_Melbourne_scenic_railway.jpg
+petta/06.jpg	Fabio Becchelli	CC BY 2.5 it	https://commons.wikimedia.org/wiki/File:Neve_a_Verona_17.01.2006_033.jpg
+petta/07.jpg	Kropsoq	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:2006_Ojiya_balloon_festival_011.jpg
+petta/08.jpg	Amin	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Neon_lights_art_installation.jpg
+petta/09.jpg	Jessie Eastland	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg
+petta/10.jpg	Elisa Azzali	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Candy_in_Damascus.jpg
+petta/11.jpg	FocalPoint	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:Cotton_candy_%CE%9C%CE%B1%CE%BB%CE%BB%CE%AF_%CF%84%CE%B7%CF%82_%CE%B3%CF%81%CE%B9%CE%AC%CF%82.JPG
+petta/12.jpg	Heribert Pohl --- Thanks for half a million clicks! from Ger	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:O%27zapft_is!_M%C3%BCnchens_5_Jahreszeit_hat_begonnen_-_O%27zapft_is!_Munich_5_season,_the_Oktoberfest_has_begun_(9855483374).jpg
+petta/13.jpg	-Zest	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Lantern_Festival_in_Taiwan_at_night_5.jpg
+petta/14.jpg	Sba2 at English Wikipedia	CC BY 2.5	https://commons.wikimedia.org/wiki/File:Hot_Air_Balloons_,_Albuquerque_,_Ektachrome_by_Scott_Williams.jpg
+petta/15.jpg	Fernando Frazão/Agência Brasil	CC BY 3.0 br	https://commons.wikimedia.org/wiki/File:Desfile_Portela_2014_(906185).jpg
+petta/16.jpg	Deborah75	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Carnevale_di_Viareggio.JPG
+petta/17.jpg	David Sedlecký	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Notting_Hill_Carnival_2018_(3).jpg
+petta/18.jpg	Infrogmation of New Orleans	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:KosmicFrenchmenPurpleFaceMardiGras2009.JPG
+petta/19.jpg	Subharnab Majumdar	CC BY 2.0	https://commons.wikimedia.org/wiki/File:The_Rangoli_of_Lights.jpg
+petta/20.jpg	Michael Elleray from England, United Kingdom	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Kung_Hei_Fat_Choi!_(6834861529).jpg
+petta/21.jpg	Andreas Weith	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Fireworks_on_New_Year%27s_Eve_in_a_small_Swabian_village_(1),_brightened.jpg
+petta/22.jpg	Robbie Shade	CC BY 2.0	https://commons.wikimedia.org/wiki/File:EdinburghNYE.jpg
+petta/23.jpg	European Commission	CC BY 4.0	https://commons.wikimedia.org/wiki/File:Tivoli_Gardens_4.jpg
+petta/24.jpg	Graf Umarov	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Haupteingang_Europa-Park_Rust.jpg
+petta/25.jpg	Khamtran	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG
+petta/26.jpg	Thomas Ledl	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Wien_Riesenrad.jpg
+petta/27.jpg	Robert Taylor from Stirling, ON, Canada	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Bumper_Cars_9944_(14762891777).jpg
+petta/28.jpg	Steven Gerner	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Holi_Festival_of_Colors_Utah,_United_States_2013.jpg
+petta/29.jpg	bgvjpe	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Glass_of_champagne.jpg
+petta/30.jpg	Ralf Roletschek	GFDL 1.2	https://commons.wikimedia.org/wiki/File:Seurasaari-2005-johannus2.jpg
+petta/31.jpg	No machine-readable author provided. JEDIKNIGHT1970 assumed 	Public domain	https://commons.wikimedia.org/wiki/File:PI%C3%91ATA.jpg
+petta/32.jpg	Marie-Claire	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Binche_-_Les_Gilles.jpg
+petta/33.jpg	Paolaricaurte	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Catrina_3.jpg
+petta/34.jpg	Marc Dalmulder	CC BY 2.0	https://commons.wikimedia.org/wiki/File:Vivid_Sydney_2024_-_Bright_Lights_Big_City.jpg
+petta/35.jpg	MusikAnimal	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:Coney_Island_beach_and_amusement_parks_(June_2016).jpg
+petta/36.jpg	web4camguy	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Santa_monica_pier_entrance_evening.jpg
+petta/37.jpg	Wikimedia Commons	Public domain	https://commons.wikimedia.org/wiki/File:Balloon_vendor.JPG
+petta/38.jpg	Ksayer1	CC BY-SA 2.0	https://commons.wikimedia.org/wiki/File:Fortune_cookies.jpg
+petta/39.jpg	JZ85	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:WDW_Typhoon_Lagoon_Surf_Pool.JPG

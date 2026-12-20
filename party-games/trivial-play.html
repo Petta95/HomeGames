@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0e1a">
+<title>Trivial — Rispondi dal telefono</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* =========================================================
+     TRIVIAL — pagina per il telefono (modalità Kahoot).
+     Mostra solo ciò che serve per rispondere: categoria, tempo
+     e le 4 caselle. Domanda e immagine sono sullo schermo grande.
+     ========================================================= */
+  body.theme-trivial{
+    --accent: #a855f7; --accent2: #22d3ee; --accent-soft: rgba(168,85,247,0.16); --accent-glow: rgba(168,85,247,0.5);
+    --oa: #e11d48; --ob: #0284c7; --oc: #d97706; --od: #16a34a;
+  }
+  html, body{ height: 100%; }
+  body{ height: 100dvh; display: flex; flex-direction: column; overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .hidden{ display: none !important; }
+  .top{ flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--glass-border); background: rgba(10,14,26,.8); }
+  .top .brand{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.05rem; }
+  .top .grow{ flex: 1; }
+  .me{ font-weight: 800; font-size: .85rem; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--c, #a855f7) 25%, transparent); border: 1px solid var(--c, #a855f7); max-width: 55vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status{ flex: none; text-align: center; font-weight: 700; font-size: .85rem; padding: 6px 10px; background: rgba(255,194,71,.14); color: #ffd98a; }
+  .status.ko{ background: rgba(255,59,92,.16); color: #ff8da3; }
+  .screen{ flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px; gap: 12px; overflow: auto; }
+  .center{ flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+  .big-emoji{ font-size: 4.2rem; line-height: 1; }
+  h2{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.6rem; line-height: 1.2; }
+  .muted{ color: var(--text-muted); font-weight: 600; }
+  input.field{ width: 100%; max-width: 320px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--glass-border); background: rgba(255,255,255,.05); color: #fff; font: 700 1.1rem 'Poppins', sans-serif; text-align: center; outline: none; }
+  input.field:focus{ border-color: var(--accent); }
+  input.code{ font-size: 2.2rem; letter-spacing: .3em; text-transform: uppercase; padding: 12px; }
+  .btn{ width: 100%; max-width: 320px; }
+  .teams{ display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px; }
+  .team-btn{ font: 800 1.15rem 'Poppins', sans-serif; padding: 16px; border-radius: 16px; cursor: pointer; color: #fff; text-align: left;
+    background: color-mix(in srgb, var(--c) 22%, transparent); border: 2px solid var(--c); display: flex; align-items: center; gap: 12px; }
+  .team-btn i{ width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
+  .link-btn{ background: none; border: none; color: var(--accent2); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: .95rem; }
+
+  .qbar{ flex: none; display: flex; align-items: center; gap: 8px; }
+  .cat{ font-family: 'Poppins', sans-serif; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--cc) 25%, transparent); border: 2px solid var(--cc); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qn{ color: var(--text-muted); font-weight: 700; font-size: .85rem; }
+  .qbar .grow{ flex: 1; }
+  .secs{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.3rem; min-width: 48px; text-align: center; padding: 4px 10px; border-radius: 12px; background: var(--glass-bg); border: 1px solid var(--glass-border); }
+  .secs.warn{ color: #ff5d7a; border-color: #ff5d7a; }
+  .grid{ flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+  .ans{ position: relative; border: none; border-radius: 20px; cursor: pointer; color: #fff; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(140deg, var(--o), color-mix(in srgb, var(--o) 70%, #000)); box-shadow: 0 8px 0 -2px color-mix(in srgb, var(--o) 55%, #000); transition: transform .12s ease, opacity .25s ease, filter .25s ease; }
+  .ans:active{ transform: scale(.96); }
+  .ans .shape{ font-size: clamp(2rem, 9vh, 3.6rem); line-height: 1; }
+  .ans .txt{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(.85rem, 2.4vh, 1.15rem); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+  .a0{ --o: var(--oa); } .a1{ --o: var(--ob); } .a2{ --o: var(--oc); } .a3{ --o: var(--od); }
+  .grid.locked .ans{ pointer-events: none; }
+  .grid.locked .ans:not(.mine){ opacity: .22; filter: saturate(.3); }
+  .grid.locked .ans.mine{ box-shadow: 0 0 0 4px #fff, 0 0 30px -4px var(--o); }
+  .lock-note{ flex: none; text-align: center; font-weight: 800; font-size: 1rem; padding: 10px; border-radius: 14px; background: var(--glass-bg); border: 1px solid var(--glass-border); }
+
+  .result{ border-radius: 24px; padding: 24px 18px; width: 100%; max-width: 380px; }
+  .result.ok{ background: linear-gradient(140deg, #16a34a, #0f6f33); box-shadow: 0 0 50px -10px #16a34a; }
+  .result.ko{ background: linear-gradient(140deg, #e11d48, #8a1230); box-shadow: 0 0 50px -10px #e11d48; }
+  .result.none{ background: linear-gradient(140deg, #334155, #1e293b); }
+  .result .t{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 2rem; }
+  .result .s{ font-weight: 700; margin-top: 6px; opacity: .92; }
+
+  .board{ flex: none; border-top: 1px solid var(--glass-border); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 6px; overflow-x: auto; background: rgba(10,14,26,.8); }
+  .board .r{ flex: none; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 4px solid var(--c); font-weight: 700; font-size: .82rem; white-space: nowrap; }
+  .board .r b{ font-family: 'Poppins', sans-serif; color: var(--c); font-size: 1rem; }
+  .board .r.mine{ border-color: var(--c); }
+</style>
+</head>
+<body class="theme-trivial">
+<div class="bg-blobs"><span></span><span></span></div>
+
+<header class="top">
+  <span class="brand">🧠 Trivial</span>
+  <span class="grow"></span>
+  <span class="me hidden" id="meTag"></span>
+</header>
+<div class="status hidden" id="status"></div>
+
+<!-- 1. codice stanza -->
+<main class="screen" id="sJoin">
+  <div class="center">
+    <div class="big-emoji">📱</div>
+    <h2>Entra nella partita</h2>
+    <p class="muted">Il codice è sullo schermo grande</p>
+    <input class="field code" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODICE">
+    <input class="field" id="nameIn" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome (facoltativo)">
+    <button class="btn btn-primary" id="joinBtn">ENTRA</button>
+  </div>
+</main>
+
+<!-- 2. scelta squadra -->
+<main class="screen hidden" id="sTeam">
+  <div class="center">
+    <h2>Per quale squadra giochi?</h2>
+    <p class="muted">Una sola risposta per squadra: vale la prima che arriva.</p>
+    <div class="teams" id="teamList"></div>
+  </div>
+</main>
+
+<!-- 3. attesa / preparati / risultato / fine -->
+<main class="screen hidden" id="sInfo"><div class="center" id="infoBox"></div></main>
+
+<!-- 4. le 4 risposte -->
+<main class="screen hidden" id="sQuestion">
+  <div class="qbar">
+    <span class="cat" id="qCat"></span>
+    <span class="qn" id="qNum"></span>
+    <span class="grow"></span>
+    <span class="secs" id="qSecs"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="lock-note hidden" id="lockNote"></div>
+</main>
+
+<footer class="board hidden" id="board"></footer>
+
+<script src="trivial-net.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
+  const SHAPES = ["▲", "◆", "●", "■"];
+
+  // id fisso del telefono: ricollegandosi si ritrova la stessa squadra e lo stesso voto
+  let pid = localStorage.getItem("trivialPid");
+  if (!pid){ pid = "p" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("trivialPid", pid); }
+  $("nameIn").value = localStorage.getItem("trivialName") || "";
+  const urlCode = TrivialNet.cleanCode(new URLSearchParams(location.search).get("r"));
+  $("codeIn").value = urlCode;
+
+  let myName = "", net = null, state = null, lockedQ = -1, localPick = null, wantTeamChange = false, timerT = null, endsAt = 0;
+
+  function showScreen(id){ ["sJoin", "sTeam", "sInfo", "sQuestion"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
+  function setStatus(text, cls){ const s = $("status"); s.textContent = text; s.className = "status " + cls; s.classList.toggle("hidden", !text); }
+
+  function join(){
+    const code = TrivialNet.cleanCode($("codeIn").value);
+    if (code.length !== 4){ $("codeIn").focus(); return; }
+    const name = $("nameIn").value.trim().slice(0, 18);
+    localStorage.setItem("trivialName", name);
+    myName = name;
+    history.replaceState(null, "", "?r=" + code);
+    if (net) net.stop();
+    state = null;
+    showScreen("sInfo");
+    $("infoBox").innerHTML = `<div class="big-emoji">⏳</div><h2>Mi collego…</h2><p class="muted">Stanza ${esc(code)}</p>`;
+    net = TrivialNet.client({ code, pid, name, onState, onStatus: setStatus, onNotFound: () => { if (!state) showScreen("sJoin"); } });
+    keepAwake();
+  }
+  $("joinBtn").addEventListener("click", join);
+  $("codeIn").addEventListener("input", () => { $("codeIn").value = TrivialNet.cleanCode($("codeIn").value); });
+  [$("codeIn"), $("nameIn")].forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") join(); }));
+
+  function onState(s){
+    state = s;
+    if (s.myVote != null) localPick = s.myVote;
+    render();
+  }
+
+  function render(){
+    const s = state;
+    if (!s) return;
+    const me = s.me || {};
+    const team = me.team != null ? s.teams[me.team] : null;
+    // etichetta squadra in alto
+    const tag = $("meTag");
+    if (team){ tag.textContent = `${me.name ? me.name + " · " : ""}${team.name}`; tag.style.setProperty("--c", team.color); tag.classList.remove("hidden"); }
+    else tag.classList.add("hidden");
+    renderBoard();
+
+    if (me.team == null || (wantTeamChange && s.phase === "lobby")){ renderTeams(); return; }
+    wantTeamChange = false;
+    clearInterval(timerT);
+
+    if (s.phase === "lobby"){
+      info("🎉", "Sei dentro!", `Giochi per <b style="color:${esc(team.color)}">${esc(team.name)}</b>. Aspetta che il master inizi la partita.`, `<button class="link-btn" id="changeTeam">Cambia squadra</button>`);
+      $("changeTeam").onclick = () => { wantTeamChange = true; render(); };
+      return;
+    }
+    if (s.phase === "ready"){
+      info(s.q.icon, "Preparati!", `<span class="cat" style="--cc:${esc(s.q.color)}">${esc(s.q.cat)}</span><br><br>Leggi la domanda sullo schermo grande`, `<p class="muted">Domanda ${s.q.i + 1}/${s.q.total}</p>`);
+      return;
+    }
+    if (s.phase === "question"){ renderQuestion(); return; }
+    if (s.phase === "reveal"){ renderResult(); return; }
+    if (s.phase === "end"){
+      const sorted = s.teams.map((t, i) => ({ ...t, i })).sort((a, b) => b.score - a.score);
+      const pos = sorted.findIndex(t => t.i === me.team) + 1;
+      info(pos === 1 ? "🏆" : "🏁", "Partita finita!", pos ? `La tua squadra è arrivata <b>${pos}ª</b> con ${sorted[pos - 1].score} punt${sorted[pos - 1].score === 1 ? "o" : "i"}.` : "", "");
+      return;
+    }
+    info("⏳", "Attendi…", "", "");
+  }
+  function info(emoji, title, text, extra){
+    showScreen("sInfo");
+    $("infoBox").innerHTML = `<div class="big-emoji">${emoji}</div><h2>${title}</h2>${text ? `<p class="muted" style="font-size:1.05rem">${text}</p>` : ""}${extra || ""}`;
+  }
+  function renderTeams(){
+    showScreen("sTeam");
+    $("teamList").innerHTML = state.teams.map((t, i) => `<button type="button" class="team-btn" data-i="${i}" style="--c:${esc(t.color)}"><i></i>${esc(t.name)}</button>`).join("");
+  }
+  $("teamList").addEventListener("click", e => {
+    const b = e.target.closest(".team-btn");
+    if (!b || !net) return;
+    wantTeamChange = false;
+    net.send({ t: "team", team: Number(b.dataset.i), name: myName });
+    info("⏳", "Un attimo…", "", "");
+  });
+
+  function renderQuestion(){
+    const s = state, q = s.q;
+    showScreen("sQuestion");
+    $("qCat").textContent = `${q.icon} ${q.cat}`; $("qCat").style.setProperty("--cc", q.color);
+    $("qNum").textContent = `${q.i + 1}/${q.total}`;
+    if (lockedQ !== q.i && s.myVote == null) localPick = null;
+    const pick = s.myVote != null ? s.myVote : (lockedQ === q.i ? localPick : null);
+    const locked = pick != null;
+    $("grid").classList.toggle("locked", locked);
+    $("grid").innerHTML = q.opts.map((o, k) => `<button type="button" class="ans a${k}${pick === k ? " mine" : ""}" data-k="${k}"><span class="shape">${SHAPES[k]}</span><span class="txt">${esc(o)}</span></button>`).join("");
+    const note = $("lockNote");
+    if (locked){
+      const by = s.myVote != null && s.votedBy && s.votedBy !== (s.me.name || "") ? ` da ${esc(s.votedBy)}` : "";
+      note.innerHTML = `🔒 Risposta inviata${by}: ${SHAPES[pick]} — non si può più cambiare`;
+      note.classList.remove("hidden");
+    } else note.classList.add("hidden");
+    endsAt = Date.now() + (s.remain || 0);
+    const upd = () => {
+      const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      $("qSecs").textContent = left; $("qSecs").classList.toggle("warn", left <= 5);
+    };
+    upd(); timerT = setInterval(upd, 250);
+  }
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest(".ans");
+    if (!b || !state || state.phase !== "question" || $("grid").classList.contains("locked")) return;
+    const k = Number(b.dataset.k);
+    if (!net.send({ t: "vote", qi: state.q.i, opt: k })){ setStatus("Non collegato: riprovo a collegarmi…", "ko"); return; }
+    lockedQ = state.q.i; localPick = k;            // bloccato subito, anche prima della conferma
+    if (navigator.vibrate) navigator.vibrate(40);
+    renderQuestion();
+  });
+
+  function renderResult(){
+    const s = state, r = s.result;
+    showScreen("sInfo");
+    const mine = s.myVote;
+    let cls, title, sub;
+    if (mine == null){ cls = "none"; title = "⏱️ Nessuna risposta"; sub = ""; }
+    else if (mine === r.correct){ cls = "ok"; title = `✅ Giusto! +${r.gain}`; sub = r.gain > 1 ? "⚡ Bonus: siete stati i più veloci!" : ""; }
+    else { cls = "ko"; title = "❌ Sbagliato"; sub = `Avevate risposto ${SHAPES[mine]}`; }
+    $("infoBox").innerHTML = `<div class="result ${cls}"><div class="t">${title}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>
+      <p class="muted">Risposta giusta</p><h2>${SHAPES[r.correct]} ${esc(r.answer)}</h2><p class="muted">Domanda ${s.q.i + 1}/${s.q.total} · guarda lo schermo</p>`;
+    if (mine != null && navigator.vibrate) navigator.vibrate(mine === r.correct ? [60, 60, 60] : 200);
+  }
+
+  // classifica sempre visibile in basso
+  function renderBoard(){
+    const s = state, b = $("board");
+    if (!s || !s.teams) { b.classList.add("hidden"); return; }
+    const sorted = s.teams.map((t, i) => ({ ...t, i })).sort((a, b) => b.score - a.score);
+    b.innerHTML = sorted.map((t, k) => `<span class="r${s.me && s.me.team === t.i ? " mine" : ""}" style="--c:${esc(t.color)}">${k + 1}. ${esc(t.name)} <b>${t.score}</b></span>`).join("");
+    b.classList.remove("hidden");
+  }
+
+  // lo schermo resta acceso durante la partita (dove il browser lo permette)
+  let wake = null;
+  async function keepAwake(){
+    try { if ("wakeLock" in navigator && !wake){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch(e) {}
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && net) keepAwake(); });
+
+  if (urlCode.length === 4 && localStorage.getItem("trivialName") !== null) join();
+  else showScreen("sJoin");
+})();
+</script>
+</body>
+</html>

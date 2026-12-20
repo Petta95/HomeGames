@@ -145,6 +145,13 @@
       link: "indovina-chi.html",
       rules: ["Si sceglie una categoria e appare una foto.", "La prima squadra che dice la risposta giusta prende il punto (+1).", "In Città e Cibo dal Mondo i punti sono due: +1 per il nome e +1 per lo stato.", "Tocca la foto (o premi Z) per ingrandirla a tutto schermo.", "Le foto già viste non tornano finché la categoria non è finita."]
     },
+    {
+      collection: "party", tags: ["party"], time: "15–40 min", players: "2+ squadre",
+      icon: "🧠", title: "Trivial", badge: "🟣 Quiz · Modalità Kahoot", ...G("#a855f7"),
+      desc: "Oltre 750 domande a 4 risposte in undici categorie (Cultura generale, Geografia, Storia, Scienze, Cinema, Musica, Sport, Cibo, Animali, Italia e Petta) o tutte mischiate, con foto diverse a ogni domanda. Gioca col master oppure in modalità Kahoot: ogni squadra risponde dal proprio telefono.",
+      link: "trivial.html",
+      rules: ["Scegli le categorie (o Casuale) e quante domande fare.", "Classica: le squadre rispondono a voce, il master rivela e dà +1 a chi ha indovinato.", "Modalità Kahoot: sullo schermo appaiono codice e QR, ogni squadra entra dal telefono e tocca una delle 4 caselle. La risposta non si può cambiare.", "Kahoot: +1 a ogni squadra che indovina, +1 bonus alla più veloce (si può spegnere)."]
+    },
 
     /* ===================== DRINKING GAMES ===================== */
     {
