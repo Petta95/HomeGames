@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="shared.css">
 <style>
   /* =========================================================
-     TRIVIAL — quiz a 4 risposte su 11 categorie.
+     TRIVIAL — quiz a 4 risposte su 10 categorie.
      Due modalità:
        · Classica (Master): il presentatore rivela e assegna i punti.
        · Kahoot: i giocatori rispondono dal telefono (trivial-play.html),
@@ -90,26 +90,41 @@
   .timer{ --p: 1; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.35rem;
     background: radial-gradient(closest-side, #0d1222 78%, transparent 80% 100%), conic-gradient(var(--accent) calc(var(--p) * 360deg), rgba(255,255,255,.1) 0); }
   .timer.warn{ color: #ff5d7a; background: radial-gradient(closest-side, #0d1222 78%, transparent 80% 100%), conic-gradient(#ff3b5c calc(var(--p) * 360deg), rgba(255,255,255,.1) 0); }
-  .qtext{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(1.3rem, min(3vw, 4.4vh), 2.5rem); line-height: 1.2; text-align: center; padding: 4px 10px; text-wrap: balance; }
-  .qmid{ flex: 1 1 auto !important; min-height: 90px; display: flex; gap: 14px; }
-  .art{ position: relative; flex: 1; min-width: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border);
-    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--cc) 55%, transparent), transparent 60%), linear-gradient(140deg, color-mix(in srgb, var(--cc) 30%, #0b1020), #0b1020 75%);
-    box-shadow: 0 30px 70px -40px var(--cc); }
-  .art .big{ position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(3rem, 16vh, 9rem); filter: drop-shadow(0 14px 30px rgba(0,0,0,.45)); animation: artIn .5s ease; }
-  .art .bits span{ position: absolute; font-size: clamp(1rem, 4vh, 2.2rem); opacity: .22; }
-  .art img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b1020; }
-  .art img.bg{ object-fit: cover; background: none; animation: bgIn .6s ease; }
-  .art .credit{ position: absolute; right: 8px; bottom: 6px; max-width: 70%; padding: 2px 8px; border-radius: 8px; background: rgba(0,0,0,.45);
-    color: rgba(255,255,255,.75); font-size: .62rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-  @keyframes bgIn{ from{ opacity: 0; transform: scale(1.04); } to{ opacity: 1; transform: none; } }
-  @keyframes artIn{ from{ transform: scale(.7) rotate(-8deg); opacity: 0; } to{ transform: none; opacity: 1; } }
-  .ready{ position: absolute; inset: 0; display: grid; place-items: center; background: rgba(5,7,14,.55); font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(3rem, 14vh, 8rem); color: #fff; text-shadow: 0 0 40px var(--accent); }
-  .reveal-side{ width: min(36%, 420px); display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 16px 18px; border-radius: 22px; background: var(--glass-bg); border: 1px solid var(--glass-border); overflow: auto; animation: artIn .4s ease; }
-  .reveal-side .ok{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.1rem, 2.6vh, 1.6rem); color: #4ade80; }
-  .reveal-side .cur{ color: var(--text-muted); font-size: clamp(.9rem, 2vh, 1.1rem); line-height: 1.45; }
-  .reveal-side .gain{ display: flex; flex-direction: column; gap: 6px; }
-  .reveal-side .gain div{ font-weight: 800; padding: 6px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c) 20%, transparent); border-left: 4px solid var(--c); }
-  .reveal-side .gain .none{ --c: #9aa3c0; }
+  .cat-pill .ic{ width: 30px; height: 30px; margin-left: -9px; display: grid; place-items: center; border-radius: 50%; font-size: 1.05rem;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cc) 75%, #fff), var(--cc)); box-shadow: 0 4px 14px -4px var(--cc); }
+  .qmid{ position: relative; flex: 1 1 auto !important; min-height: 90px; display: grid; place-items: center; border-radius: 22px; padding: 10px 18px;
+    background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--cc) 22%, transparent), transparent 70%); }
+  .qtext{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(1.5rem, min(3.6vw, 6vh), 3.4rem); line-height: 1.2; text-align: center; text-wrap: balance; animation: qIn .45s ease; }
+  @keyframes qIn{ from{ transform: translateY(12px); opacity: 0; } to{ transform: none; opacity: 1; } }
+  @keyframes artIn{ from{ transform: scale(.7); opacity: 0; } to{ transform: none; opacity: 1; } }
+  .ready{ position: absolute; inset: 0; display: grid; place-items: center; border-radius: 22px; background: rgba(5,7,14,.72); font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(3rem, 14vh, 8rem); color: #fff; text-shadow: 0 0 40px var(--accent); }
+
+  /* popup di fine domanda */
+  .rmodal{ position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 16px; background: rgba(4,6,14,.72); backdrop-filter: blur(6px); animation: fadeIn .25s ease; }
+  .rmodal.hidden{ display: none; }
+  @keyframes fadeIn{ from{ opacity: 0; } to{ opacity: 1; } }
+  .rbox{ width: min(760px, 100%); max-height: calc(100dvh - 32px); overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 26px;
+    background: linear-gradient(160deg, #161c33, #0c1020); border: 1px solid var(--glass-border); box-shadow: 0 40px 90px -30px #000, 0 0 0 2px color-mix(in srgb, var(--cc) 40%, transparent); animation: artIn .35s ease; }
+  .rbox .lbl{ font-size: .8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+  .rbox .ok{ display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.15rem, 3vh, 1.6rem);
+    background: linear-gradient(135deg, var(--o), color-mix(in srgb, var(--o) 70%, #000)); }
+  .rbox .ok .shape{ width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.2); font-size: 1.2rem; }
+  .rbox .cur{ color: var(--text-muted); line-height: 1.45; }
+  .rbox .votes{ display: flex; flex-direction: column; gap: 8px; }
+  .rbox .vrow{ display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); border-left: 5px solid var(--c); }
+  .rbox .vrow.win{ background: color-mix(in srgb, #22c55e 14%, transparent); border-color: color-mix(in srgb, #22c55e 50%, transparent); border-left-color: var(--c); }
+  .rbox .vrow .tn{ font-weight: 900; }
+  .rbox .vrow .tn small{ display: block; font-weight: 600; color: var(--text-muted); font-size: .75rem; }
+  .rbox .vrow .vv{ display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; }
+  .rbox .vrow .vv b{ flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px; font-size: .8rem; background: var(--o); }
+  .rbox .vrow .vv span{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rbox .vrow .vv.none{ color: var(--text-muted); font-style: italic; }
+  .rbox .vrow .pt{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.15rem; white-space: nowrap; }
+  .rbox .vrow.win .pt{ color: #4ade80; }
+  .rbox .vrow:not(.win) .pt{ color: var(--text-muted); }
+  .rbox .o0{ --o: var(--oa); } .rbox .o1{ --o: var(--ob); } .rbox .o2{ --o: var(--oc); } .rbox .o3{ --o: var(--od); }
+  .rbox .btns{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
   .opts{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .opt{ position: relative; display: flex; align-items: center; gap: 14px; min-height: clamp(54px, 10vh, 92px); padding: 10px 16px; border-radius: 18px; color: #fff; text-align: left;
@@ -125,11 +140,7 @@
   .opts.revealed .opt.correct .shape::after{ content: "✓"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.8rem; font-weight: 900; }
   .opts.revealed .opt.correct .cnt{ margin-right: 34px; }
 
-  .award{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
-  .award .q{ font-weight: 700; color: var(--text-muted); margin-right: 4px; }
-  .award button{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; border-radius: 14px; padding: 9px 16px;
     background: rgba(255,255,255,.06); color: #fff; border: 2px solid var(--c); transition: all .15s ease; }
-  .award button.on{ background: var(--c); color: #06090f; box-shadow: 0 8px 22px -10px var(--c); }
   .controls{ display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
   .play-btn{ padding: 12px 26px !important; font-size: 1rem !important; }
   .keys{ color: var(--text-muted); font-size: .75rem; }
@@ -145,8 +156,6 @@
   .rank .r .voted{ font-size: .8rem; }
   .rank .r.bump{ animation: bump .7s ease; }
   @keyframes bump{ 40%{ transform: scale(1.06); box-shadow: 0 0 30px -4px var(--c); } }
-  .room-mini{ padding: 10px 12px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); font-size: .85rem; color: var(--text-muted); line-height: 1.5; }
-  .room-mini b{ font-family: 'Poppins', sans-serif; color: #fff; font-size: 1.3rem; letter-spacing: .12em; }
 
   /* fine partita */
   .end{ max-width: 760px; margin: 0 auto; padding: 30px 22px 120px; text-align: center; display: flex; flex-direction: column; gap: 18px; }
@@ -158,9 +167,9 @@
     .lobby{ grid-template-columns: 1fr; }
     .game{ grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); padding: 6px 10px; gap: 8px; }
     .side{ order: -1; flex-direction: row; overflow-x: auto; }
-    .side h3, .room-mini{ display: none; }
+    .side h3{ display: none; }
     .rank{ flex-direction: row; } .rank .r{ padding: 4px 10px; white-space: nowrap; } .rank .r .sc{ font-size: 1.1rem; }
-    .reveal-side{ display: none; }
+    .rbox .vrow{ grid-template-columns: 1fr auto; } .rbox .vrow .vv{ grid-column: 1 / -1; grid-row: 2; }
     .opt .shape{ display: none; }
     .keys{ display: none; }
   }
@@ -237,13 +246,10 @@
       <span class="answered hidden" id="answered"></span>
       <div class="timer hidden" id="timer"></div>
     </div>
-    <div class="qtext" id="qText"></div>
-    <div class="qmid">
-      <div class="art" id="art"></div>
-      <div class="reveal-side hidden" id="revealSide"></div>
+    <div class="qmid" id="qMid">
+      <div class="qtext" id="qText"></div>
     </div>
     <div class="opts" id="opts"></div>
-    <div class="award hidden" id="award"></div>
     <div class="controls">
       <button class="btn btn-primary play-btn" id="revealBtn">👁️ RIVELA</button>
       <button class="btn btn-primary play-btn hidden" id="nextBtn">AVANTI ▶</button>
@@ -255,9 +261,13 @@
   <aside class="side">
     <h3>🏆 Classifica</h3>
     <div class="rank" id="rank"></div>
-    <div class="room-mini hidden" id="roomMini"></div>
   </aside>
 </section>
+
+<!-- popup di fine domanda: risposta giusta, chi ha votato cosa, chi prende il punto -->
+<div class="rmodal hidden" id="revealModal">
+  <div class="rbox" id="revealBox"></div>
+</div>
 
 <!-- ===================== FINE ===================== -->
 <section class="end hidden" id="end">
@@ -270,7 +280,6 @@
 </section>
 
 <script src="trivial-data.js"></script>
-<script src="trivial-images.js"></script>
 <script src="trivial-net.js"></script>
 <script>
 (function(){
@@ -278,21 +287,18 @@
   const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  /* ---------- categorie: icona, colore e un piccolo "pool" di emoji.
-     Ogni categoria ha anche ~50 foto (trivial-images.js) che girano a caso;
-     le emoji restano sotto e si vedono solo se una foto non si carica. ---------- */
+  /* ---------- categorie: icona e colore (l'icona compare accanto al nome) ---------- */
   const CAT_META = {
-    "Cultura Generale": { icon: "📚", color: "#a78bfa", art: ["📚","💡","🧠","🎓","🌐","🧩","❓","🗝️","✒️","📖","🖋️","🔎"] },
-    "Geografia":        { icon: "🌍", color: "#22d3ee", art: ["🌍","🗺️","🧭","📍","✈️","🧳","🌐","🛰️","🌎","🌏","📌","🚩"] },
-    "Storia":           { icon: "🏛️", color: "#fbbf24", art: ["📜","⏳","🏛️","🕰️","🗝️","🪶","📯","⌛","🏺","🗞️","🏰","📖"] },
-    "Scienze":          { icon: "🔬", color: "#34d399", art: ["🔬","🧪","⚗️","🧬","🔭","⚛️","🧲","💡","🌡️","🧫","📡","🧮"] },
-    "Cinema":           { icon: "🎬", color: "#f472b6", art: ["🎬","🎥","🍿","🎞️","📽️","🎟️","⭐","🏆","📺","🎭","💺","🌟"] },
-    "Musica":           { icon: "🎵", color: "#fb7185", art: ["🎵","🎶","🎼","🎧","🎤","📻","💿","🔊","🎙️","📀","🎚️","🎛️"] },
-    "Sport":            { icon: "🏆", color: "#60a5fa", art: ["🏆","🥇","🥈","🥉","🏟️","⏱️","🎽","📣","🏁","🎯","💪","👟"] },
-    "Cibo":             { icon: "🍝", color: "#fb923c", art: ["🍽️","🥄","🍴","🧑‍🍳","🥢","🧂","🍳","🥣","🫙","👨‍🍳","🛒","📖"] },
-    "Animali":          { icon: "🐾", color: "#a3e635", art: ["🐾","🌿","🌳","🍃","🔍","🥚","🪺","🌾","🏞️","🌊","🌵","🦴"] },
-    "Italia":           { icon: "🍕", color: "#22c55e", art: ["🍕","🍕","🛵","☕","🏛️","🍝","🎭","⛪","🍷","🏖️","⛰️","🗺️"] },
-    "Petta":            { icon: "🧔", color: "#facc15", art: ["🧔","🎉","💛","🌟","🎈","🥳","📸","🎁","😎","🤔","🙈","🎂"] }
+    "Cultura Generale": { icon: "📚", color: "#a78bfa" },
+    "Geografia":        { icon: "🌍", color: "#22d3ee" },
+    "Storia":           { icon: "🏛️", color: "#fbbf24" },
+    "Scienze":          { icon: "🔬", color: "#34d399" },
+    "Cinema":           { icon: "🎬", color: "#f472b6" },
+    "Musica":           { icon: "🎸", color: "#fb7185" },
+    "Sport":            { icon: "⚽", color: "#60a5fa" },
+    "Cibo":             { icon: "🍝", color: "#fb923c" },
+    "Animali":          { icon: "🦁", color: "#a3e635" },
+    "Italia":           { icon: "🍕", color: "#22c55e" }
   };
   const SHAPES = ["▲", "◆", "●", "■"];
   const LETTERS = ["A", "B", "C", "D"];
@@ -466,10 +472,10 @@
         $("joinUrl").textContent = url.replace(/^https?:\/\//, "");
         TrivialNet.qrSvg(url).then(svg => { $("qrBox").innerHTML = svg || '<span style="color:#120a24;font-weight:700">QR non disponibile</span>'; });
         setNet("✅ Stanza pronta: i telefoni possono collegarsi", "ok");
-        renderRoomMini();
+       
       },
       onError: msg => setNet("⚠️ " + msg, "ko"),
-      onPlayers: () => { renderLobby(); renderRoomMini(); renderRank(); },
+      onPlayers: () => { renderLobby(); renderRank(); },
       onMessage: handlePhone,
       stateFor: stateFor
     });
@@ -484,13 +490,6 @@
     const online = players.filter(p => p.online && p.team != null).length;
     $("lobbyCount").textContent = `${online} telefon${online === 1 ? "o" : "i"}`;
   }
-  function renderRoomMini(){
-    const box = $("roomMini");
-    if (!cfg.kahoot || !TrivialNet.code()){ box.classList.add("hidden"); return; }
-    const on = TrivialNet.players().filter(p => p.online && p.team != null).length;
-    box.classList.remove("hidden");
-    box.innerHTML = `📱 Stanza <b>${TrivialNet.code()}</b><br>${on} telefon${on === 1 ? "o" : "i"} collegat${on === 1 ? "o" : "i"}<br><span style="font-size:.75rem">${esc(TrivialNet.joinUrl(TrivialNet.code()).replace(/^https?:\/\//, ""))}</span>`;
-  }
   $("lobbyBackBtn").addEventListener("click", toSetup);
   $("lobbyStartBtn").addEventListener("click", () => {
     const on = TrivialNet.players().filter(p => p.online && p.team != null).length;
@@ -504,7 +503,6 @@
     $("answered").classList.toggle("hidden", !cfg.kahoot);
     $("timer").classList.toggle("hidden", !cfg.kahoot);
     $("skipBtn").classList.toggle("hidden", false);
-    renderRoomMini();
     next();
   }
   function onlineTeams(){
@@ -521,21 +519,19 @@
     markSeen(cur);
     const m = CAT_META[cur.cat];
     $("game").style.setProperty("--cc", m.color);
-    $("catPill").innerHTML = `${m.icon} ${esc(cur.cat)}`;
+    $("catPill").innerHTML = `<span class="ic">${m.icon}</span>${esc(cur.cat)}`;
     $("qNum").textContent = `Domanda ${qi + 1}/${deck.length}`;
     $("qText").textContent = cur.text;
-    renderArt();
-    $("revealSide").classList.add("hidden");
-    $("award").classList.add("hidden");
+    $("qText").style.animation = "none"; void $("qText").offsetWidth; $("qText").style.animation = "";
+    closePopup();
     $("revealBtn").classList.remove("hidden");
     $("nextBtn").classList.add("hidden");
-    preloadNext();
     if (cfg.kahoot){
       // Kahoot: prima 3 secondi per leggere la domanda, poi compaiono le risposte e parte il tempo
       phase = "ready";
       renderOpts(); $("opts").style.visibility = "hidden";
       let n = 3;
-      const ov = document.createElement("div"); ov.className = "ready"; ov.textContent = n; $("art").appendChild(ov);
+      const ov = document.createElement("div"); ov.className = "ready"; ov.textContent = n; $("qMid").appendChild(ov);
       $("revealBtn").disabled = true;
       broadcast();
       const step = () => {
@@ -554,48 +550,6 @@
     renderRank();
   }
 
-  function renderArt(){
-    const m = CAT_META[cur.cat];
-    let h = 0; for (const ch of cur.text) h = (h * 31 + ch.codePointAt(0)) >>> 0;
-    const pick = k => m.art[(h + k * 7) % m.art.length];
-    const spots = [[6,10],[82,8],[12,70],[78,68],[44,6],[50,80]];
-    $("art").innerHTML = `<div class="bits">${spots.map((p, k) => `<span style="left:${p[0]}%;top:${p[1]}%;transform:rotate(${(h >> k) % 40 - 20}deg)">${pick(k + 1)}</span>`).join("")}</div><div class="big">${pick(0)}</div>`;
-    // l'immagine della domanda (se c'è) vince sulla foto della categoria
-    const src = cur.img || bgFor(cur).src;
-    if (src){
-      const img = new Image();
-      img.alt = ""; img.className = cur.img ? "" : "bg";
-      img.onerror = () => { img.remove(); $("art").querySelector(".credit")?.remove(); };   // immagine rotta: restano le emoji
-      img.src = src; $("art").appendChild(img);
-      const c = !cur.img && bgFor(cur).credit;
-      if (c){ const d = document.createElement("div"); d.className = "credit"; d.textContent = "📷 " + c; $("art").appendChild(d); }
-    }
-  }
-
-  /* ---------- foto di categoria: ognuna esce una volta prima di ripetersi ---------- */
-  const IMGS = window.TRIVIAL_IMAGES || {};
-  const bags = {};
-  function bgFor(q){
-    if (q.bg) return q.bg;
-    const pool = IMGS[q.cat];
-    if (!pool || !pool.files || !pool.files.length) return (q.bg = {});
-    let bag = bags[q.cat];
-    if (!bag || !bag.length){
-      const last = bag && bag.last;
-      bag = bags[q.cat] = shuffle(pool.files.map((_, i) => i));
-      if (bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop());   // niente stessa foto due volte di fila
-    }
-    const i = bag.pop(); bag.last = i;
-    const f = pool.files[i];
-    return (q.bg = { src: pool.dir + f[0], credit: f[1] || "" });
-  }
-  const imgCache = new Map();
-  function preloadNext(){
-    const n = deck[qi + 1];
-    if (!n) return;
-    const src = n.img || bgFor(n).src;
-    if (src && !imgCache.has(src)){ const i = new Image(); i.src = src; imgCache.set(src, i); if (imgCache.size > 6) imgCache.delete(imgCache.keys().next().value); }
-  }
 
   function voteCounts(){
     const c = [0, 0, 0, 0], who = [[], [], [], []];
@@ -632,7 +586,7 @@
   function reveal(){
     if (phase !== "question" && phase !== "ready") return;
     clearInterval(tick); clearTimeout(readyTimer);
-    $("art").querySelector(".ready")?.remove(); $("opts").style.visibility = ""; $("revealBtn").disabled = false;
+    $("qMid").querySelector(".ready")?.remove(); $("opts").style.visibility = ""; $("revealBtn").disabled = false;
     phase = "reveal";
     const correctPos = order.indexOf(cur.ans);
     if (cfg.kahoot){
@@ -643,39 +597,59 @@
       $("timer").textContent = "✓"; $("timer").style.setProperty("--p", 0);
     }
     renderOpts();
-    renderRevealSide();
     $("revealBtn").classList.add("hidden");
     $("nextBtn").classList.remove("hidden");
-    if (!cfg.kahoot) renderAward();
     renderRank(); broadcast();
+    setTimeout(() => { if (phase === "reveal") renderPopup(); }, cfg.kahoot ? 900 : 300);   // prima si vede la risposta giusta sul tabellone
   }
 
-  function renderRevealSide(){
+  // popup: risposta giusta, curiosità e per ogni squadra cosa ha votato e quanti punti prende.
+  // In modalità classica (niente voti) il master segna qui chi ha indovinato.
+  function renderPopup(){
     const teams = activeTeams();
-    const side = $("revealSide");
-    let gainHtml = "";
+    const cp = order.indexOf(cur.ans);
+    let rows;
     if (cfg.kahoot){
-      const ids = Object.keys(gains).map(Number);
-      const fastest = ids.find(t => gains[t] > 1);
-      gainHtml = `<div class="gain">${ids.length ? ids.map(t => `<div style="--c:${esc(teams[t].color)}">✅ ${esc(teams[t].name)} +${gains[t]}${t === fastest ? " ⚡ più veloce" : ""}</div>`).join("") : `<div class="none">😶 Nessuno ha indovinato</div>`}</div>`;
+      const fastest = Object.keys(gains).map(Number).find(t => gains[t] > 1);
+      rows = teams.map((t, i) => {
+        const v = votes[i], g = gains[i] || 0;
+        const vv = v ? `<div class="vv o${v.opt}"><b>${SHAPES[v.opt]}</b><span>${esc(cur.opts[order[v.opt]])}</span></div>` : `<div class="vv none">⏱️ nessuna risposta</div>`;
+        const pt = g ? `✅ +${g}${i === fastest ? " ⚡" : ""}` : v ? "❌ 0" : "—";
+        return `<div class="vrow${g ? " win" : ""}" style="--c:${esc(t.color)}"><div class="tn">${esc(t.name)}${v && v.by ? `<small>📱 ${esc(v.by)}</small>` : ""}</div>${vv}<div class="pt">${pt}</div></div>`;
+      }).join("");
+      if (Object.keys(gains).length > 1 && fastest != null) rows += `<div class="cur" style="font-size:.85rem">⚡ = bonus alla squadra più veloce</div>`;
+    } else {
+      rows = teams.map((t, i) => `<div class="vrow${picks.has(i) ? " win" : ""}" style="--c:${esc(t.color)}"><div class="tn">${esc(t.name)}</div>
+        <div class="vv"><button type="button" class="btn ${picks.has(i) ? "btn-primary" : "btn-outline"}" data-i="${i}" style="padding:7px 14px">${picks.has(i) ? "✓ Ha indovinato" : "+1 Ha indovinato"}</button></div>
+        <div class="pt">${picks.has(i) ? "✅ +1" : "—"}</div></div>`).join("");
     }
-    side.innerHTML = `<div class="ok">✓ ${esc(cur.opts[cur.ans])}</div>${cur.cur ? `<div class="cur">💡 ${esc(cur.cur)}</div>` : ""}${gainHtml}`;
-    side.classList.remove("hidden");
+    $("revealBox").innerHTML = `
+      <div class="lbl">Risposta giusta</div>
+      <div class="ok o${cp}"><span class="shape">${SHAPES[cp]}</span><span>${esc(cur.opts[cur.ans])}</span></div>
+      ${cur.cur ? `<div class="cur">💡 ${esc(cur.cur)}</div>` : ""}
+      <div class="lbl">${cfg.kahoot ? "Chi ha votato cosa" : "Chi ha indovinato? (tasti 1–6)"}</div>
+      <div class="votes">${rows}</div>
+      <div class="btns">
+        <button type="button" class="btn btn-outline play-btn" id="popClose">👀 Vedi tabellone</button>
+        <button type="button" class="btn btn-primary play-btn" id="popNext">${qi + 1 >= deck.length ? "🏁 FINE" : "AVANTI ▶"}</button>
+      </div>`;
+    $("revealModal").classList.remove("hidden");
   }
+  function closePopup(){ $("revealModal").classList.add("hidden"); }
+  $("revealBox").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (b){ togglePick(Number(b.dataset.i)); return; }
+    if (e.target.closest("#popClose")) closePopup();
+    if (e.target.closest("#popNext")) next();
+  });
+  $("revealModal").addEventListener("click", e => { if (e.target === $("revealModal")) closePopup(); });
 
-  // Classica: il master assegna il punto (si può dare a più squadre, ritoccando si toglie)
-  function renderAward(){
-    $("award").innerHTML = `<span class="q">Chi ha indovinato?</span>` + activeTeams().map((t, i) =>
-      `<button type="button" data-i="${i}" class="${picks.has(i) ? "on" : ""}" style="--c:${esc(t.color)}">${picks.has(i) ? "✓" : "+1"} ${esc(t.name)}</button>`).join("");
-    $("award").classList.remove("hidden");
-  }
   function togglePick(i){
     if (phase !== "reveal" || cfg.kahoot || i >= activeTeams().length) return;
     if (picks.has(i)){ picks.delete(i); addScore(i, -1); }
     else { picks.add(i); addScore(i, 1); bumpSet.add(i); ding(); }
-    renderAward(); renderRank();
+    renderRank();
+    if (!$("revealModal").classList.contains("hidden")) renderPopup();
   }
-  $("award").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) togglePick(Number(b.dataset.i)); });
 
   function renderRank(target){
     const teams = activeTeams().map((t, i) => ({ ...t, i }));
@@ -733,7 +707,7 @@
       if (player.team != null && phase !== "lobby") return;
       player.team = t;
       if (typeof msg.name === "string") player.name = msg.name.slice(0, 18);
-      renderLobby(); renderRoomMini(); TrivialNet.sendState(player);
+      renderLobby(); TrivialNet.sendState(player);
       return;
     }
     if (msg.t === "vote"){
@@ -755,7 +729,7 @@
     };
     if (["ready", "question", "reveal"].includes(phase) && cur){
       const m = CAT_META[cur.cat];
-      s.q = { i: qi, total: deck.length, cat: cur.cat, icon: m.icon, color: m.color, opts: order.map(oi => cur.opts[oi]) };
+      s.q = { i: qi, total: deck.length, cat: cur.cat, text: cur.text, icon: m.icon, color: m.color, opts: order.map(oi => cur.opts[oi]) };
       if (phase === "question") s.remain = Math.max(0, deadline - Date.now()), s.time = cfg.time;
       const v = player.team != null ? votes[player.team] : null;
       s.myVote = v ? v.opt : null;

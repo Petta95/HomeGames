@@ -16,10 +16,13 @@ OUT = os.path.join(ROOT, "party-games", "trivial-data.js")
 sys.path.insert(0, HERE)
 from nuove_domande import NUOVE
 from domande_extra import EXTRA
+from domande_extra2 import EXTRA2
 
-# le 11 macrocategorie, nell'ordine in cui compaiono nel gioco
+# le 10 macrocategorie, nell'ordine in cui compaiono nel gioco
 CATEGORIE = ["Cultura Generale", "Geografia", "Storia", "Scienze", "Cinema",
-             "Musica", "Sport", "Cibo", "Animali", "Italia", "Petta"]
+             "Musica", "Sport", "Cibo", "Animali", "Italia"]
+# categorie di PettaQuiz che non vanno nel gioco
+ESCLUSE = {"Petta"}
 LETTERE = "ABCD"
 
 def norm(s):
@@ -65,7 +68,7 @@ def main():
     errori, avvisi, out, visti = [], [], [], set()
     vecchie = json.load(open(SRC, encoding="utf-8"))
     nuove = []
-    for cat, lista in [*NUOVE.items(), *EXTRA.items()]:
+    for cat, lista in [*NUOVE.items(), *EXTRA.items(), *EXTRA2.items()]:
         for dom, giusta, *sbagliate, cur in lista:
             opts = [giusta] + sbagliate
             random.Random(dom).shuffle(opts)  # ordine fisso: rigenerando non cambia
@@ -74,6 +77,7 @@ def main():
                           "Risposta Corretta": LETTERE[opts.index(giusta)], "Curiosità": cur})
     for origine, lista in (("PettaQuiz", vecchie), ("nuove", nuove)):
         for q in lista:
+            if isinstance(q, dict) and (q.get("Categoria") or q.get("category")) in ESCLUSE: continue
             d = valida(q, origine, errori)
             if not d: continue
             k = norm(d["Domanda"])
