@@ -514,9 +514,9 @@
     <details class="teams-help">
       <summary>ⓘ Come funziona</summary>
       <ul>
-        <li><strong>Punti match</strong>: si sommano dentro un gioco. Restano anche se torni al menu dei giochi, si azzerano quando torni qui alla Home.</li>
+        <li><strong>⚡ Punti match</strong>: i punti della partita in corso. Ripartono da 0 ogni volta che torni al menu dei giochi (o qui alla Home).</li>
         <li>A fine gioco premi <strong>🏁 Termina Partita</strong> (in basso a destra): chi ha più punti match prende <strong>🏆 1 punto gioco</strong>.</li>
-        <li>I punti gioco sono la classifica della serata. Puoi correggere tutto a mano con − e +.</li>
+        <li><strong>🏆 Punti gioco</strong>: quante partite ha vinto ogni squadra. Non si azzerano da soli: sono la classifica della serata. Puoi correggere tutto a mano con − e +.</li>
       </ul>
     </details>
   </div>
@@ -619,7 +619,7 @@
           <input type="text" value="${escapeAttr(team.name)}" maxlength="20" data-i="${i}" class="team-name-input" placeholder="Nome squadra">
         </div>
         <div class="team-score-row">
-          <span class="team-score-value">${team.score || 0} pt<span class="team-score-label">match</span></span>
+          <span class="team-score-value">⚡ ${team.score || 0}<span class="team-score-label">punti match</span></span>
           <div class="team-score-btns">
             <button type="button" data-i="${i}" data-delta="-1" title="Togli un punto match">−</button>
             <button type="button" data-i="${i}" data-delta="1" title="Aggiungi un punto match">+</button>

@@ -92,6 +92,45 @@
   }
   .lightbox .lb-hint{ position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.55); font-size: .8rem; }
   @keyframes lbIn{ from{ opacity: 0; } to{ opacity: 1; } }
+  /* ---------- Kahoot: prenotazione dal telefono ---------- */
+  .answer .booked{
+    align-self: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(1.2rem, min(4.4vw, 4.8vh), 2.5rem); line-height: 1.15;
+    color: #fff; padding: 6px 24px; border-radius: 999px; animation: pop .35s ease;
+    background: color-mix(in srgb, var(--c) 30%, transparent); border: 3px solid var(--c); box-shadow: 0 0 40px -6px var(--c);
+  }
+  .answer .booked small{ font-size: .55em; font-weight: 700; opacity: .85; }
+  .answer .kh{ font-size: .85rem; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+  .answer .kh .x{ color: #ff8da3; }
+  .award button.booker{ outline: 3px solid #fff; outline-offset: 2px; }
+  .award button.wrong{ opacity: .5; }
+  .tool.room{ color: #fff; border-color: var(--sec); }
+  .klobby{
+    position: fixed; inset: 0; z-index: 100001; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto;
+    background: rgba(4,6,14,.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .kcard{
+    width: min(980px, 100%); max-height: 100%; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    background: #0d1222; border: 1px solid var(--glass-border); border-radius: 24px; padding: 22px;
+  }
+  .kjoin{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .kjoin .how{ color: var(--text-muted); font-weight: 600; }
+  .kcode{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: .18em; line-height: 1; padding: 8px 20px 8px 32px; border-radius: 20px; background: #fff; color: #06090f; box-shadow: 0 0 50px -12px var(--sec); }
+  .kqr{ background: #fff; border-radius: 16px; padding: 8px; width: 190px; height: 190px; display: flex; align-items: center; justify-content: center; }
+  .kqr svg{ width: 100%; height: 100%; }
+  .kurl{ font-family: 'Poppins', sans-serif; font-weight: 700; font-size: .9rem; word-break: break-all; color: var(--accent2); }
+  .knet{ font-weight: 700; font-size: .88rem; color: var(--text-muted); }
+  .knet.ok{ color: #4ade80; } .knet.ko{ color: #ff5d7a; }
+  .kside{ display: flex; flex-direction: column; gap: 10px; }
+  .kside h3{ font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.15rem; }
+  .kside h3 small{ color: var(--text-muted); font-size: .8rem; font-weight: 700; }
+  .kt{ border-radius: 14px; padding: 10px 14px; background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 6px solid var(--c); }
+  .kt b{ font-family: 'Poppins', sans-serif; }
+  .kt .ppl{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 24px; }
+  .kt .ppl span{ font-size: .85rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .kt .ppl i{ color: var(--text-muted); font-size: .85rem; }
+  .kbtns{ display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+  @media (max-width: 760px){ .kcard{ grid-template-columns: 1fr; padding: 16px; } .kqr{ width: 150px; height: 150px; } }
   .hidden{ display: none !important; }
   .done{ text-align: center; padding: 40px 0; margin: auto 0; }
   .done h2{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 2rem; margin-bottom: 10px; }
@@ -118,19 +157,24 @@
     .lightbox .lb-hint{ display: none; }
     body.theme-guess .global-score-widget{
       position: relative; inset: auto; flex: none; z-index: 5;
-      flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px;
-      padding: 6px 10px 8px; max-height: 148px; overflow-y: auto;
+      flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 8px;
+      padding: 6px 8px 8px; max-height: 170px; overflow-y: auto;
       border-top: 1px solid var(--glass-border);
     }
-    body.theme-guess .gsw-team{ box-shadow: none; }
-    body.theme-guess .gsw-end, body.theme-guess .gsw-reset{ order: 2; }
+    body.theme-guess .gsw-panel{ box-shadow: none; }
+    body.theme-guess .gsw-end{ order: 2; max-width: 96px; white-space: normal; line-height: 1.15; padding: 8px 10px; }
   }
   @media (max-height: 500px){
     .navbar{ padding: 4px 12px !important; }
     .play{ padding: 4px 10px; gap: 4px; }
     .play .tools{ display: none; }
-    .hg-tools .hg-tv, body.theme-guess .gsw-reset{ display: none; }
+    .hg-tools .hg-tv, body.theme-guess .gsw-foot{ display: none; }
     body.theme-guess .global-score-widget{ padding-left: 56px; }
+    /* telefono girato: pannello punteggi su una riga (azzurro = punti match, oro = punti gioco) */
+    body.theme-guess .gsw-panel{ flex-direction: row; flex-wrap: wrap; align-items: center; gap: 3px 12px; padding: 4px 8px; }
+    body.theme-guess .gsw-head{ display: none; }
+    body.theme-guess .gsw-team .gsw-cell{ width: 64px; }
+    body.theme-guess .gsw-end{ max-width: none; white-space: nowrap; padding: 6px 10px; }
     .answer{ height: 52px; }
     .answer .lab{ display: none; }
   }
@@ -158,6 +202,7 @@
 
   <div class="controls" id="revealRow">
     <button class="btn btn-primary" id="revealBtn">👁️ RIVELA</button>
+    <button class="btn btn-outline hidden" id="wrongBtn" title="Chi ha prenotato ha sbagliato: possono prenotare le altre squadre (X)">❌ SBAGLIATO, PASSA</button>
     <button class="btn btn-outline" id="skipBtn">⏭ SALTA</button>
   </div>
   <div class="award hidden" id="award"></div>
@@ -165,7 +210,8 @@
   <div class="tools">
     <button class="tool" id="zoomBtn" title="Ingrandisci la foto (Z)">🔍 Ingrandisci</button>
     <button class="tool" id="resetSeenBtn" title="Le foto già viste torneranno in gioco">↺ Foto viste</button>
-    <span class="keys">⌨️ <b>Invio</b> rivela · <b>1–6</b> punto · <b>0</b> nessuno · <b>Z</b> zoom · <b>→</b> salta</span>
+    <button class="tool room hidden" id="roomBtn" title="Codice stanza e telefoni collegati">📱 <span id="roomTag">····</span></button>
+    <span class="keys">⌨️ <b>Invio</b> rivela · <b>1–6</b> punto · <b>0</b> nessuno · <b>Z</b> zoom · <b>→</b> salta<span id="keyX" class="hidden"> · <b>X</b> sbagliato</span></span>
   </div>
 
   <div class="done hidden" id="done">
@@ -178,6 +224,27 @@
   </div>
 </main>
 
+<!-- Kahoot: sala d'attesa (si riapre col pulsante 📱 per far entrare chi arriva dopo) -->
+<div class="klobby hidden" id="klobby">
+  <div class="kcard">
+    <div class="kjoin">
+      <div class="how">📱 Sul telefono inquadra il QR o apri il link, poi scegli la squadra</div>
+      <div class="kcode" id="kCode">····</div>
+      <div class="kqr" id="kQr"></div>
+      <div class="kurl" id="kUrl"></div>
+      <div class="knet" id="kNet">Creo la stanza…</div>
+    </div>
+    <div class="kside">
+      <h3>👥 Chi si è collegato <small id="kCount"></small></h3>
+      <div id="kTeams" class="kside"></div>
+      <p class="keys" style="font-size:.85rem">Per ogni foto il primo che preme <b>PRENOTA</b> risponde a voce. Se sbaglia premi <b>❌ Sbagliato, passa</b> e possono prenotare le altre squadre.</p>
+      <div class="kbtns">
+        <button class="btn btn-primary" id="kStart">▶ INIZIA</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="lightbox hidden" id="lightbox" title="Clicca per chiudere">
   <button type="button" class="lb-close" aria-label="Chiudi">✕</button>
   <img id="lbImg" alt="Foto ingrandita">
@@ -186,6 +253,7 @@
 
 
 <script src="indovina-chi-data.js"></script>
+<script src="trivial-net.js"></script>
 <script>
   const SECTIONS = {
     celebrita: { icon: "⭐", name: "Celebrità", color: "#facc15", ask: "Chi è?", lab: "È" },
@@ -232,8 +300,10 @@
   // una riga di pulsanti per ogni parte da indovinare (Cibo e Città: nome + stato)
   function parts(){ return SEC.parts && current && current.x ? SEC.parts : [null]; }
   function renderAward(){
+    const mark = i => KAHOOT && booker && booker.team === i ? "🔔 " : KAHOOT && excluded.has(i) ? "❌ " : "";
+    const cls = (p, i) => [picks[p] === i ? "picked" : "", KAHOOT && booker && booker.team === i ? "booker" : "", KAHOOT && excluded.has(i) ? "wrong" : ""].join(" ").trim();
     const btns = p => activeTeams().map((t, i) =>
-      `<button type="button" data-p="${p}" data-i="${i}" class="${picks[p] === i ? "picked" : ""}" style="--c:${esc(t.color)}">+1 ${esc(t.name)}</button>`).join("") +
+      `<button type="button" data-p="${p}" data-i="${i}" class="${cls(p, i)}" style="--c:${esc(t.color)}">${mark(i)}+1 ${esc(t.name)}</button>`).join("") +
       `<button type="button" class="none${picks[p] === -1 ? " picked" : ""}" data-p="${p}" data-i="-1">Nessuno</button>`;
     const ps = parts();
     $("award").classList.toggle("dual", ps.length > 1);
@@ -259,6 +329,7 @@
     const doneAll = ps.every((_, k) => picks[k] !== undefined);
     if (doneAll) awarded = true;
     renderBoard();
+    broadcast();
     if (doneAll) setTimeout(next, picks.some(v => v >= 0) ? 900 : 200);
   }
   $("award").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) award(Number(b.dataset.i), Number(b.dataset.p)); });
@@ -296,11 +367,12 @@
 
   function show(it){
     current = it; revealed = false; awarded = false; picks = [];
+    round++; booker = null; excluded = new Set();
     closeZoom();
     $("done").classList.add("hidden");
     ["frame", "answer", "revealRow"].forEach(id => $(id).classList.remove("hidden"));
     $("award").classList.add("hidden");
-    $("answer").className = "answer"; $("answer").innerHTML = `<div class="ask">${SEC.ask}</div>`;
+    $("answer").className = "answer"; renderAsk();
     const img = $("photo");
     img.onerror = () => { img.removeAttribute("src"); $("photoBg").style.backgroundImage = ""; };
     img.src = src(it);
@@ -309,12 +381,14 @@
     updateCounter();
     // precarica la prossima
     if (queue.length){ const pre = new Image(); pre.src = src(queue[queue.length - 1]); }
+    broadcast();
   }
   function next(){
     if (!queue.length){
       current = null;
       ["frame", "answer", "revealRow", "award"].forEach(id => $(id).classList.add("hidden"));
       $("done").classList.remove("hidden");
+      broadcast();
       return;
     }
     show(queue.pop());
@@ -328,6 +402,126 @@
     $("revealRow").classList.add("hidden");
     renderAward();
     $("award").classList.remove("hidden");
+    broadcast();
+  }
+
+  /* ---------- Kahoot: i telefoni prenotano il turno, il master decide ---------- */
+  const KAHOOT = new URLSearchParams(location.search).get("k") === "1";
+  const ROOM_KEY = "indovinaChiRoom";
+  let round = 0, booker = null, excluded = new Set(), lobbyOpen = KAHOOT;
+
+  // sotto la foto: la domanda, oppure chi ha prenotato
+  function renderAsk(){
+    if (!current || revealed) return;
+    const teams = activeTeams();
+    if (KAHOOT && booker && teams[booker.team]){
+      const t = teams[booker.team];
+      $("answer").innerHTML = `<div class="booked" style="--c:${esc(t.color)}">🔔 ${esc(t.name)} prenota!${booker.name ? ` <small>(${esc(booker.name)})</small>` : ""}</div>`;
+    } else {
+      const ex = [...excluded].filter(i => teams[i]).map(i => esc(teams[i].name));
+      $("answer").innerHTML = `<div class="ask">${SEC.ask}</div>` +
+        (KAHOOT ? `<div class="kh">${ex.length ? `<span class="x">❌ ${ex.join(", ")}</span> · ` : ""}📱 premete PRENOTA sul telefono</div>` : "");
+    }
+    $("wrongBtn").classList.toggle("hidden", !(KAHOOT && booker));
+  }
+  function wrong(){
+    if (!KAHOOT || !booker || revealed) return;
+    excluded.add(booker.team); booker = null;
+    buzz(150);
+    renderAsk(); broadcast();
+  }
+  $("wrongBtn").addEventListener("click", wrong);
+
+  function buzz(freq){
+    try {
+      const ctx = ding.ctx || (ding.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "square"; o.frequency.value = freq || 330;
+      g.gain.setValueAtTime(0.12, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.5);
+    } catch(e) {}
+  }
+
+  function phoneTeams(){ return activeTeams().map(t => ({ name: t.name, color: t.color, score: t.score || 0 })); }
+  function stateFor(player){
+    const phase = lobbyOpen ? "lobby" : !current ? "done" : revealed ? "reveal" : booker ? "booked" : "open";
+    const s = {
+      t: "state", phase, room: TrivialNet.code(), r: round,
+      teams: phoneTeams(), me: { team: player.team, name: player.name },
+      sec: { icon: SEC.icon, name: SEC.name, ask: SEC.ask, color: SEC.color },
+      booker: booker ? { team: booker.team, name: booker.name } : null,
+      excluded: [...excluded]
+    };
+    if (current && revealed){
+      s.answer = { n: current.n, x: current.x || "", xi: SEC.xi || "📍" };
+      s.gain = player.team != null ? picks.filter(v => v === player.team).length : 0;
+      s.decided = awarded;
+    }
+    return s;
+  }
+  function broadcast(){ if (KAHOOT && window.TrivialNet) TrivialNet.broadcast(); }
+  function handlePhone(player, msg){
+    if (msg.t === "team"){
+      const t = Number(msg.team);
+      if (!(t >= 0 && t < activeTeams().length)) return;
+      if (player.team != null && !lobbyOpen && !msg.auto) return;   // si cambia squadra solo in sala d'attesa
+      if (msg.auto && player.team != null) return;
+      player.team = t;
+      if (typeof msg.name === "string" && msg.name.trim()) player.name = msg.name.trim().slice(0, 18);
+      renderLobby(); TrivialNet.sendState(player);
+      return;
+    }
+    if (msg.t === "buzz"){
+      const t = player.team;
+      if (lobbyOpen || !current || revealed || booker || t == null || excluded.has(t) || msg.r !== round){ TrivialNet.sendState(player); return; }
+      booker = { team: t, name: player.name || "" };
+      buzz(330);
+      renderAsk(); renderAward(); broadcast();
+    }
+  }
+
+  function setNet(t, cls){ $("kNet").textContent = t; $("kNet").className = "knet " + cls; }
+  function renderLobby(){
+    if (!KAHOOT) return;
+    const players = TrivialNet.players();
+    $("kTeams").innerHTML = activeTeams().map((t, i) => {
+      const ppl = players.filter(p => p.team === i);
+      return `<div class="kt" style="--c:${esc(t.color)}"><b>${esc(t.name)}</b><div class="ppl">${ppl.length ? ppl.map(p => `<span>${p.online ? "📱" : "💤"} ${esc(p.name || "Giocatore")}</span>`).join("") : "<i>nessun telefono</i>"}</div></div>`;
+    }).join("");
+    const online = players.filter(p => p.online && p.team != null).length;
+    $("kCount").textContent = `${online} telefon${online === 1 ? "o" : "i"}`;
+    $("roomTag").textContent = `${TrivialNet.code() || "····"} · ${online}`;
+  }
+  function openLobby(){ lobbyOpen = true; $("klobby").classList.remove("hidden"); renderLobby(); broadcast(); }
+  function closeLobby(){ lobbyOpen = false; $("klobby").classList.add("hidden"); broadcast(); }
+  if (KAHOOT){
+    TrivialNet.configure({ prefix: "homegames-indovina-v1-", play: "indovina-chi-play.html" });
+    $("roomBtn").classList.remove("hidden");
+    $("keyX").classList.remove("hidden");
+    $("roomBtn").addEventListener("click", openLobby);
+    $("kStart").addEventListener("click", closeLobby);
+    $("secTitle").textContent += " · 📱 Kahoot";
+    $("klobby").classList.remove("hidden");
+    TrivialNet.openRoom({
+      code: sessionStorage.getItem(ROOM_KEY) || "",
+      onReady: code => {
+        sessionStorage.setItem(ROOM_KEY, code);
+        const url = TrivialNet.joinUrl(code);
+        $("kCode").textContent = code;
+        $("kUrl").textContent = url.replace(/^https?:\/\//, "");
+        TrivialNet.qrSvg(url).then(svg => { $("kQr").innerHTML = svg || '<span style="color:#06090f;font-weight:700">QR non disponibile</span>'; });
+        setNet("✅ Stanza pronta: i telefoni possono collegarsi", "ok");
+        renderLobby();
+      },
+      onError: msg => setNet("⚠️ " + msg, "ko"),
+      onPlayers: renderLobby,
+      onMessage: handlePhone,
+      stateFor: stateFor
+    });
+    // chiudendo la pagina la stanza si libera subito: la prossima categoria la riapre con lo stesso codice
+    window.addEventListener("pagehide", () => TrivialNet.closeRoom());
+    window.addEventListener("globalScoreChanged", broadcast);
+    renderLobby();
   }
 
   /* ---------- zoom: la foto a tutto schermo in un popup ---------- */
@@ -352,7 +546,9 @@
 
   document.addEventListener("keydown", e => {
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (lobbyOpen){ if (e.key === "Escape" || e.key === "Enter"){ e.preventDefault(); closeLobby(); } return; }
     if (e.key === "Escape"){ closeZoom(); return; }
+    if ((e.key === "x" || e.key === "X") && KAHOOT){ wrong(); return; }
     if (e.key === "z" || e.key === "Z"){ zoomOpen() ? closeZoom() : openZoom(); return; }
     if (e.key === "Enter"){ e.preventDefault(); revealed ? null : reveal(); }
     else if (e.key === "ArrowRight") next();
@@ -372,53 +568,81 @@
      WIDGET PUNTEGGIO GLOBALE — visibile in ogni gioco, legge/scrive
      la stessa chiave localStorage impostata in index.html. Non
      dipende dalle variabili interne del gioco che lo ospita.
-     Per ogni squadra: punti match (score, sommati dai giochi) e
-     punti gioco 🏆 (gamePoints). I punti gioco aumentano SOLO col
-     pulsante "🏁 Termina Partita" (+1 a chi ha più punti match) oppure
-     a mano con + / −. I punti match si azzerano tornando al menu;
-     "azzera punti match" azzera solo quelli, mai i punti gioco.
+     Per ogni squadra due numeri ben separati:
+       ⚡ PUNTI MATCH (score)      = i punti della partita in corso;
+          si azzerano ogni volta che si torna al menu dei giochi.
+       🏆 PUNTI GIOCO (gamePoints) = le partite vinte nella serata;
+          +1 con "🏁 Termina Partita" a chi ha più punti match,
+          oppure a mano con + / −. Non si azzerano mai da soli.
      ============================================================ -->
 <div id="globalScoreWidget" class="global-score-widget"></div>
 <style>
   .global-score-widget{
     position: fixed; bottom: 14px; right: 14px; z-index: 99999;
-    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
     font-family: 'Inter', sans-serif; pointer-events: none;
   }
   .global-score-widget > *{ pointer-events: auto; }
-  .gsw-team{
-    display: flex; align-items: center; gap: 6px;
-    background: rgba(8,10,20,0.88); border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 999px; padding: 5px 8px 5px 12px;
+  .gsw-panel{
+    background: rgba(8,10,20,0.9); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 16px; padding: 6px 8px 6px 10px;
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 6px 18px -4px rgba(0,0,0,0.5);
-    font-size: 0.76rem; color: #fff; white-space: nowrap;
+    color: #fff; display: flex; flex-direction: column; gap: 3px;
   }
+  .gsw-head, .gsw-team{ display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .gsw-head{ padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1px; }
+  .gsw-h-name{ flex: 1; display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .gsw-info{
+    width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+    background: transparent; color: rgba(255,255,255,0.75); font: 700 0.66rem 'Inter', sans-serif;
+    cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;
+  }
+  .gsw-info:hover{ background: rgba(255,255,255,0.15); color: #fff; }
+  .gsw-col{
+    width: 86px; flex-shrink: 0; text-align: center; line-height: 1.05;
+    font: 800 0.58rem 'Poppins', sans-serif; letter-spacing: 0.02em; text-transform: uppercase;
+  }
+  .gsw-col small{ display: block; font: 600 0.55rem 'Inter', sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.7; }
+  .gsw-col-m{ color: #4dd9ff; }
+  .gsw-col-g{ color: #ffc247; }
+  .gsw-team{ font-size: 0.76rem; }
   .gsw-dot{ width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-  .gsw-name{ font-weight: 700; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  .gsw-name{ flex: 1; font-weight: 700; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  .gsw-cell{
+    width: 86px; flex-shrink: 0; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: space-between; gap: 2px;
+    padding: 2px 3px; border-radius: 999px;
+  }
+  .gsw-match{ background: rgba(77,217,255,0.12); border: 1px solid rgba(77,217,255,0.4); }
+  .gsw-game{ background: rgba(255,194,71,0.14); border: 1px solid rgba(255,194,71,0.45); }
   .gsw-score{ font-weight: 900; font-family: 'Poppins', sans-serif; min-width: 18px; text-align: center; }
+  .gsw-match .gsw-score{ color: #8be9ff; }
+  .gsw-game .gsw-score{ color: #ffc247; }
   .gsw-btn{
-    width: 18px; height: 18px; border-radius: 50%; border: none; cursor: pointer;
+    width: 18px; height: 18px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
     background: rgba(255,255,255,0.14); color: #fff; font-weight: 700; font-size: 0.72rem;
     display: flex; align-items: center; justify-content: center; line-height: 1; padding: 0;
     transition: background 0.15s ease;
   }
   .gsw-btn:hover{ background: rgba(255,255,255,0.32); }
-  .gsw-game{
-    display: flex; align-items: center; gap: 4px;
-    margin-left: 2px; padding: 2px 4px 2px 7px; border-radius: 999px;
-    background: rgba(255,194,71,0.14); border: 1px solid rgba(255,194,71,0.45);
-  }
-  .gsw-game .gsw-score{ color: #ffc247; min-width: 14px; }
+  .gsw-match .gsw-btn{ background: rgba(77,217,255,0.2); color: #c9f5ff; }
+  .gsw-match .gsw-btn:hover{ background: rgba(77,217,255,0.45); color: #fff; }
   .gsw-game .gsw-btn{ background: rgba(255,194,71,0.22); color: #ffd98a; }
   .gsw-game .gsw-btn:hover{ background: rgba(255,194,71,0.5); color: #fff; }
-  .gsw-game-ico{ font-size: 0.78rem; line-height: 1; }
+  .gsw-foot{ display: flex; justify-content: flex-end; padding-top: 2px; }
   .gsw-reset{
-    font-size: 0.65rem; color: rgba(255,255,255,0.55);
-    background: rgba(8,10,20,0.7); border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 999px; cursor: pointer; padding: 3px 10px;
+    font-size: 0.62rem; color: rgba(139,233,255,0.75);
+    background: transparent; border: 1px solid rgba(77,217,255,0.3);
+    border-radius: 999px; cursor: pointer; padding: 2px 9px;
   }
-  .gsw-reset:hover{ color: #fff; border-color: rgba(255,255,255,0.3); }
+  .gsw-reset:hover{ color: #fff; border-color: rgba(77,217,255,0.7); }
+  .gsw-help{
+    max-width: 300px; white-space: normal; font-size: 0.7rem; line-height: 1.35;
+    color: rgba(255,255,255,0.85); padding: 6px 4px 4px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .gsw-help b.m{ color: #4dd9ff; } .gsw-help b.g{ color: #ffc247; }
+  .gsw-help p{ margin: 0 0 4px; }
   .gsw-end{
     font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.02em;
     color: #fff; background: linear-gradient(135deg, #ff3b5c, #ff8a3d);
@@ -442,14 +666,16 @@
   .gsw-end-trophy{ font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 0 20px rgba(255,194,71,0.6)); }
   .gsw-end-title{ font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.45rem; margin: 10px 0 4px; }
   .gsw-end-sub{ color: #ffc247; font-weight: 700; font-size: 0.95rem; }
-  .gsw-end-list{ margin: 16px 0 18px; display: flex; flex-direction: column; gap: 6px; }
+  .gsw-end-list{ margin: 16px 0 10px; display: flex; flex-direction: column; gap: 6px; }
   .gsw-end-row{
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
     border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 0.9rem;
   }
   .gsw-end-row.win{ border-color: rgba(255,194,71,0.7); background: rgba(255,194,71,0.1); }
-  .gsw-end-row > span:last-child{ font-family: 'Poppins', sans-serif; font-weight: 800; color: rgba(255,255,255,0.8); }
+  .gsw-end-row .m{ color: #8be9ff; font-family: 'Poppins', sans-serif; font-weight: 800; }
+  .gsw-end-row .g{ color: #ffc247; font-family: 'Poppins', sans-serif; font-weight: 800; margin-left: 10px; }
+  .gsw-end-note{ font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-bottom: 16px; }
   .gsw-end-actions{ display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .gsw-end-actions a, .gsw-end-actions button{
     font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.88rem;
@@ -462,11 +688,15 @@
   @media (max-width: 560px){
     .global-score-widget{ bottom: 8px; right: 8px; }
     .gsw-name{ max-width: 72px; }
+    .gsw-col, .gsw-cell{ width: 74px; }
+    .gsw-col{ font-size: 0.5rem; }
   }
 </style>
 <script>
 (function(){
   var KEY = "homeGamesTeams";
+  var MENU_URL = "menu.html";
+  var helpOpen = false;
   function load(){
     try {
       var raw = localStorage.getItem(KEY);
@@ -483,31 +713,48 @@
     div.textContent = s == null ? "" : s;
     return div.innerHTML;
   }
+  function isHub(){
+    var el = document.getElementById("globalScoreWidget");
+    return !!(el && el.hasAttribute("data-gsw-hub"));
+  }
   var flashIndex = -1;
   window.renderGlobalScoreWidget = function(){
     var el = document.getElementById("globalScoreWidget");
     if (!el) return;
     var data = load();
     if (!data){ el.innerHTML = ""; return; }
+    var hub = isHub();
     var n = data.count || data.teams.length;
-    var html = data.teams.slice(0, n).map(function(t, i){
+    var head = '<div class="gsw-head">' +
+      '<span class="gsw-h-name"><button type="button" class="gsw-info" id="gswInfoBtn" title="Cosa sono questi punti?">?</button></span>' +
+      (hub ? '' : '<span class="gsw-col gsw-col-m" title="Punti della partita in corso: si azzerano tornando al menu">⚡ Punti match<small>questa partita</small></span>') +
+      '<span class="gsw-col gsw-col-g" title="Partite vinte nella serata: +1 a chi vince un gioco">🏆 Punti gioco<small>partite vinte</small></span>' +
+    '</div>';
+    var rows = data.teams.slice(0, n).map(function(t, i){
       return '<div class="gsw-team">' +
         '<span class="gsw-dot" style="background:' + esc(t.color || "#4dd9ff") + '"></span>' +
         '<span class="gsw-name">' + esc(t.name) + '</span>' +
-        '<button type="button" class="gsw-btn" data-gsw-i="' + i + '" data-gsw-d="-1" aria-label="Togli un punto match">−</button>' +
-        '<span class="gsw-score" title="Punti match">' + (t.score || 0) + '</span>' +
-        '<button type="button" class="gsw-btn" data-gsw-i="' + i + '" data-gsw-d="1" aria-label="Aggiungi un punto match">+</button>' +
-        '<span class="gsw-game' + (i === flashIndex ? ' gsw-flash' : '') + '" title="Punti gioco: 1 punto alla squadra che vince un gioco">' +
-          '<span class="gsw-game-ico">🏆</span>' +
+        (hub ? '' :
+        '<span class="gsw-cell gsw-match" title="⚡ Punti match di questa partita">' +
+          '<button type="button" class="gsw-btn" data-gsw-i="' + i + '" data-gsw-d="-1" aria-label="Togli un punto match">−</button>' +
+          '<span class="gsw-score">' + (t.score || 0) + '</span>' +
+          '<button type="button" class="gsw-btn" data-gsw-i="' + i + '" data-gsw-d="1" aria-label="Aggiungi un punto match">+</button>' +
+        '</span>') +
+        '<span class="gsw-cell gsw-game' + (i === flashIndex ? ' gsw-flash' : '') + '" title="🏆 Punti gioco: partite vinte nella serata">' +
           '<button type="button" class="gsw-btn" data-gsw-i="' + i + '" data-gsw-g="-1" aria-label="Togli un punto gioco">−</button>' +
           '<span class="gsw-score">' + (t.gamePoints || 0) + '</span>' +
           '<button type="button" class="gsw-btn" data-gsw-i="' + i + '" data-gsw-g="1" aria-label="Aggiungi un punto gioco">+</button>' +
         '</span>' +
       '</div>';
     }).join("");
-    html += '<button type="button" class="gsw-reset" id="gswResetBtn">azzera punti match</button>';
-    if (!el.hasAttribute("data-gsw-hub"))
-      html = '<button type="button" class="gsw-end" id="gswEndBtn">🏁 Termina Partita</button>' + html;
+    var help = !helpOpen ? '' : '<div class="gsw-help">' +
+      '<p><b class="m">⚡ Punti match</b>: i punti della partita che state giocando adesso. Ripartono da 0 ogni volta che tornate al menu dei giochi.</p>' +
+      '<p><b class="g">🏆 Punti gioco</b>: quante partite ha vinto ogni squadra stasera. Restano tra un gioco e l\'altro: è la classifica della serata.</p>' +
+      '<p>A fine gioco premete <b>🏁 Termina Partita</b>: chi ha più punti match prende +1 punto gioco.</p>' +
+    '</div>';
+    var foot = hub ? '' : '<div class="gsw-foot"><button type="button" class="gsw-reset" id="gswResetBtn" title="Rimette a 0 i punti match (i punti gioco restano)">↺ azzera match</button></div>';
+    var html = '<div class="gsw-panel">' + head + rows + foot + help + '</div>';
+    if (!hub) html = '<button type="button" class="gsw-end" id="gswEndBtn">🏁 Termina Partita</button>' + html;
     el.innerHTML = html;
     flashIndex = -1;
   };
@@ -531,12 +778,13 @@
       window.dispatchEvent(new CustomEvent("globalScoreChanged"));
       return;
     }
+    if (e.target && e.target.id === "gswInfoBtn"){ helpOpen = !helpOpen; window.renderGlobalScoreWidget(); return; }
     if (e.target && e.target.id === "gswEndBtn"){ terminaPartita(); return; }
     if (e.target && e.target.id === "gswEndStay"){ document.getElementById("gswEndOverlay").classList.remove("show"); return; }
     if (e.target && e.target.id === "gswResetBtn"){
       var data2 = load();
       if (!data2) return;
-      if (!confirm("Azzerare i punti match di tutte le squadre? (i punti gioco 🏆 restano)")) return;
+      if (!confirm("Azzerare i ⚡ punti match di tutte le squadre? (i 🏆 punti gioco restano)")) return;
       data2.teams.forEach(function(t){ t.score = 0; });
       save(data2);
       window.renderGlobalScoreWidget();
@@ -579,23 +827,23 @@
     ov.innerHTML = '<div class="gsw-end-card">' +
       '<div class="gsw-end-trophy">🏆</div>' +
       '<div class="gsw-end-title">' + (names.length > 1 ? names.join(" e ") + " vincono a pari merito!" : names[0] + " vince la partita!") + '</div>' +
-      '<div class="gsw-end-sub">+1 punto gioco 🏆 · con ' + top + ' punti match</div>' +
+      '<div class="gsw-end-sub">+1 punto gioco 🏆 · con ' + top + ' punti match ⚡</div>' +
       '<div class="gsw-end-list">' + order.map(function(i){
         var t = teams[i];
         return '<div class="gsw-end-row' + (winners.indexOf(i) >= 0 ? ' win' : '') + '">' +
           '<span><span class="gsw-dot" style="display:inline-block;margin-right:8px;background:' + esc(t.color || "#4dd9ff") + '"></span>' + esc(t.name) + '</span>' +
-          '<span>' + (t.score || 0) + ' pt · 🏆 ' + (t.gamePoints || 0) + '</span></div>';
+          '<span><span class="m">⚡ ' + (t.score || 0) + ' match</span><span class="g">🏆 ' + (t.gamePoints || 0) + ' gioco</span></span></div>';
       }).join("") + '</div>' +
+      '<div class="gsw-end-note">Tornando al menu i ⚡ punti match ripartono da 0, i 🏆 punti gioco restano.</div>' +
       '<div class="gsw-end-actions">' +
-        '<a href="menu.html">← Torna al Menu</a>' +
+        '<a href="' + MENU_URL + '">← Torna al Menu</a>' +
         '<button type="button" id="gswEndStay">Resta qui</button>' +
       '</div></div>';
     ov.classList.add("show");
   }
-  /* nel menu (fuori dai giochi) i punti match ripartono da zero */
+  /* nel menu (fuori dai giochi) i punti match ripartono da zero; i punti gioco restano */
   function resetMatchIfHub(){
-    var el = document.getElementById("globalScoreWidget");
-    if (!el || !el.hasAttribute("data-gsw-hub")) return;
+    if (!isHub()) return;
     var data = load();
     if (!data) return;
     var changed = false;

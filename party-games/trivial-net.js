@@ -26,7 +26,13 @@
   var QR_SRC = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
   var PREFIX = "homegames-trivial-v1-";
   var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";  // niente 0/O e 1/I
-  var PUBLIC_PLAY = "https://petta95.github.io/HomeGames/party-games/trivial-play.html";
+  var PUBLIC_BASE = "https://petta95.github.io/HomeGames/party-games/";
+  var PLAY_PAGE = "trivial-play.html";
+  // altri giochi (es. Indovina Chi) usano lo stesso modulo con prefisso e pagina telefono propri
+  function configure(c){
+    if (c && c.prefix) PREFIX = c.prefix;
+    if (c && c.play) PLAY_PAGE = c.play;
+  }
 
   var loading = {};
   function loadScript(src){
@@ -49,7 +55,7 @@
   function cleanCode(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4); }
   function joinUrl(code){
     // aperto da file:// i telefoni non possono raggiungere il PC: si usa il sito pubblicato
-    var base = location.protocol === "file:" ? PUBLIC_PLAY : new URL("trivial-play.html", location.href).href;
+    var base = location.protocol === "file:" ? PUBLIC_BASE + PLAY_PAGE : new URL(PLAY_PAGE, location.href).href;
     return base + "?r=" + code;
   }
   function qrSvg(text){
@@ -71,7 +77,9 @@
   }
   function create(attempt){
     if (closed) return;
-    var code = newCode();
+    // o.code: si prova a riaprire la stessa stanza (i telefoni si ricollegano da soli)
+    var wanted = opts.code && attempt < 5 ? cleanCode(opts.code) : "";
+    var code = wanted.length === 4 ? wanted : newCode();
     var p = new window.Peer(PREFIX + code, { debug: 0 });
     peer = p;
     p.on("open", function(){ if (closed || peer !== p) return; roomCode = code; opts.onReady(code); });
@@ -83,7 +91,12 @@
     });
     p.on("error", function(err){
       if (closed || peer !== p) return;
-      if (err.type === "unavailable-id" && attempt < 6){ p.destroy(); create(attempt + 1); return; }
+      if (err.type === "unavailable-id" && attempt < 10){
+        p.destroy();
+        // il codice voluto può essere ancora occupato dalla pagina appena chiusa: si riprova tra poco
+        if (wanted) setTimeout(function(){ create(attempt + 1); }, 1200); else create(attempt + 1);
+        return;
+      }
       if (err.type === "peer-unavailable") return;
       if (/network|server-error|socket/.test(err.type)){ opts.onError("Server di collegamento non raggiungibile: controlla internet."); return; }
       opts.onError("Errore di collegamento (" + err.type + ")");
@@ -200,6 +213,7 @@
   }
 
   window.TrivialNet = {
+    configure: configure,
     openRoom: openRoom,
     closeRoom: closeRoom,
     code: function(){ return roomCode; },
